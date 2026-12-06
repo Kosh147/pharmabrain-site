@@ -31,9 +31,9 @@
     app.innerHTML = `
     <header class="nav">
         <div class="container nav-inner">
-            <a class="logo" href="./" data-home><img src="images/logo.png" data-i18n-alt="brand" alt=""></a>
+            <a class="logo" href="v1.html" data-home><img src="images/logo.png" data-i18n-alt="brand" alt=""></a>
             <nav class="nav-links" id="navLinks">
-                <a href="./" data-home data-i18n="tp_nav_back"></a>
+                <a href="v1.html" data-home data-i18n="tp_nav_back"></a>
                 <a href="#features" data-i18n="tp_nav_features"></a>
                 <a href="#agents" data-i18n="tp_nav_agents"></a>
                 <a href="#screens" data-i18n="tp_nav_screens"></a>
@@ -133,7 +133,7 @@
             <h2 data-i18n="${X}_agents_h2"></h2>
             <p class="sub" data-i18n="${X}_agents_sub"></p>
             <div class="agents" id="agentGrid"></div>
-            <p class="agents-more"><a href="./#catalog" data-home-hash="catalog" data-i18n="tp_ag_all"></a></p>
+            <p class="agents-more"><a href="v1.html#catalog" data-home-hash="catalog" data-i18n="tp_ag_all"></a></p>
         </div>
     </section>
 
@@ -279,8 +279,8 @@
         document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
         document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t(el.dataset.i18nAlt); });
         document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
-        document.querySelectorAll("[data-home]").forEach(a => { a.href = withLang("./"); });
-        document.querySelectorAll("[data-home-hash]").forEach(a => { a.href = withLang("./#" + a.dataset.homeHash); });
+        document.querySelectorAll("[data-home]").forEach(a => { a.href = withLang("v1.html"); });
+        document.querySelectorAll("[data-home-hash]").forEach(a => { a.href = withLang("v1.html#" + a.dataset.homeHash); });
         document.querySelectorAll("[data-page]").forEach(a => { a.href = withLang(a.dataset.page); });
         document.getElementById("langSelect").value = lang;
         renderTour();

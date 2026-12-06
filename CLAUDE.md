@@ -8,11 +8,27 @@ Static, multilingual (RU default, EN, ZH, AR, TR, HI) landing page for ФарМ�
 
 Preview locally with any static server, e.g. `python3 -m http.server 8000`, then open http://localhost:8000 (append `?lang=en`, `?lang=ar`, etc. to force a language).
 
-## Architecture
+## Home page: `index.html` (regulatory-dossier offer)
+
+Since December 2026 the home page presents only what is in the commercial offer `КП_ФарМозг.docx` (kept outside this repo, in `~/PharmAI/media/`): the platform and its four agents (translation, dossier completeness, SmPC/PIL, dossier intake and eCTD assembly), the regulatory base, ROI with a calculator, prices (on-premise subscription and cloud tariff), the 3-month pilot, deployment, terms/support/development, the team and the contact form. Sections follow the offer's order; the HTML comments name the offer section (CORE-01, MOD-02, COMM-03…). The offer was written for one company: never name it.
+
+- RU and EN only. Russian is the markup itself; English is `offer.i18n.js` (`window.OFFER_I18N.en`, keys = `data-o`, `data-o-alt`, `data-o-ph`; values may hold HTML). Shared strings (the Пуансон-менеджер banner, form labels, footer, brand) still come from `i18n.js` through `data-i18n`. A visitor whose saved language is ZH/AR/TR/HI sees English; the saved choice is not overwritten unless they switch.
+- The Пуансон-менеджер banner is the same markup as on the old page; keep it.
+- The software is credited to its developer, Лаборатория перспективных технологий (https://lpt.digital/): hero, platform section, team section, footer.
+- Team photos of Гогричиани and Полякова are in `images/team/` (cropped from the trajectory document).
+- Screenshots are in `images/offer/` (from the PharmAI user guide, demo data only) plus `images/platform/dashboard_work.jpg` and `assignments.jpg`.
+- The contact form posts to the same endpoint; `interest` starts with «Платформа для регистрационного досье — <agent>» and «Формат: …» in Russian.
+- Check after an edit: every `data-o*` key has an entry in `OFFER_I18N.en`, no console errors, no horizontal overflow at 390 px.
+
+## Previous version: `v1.html`
+
+The former home page (catalog of agents, AI-first systems and courses, platform system cards, press, appeal) is kept as `v1.html`, marked `noindex` and linked from nowhere on the new home page. The system pages (`qms.html`, `ectd.html`, `tasks.html`, `pv.html`, rendered by `tool-page.js`) belong to it and link back to `v1.html`. Everything below describes `v1.html` and the pages around it; the old index's rules now apply to `v1.html`.
+
+## Architecture (v1.html)
 
 The site is a handful of files that only work together:
 
-- **`index.html`**: all markup, all CSS (inline `<style>`), and all app logic (inline `<script>` at the bottom). It loads `i18n.js`, then `i18n.zh.js`, `i18n.ar.js`, `i18n.tr.js` and `i18n.hi.js`. The script tags carry a `?v=N` cache-buster: bump it whenever the i18n files change, or visitors can get a new page with stale scripts.
+- **`v1.html`** (formerly `index.html`): all markup, all CSS (inline `<style>`), and all app logic (inline `<script>` at the bottom). It loads `i18n.js`, then `i18n.zh.js`, `i18n.ar.js`, `i18n.tr.js` and `i18n.hi.js`. The script tags carry a `?v=N` cache-buster: bump it whenever the i18n files change, or visitors can get a new page with stale scripts.
 - **`i18n.js`**: all content and data, as globals:
   - `window.I18N = { ru: {...}, en: {...} }`: UI strings keyed by id. Supports `{var}` placeholders, filled by `t(key, vars)`. A missing key falls back to `en` (to `ru` for Russian), and then to the key itself.
   - `window.PRODUCTS` (AI-first systems), `window.AGENTS` (ready agents), `window.COURSES` (training programs): catalog items. Localized fields are `{ ru, en }` objects, resolved by `loc(value, lang)`, with the same English fallback. Non-localized fields (such as the `forms` and `topics` arrays and some `name`s) are plain strings.

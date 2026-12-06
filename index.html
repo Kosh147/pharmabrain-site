@@ -3,110 +3,44 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>ФарМозг — AI-агенты, AI-first системы и обучение для фармацевтики</title>
-    <meta name="description" content="Готовые AI-агенты, AI-first системы и учебная траектория «Цифровая трансформация и ИИ в GxP»."/>
+    <title>ФарМозг — ИИ-платформа для регистрационного досье</title>
+    <meta name="description" content="ФарМозг берёт на себя механическую проверку регистрационного досье: перевод, оценка полноты, подготовка ОХЛП, сборка пакета eCTD. По каждому выводу — документ, страница, цитата."/>
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --navy: #0b1f3a;
-            --navy-2: #122a4a;
-            --teal: #0d9b8a;
-            --teal-2: #0a7a6e;
-            --teal-s: #e6f7f4;
-            --bg: #f4f7fb;
-            --card: #ffffff;
-            --text: #162436;
-            --muted: #5c6f84;
-            --line: #e2e8f0;
-            --amber: #c9841a;
-            --red: #c44b4b;
+            --navy: #0b1f3a; --navy-2: #122a4a;
+            --teal: #0d9b8a; --teal-2: #0a7a6e; --teal-s: #e6f7f4;
+            --bg: #f4f7fb; --card: #ffffff; --text: #162436; --muted: #5c6f84; --line: #e2e8f0;
+            --amber: #c9841a; --red: #c44b4b;
             --shadow: 0 18px 50px rgba(11, 31, 58, 0.12);
             --radius: 18px;
         }
         * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            margin: 0;
-            font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-            color: var(--text);
-            background: var(--bg);
-            line-height: 1.55;
-        }
+        html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+        body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
         a { color: inherit; }
         img { max-width: 100%; display: block; }
         button, input, select, textarea { font-family: inherit; }
         .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
 
         /* Nav */
-        .nav {
-            position: sticky; top: 0; z-index: 50;
-            backdrop-filter: blur(16px);
-            background: rgba(255,255,255,0.86);
-            border-bottom: 1px solid var(--line);
-        }
-        .nav-inner {
-            display: flex; align-items: center; justify-content: space-between;
-            height: 68px; gap: 24px;
-        }
-        .logo {
-            display: flex; align-items: center;
-            text-decoration: none;
-        }
-        .logo img {
-            height: 52px; width: auto; display: block;
-        }
+        .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px); background: rgba(255,255,255,0.86); border-bottom: 1px solid var(--line); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+        .logo { display: flex; align-items: center; text-decoration: none; }
+        .logo img { height: 52px; width: auto; display: block; }
         .nav-links { display: flex; gap: 16px; align-items: center; margin-left: auto; }
-        .nav-links a {
-            text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 600;
-        }
+        .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
         .nav-links a:hover { color: var(--navy); }
-        .nav-cta {
-            background: var(--navy); color: #fff !important;
-            padding: 10px 16px; border-radius: 999px;
-        }
+        .nav-cta { background: var(--navy); color: #fff !important; padding: 10px 16px; border-radius: 999px; }
         .nav-tools { display: flex; align-items: center; gap: 10px; }
-        .lang-select {
-            width: auto; padding: 7px 28px 7px 12px; border: 1px solid var(--line); border-radius: 999px;
-            font-weight: 800; font-size: 12px; color: var(--navy); background-color: #fff; cursor: pointer;
-        }
-        .menu-btn {
-            display: none; background: none; border: 1px solid var(--line);
-            border-radius: 10px; padding: 8px 10px; cursor: pointer;
-        }
-
-        /* Scripts without Plus Jakarta Sans glyphs */
-        :lang(zh) body { font-family: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
-        :lang(ar) body { font-family: "Plus Jakarta Sans", "Geeza Pro", Tahoma, "Noto Sans Arabic", sans-serif; }
-        :lang(hi) body { font-family: "Plus Jakarta Sans", "Kohinoor Devanagari", Mangal, "Noto Sans Devanagari", sans-serif; }
-        html:lang(zh) h1, html:lang(zh) h2, html:lang(ar) h1, html:lang(ar) h2, html:lang(hi) h1, html:lang(hi) h2 { letter-spacing: 0; line-height: 1.3; }
-        html:lang(zh) .kicker, html:lang(ar) .kicker, html:lang(hi) .kicker { letter-spacing: .02em; }
-        html:lang(hi) h1, html:lang(hi) h2, html:lang(hi) h3 { line-height: 1.45; }
-
-        /* Right-to-left (Arabic) */
-        [dir="rtl"] .hero::before { background: linear-gradient(270deg, rgba(8,20,38,.92) 0%, rgba(8,20,38,.78) 48%, rgba(8,20,38,.45) 100%); }
-        [dir="rtl"] .nav-links { margin-left: 0; margin-right: auto; }
-        [dir="rtl"] .flow-steps li { padding: 10px 18px 10px 0; border-left: 0; border-right: 2px solid #cde8e3; }
-        [dir="rtl"] .flow-steps li:last-child { border-right-color: transparent; }
-        [dir="rtl"] .flow-steps li::before { left: auto; right: -5px; }
-        [dir="rtl"] .press-quote { border-left: 0; border-right: 4px solid var(--teal); }
-        [dir="rtl"] .appeal-faces img:first-child { left: auto; right: 0; }
-        [dir="rtl"] .appeal-faces img:last-child { left: auto; right: 40px; }
-        [dir="rtl"] .offer-tab { text-align: right; }
-        [dir="rtl"] .buy-aside ul { padding-left: 0; padding-right: 18px; }
-        [dir="rtl"] .modal-panel { right: auto; left: 0; }
-        [dir="rtl"] .modal-close { right: auto; left: 14px; }
-        [dir="rtl"] .lang-select { padding: 7px 12px 7px 28px; }
+        .lang-select { width: auto; padding: 7px 28px 7px 12px; border: 1px solid var(--line); border-radius: 999px; font-weight: 800; font-size: 12px; color: var(--navy); background-color: #fff; cursor: pointer; }
+        .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; }
 
         /* Buttons */
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 13px 20px; border-radius: 999px; text-decoration: none;
-            font-weight: 700; font-size: 0.95rem; border: 0; cursor: pointer;
-            transition: transform .15s ease, background .15s ease;
-        }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.95rem; border: 0; cursor: pointer; transition: transform .15s ease, background .15s ease; }
         .btn:hover { transform: translateY(-1px); }
         .btn-primary { background: #fff; color: var(--navy); }
         .btn-navy { background: var(--navy); color: #fff; }
@@ -114,411 +48,270 @@
         .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.28); }
         .btn-line { background: #fff; color: var(--navy); border: 1px solid var(--line); }
 
-        /* Separate-product banner (Пуансон-менеджер, not AI) */
-        .product-banner {
-            background: linear-gradient(90deg, #fff4df 0%, #fffaf1 55%, #fff 100%);
-            border-bottom: 1px solid #f0dfbd;
-        }
-        [dir="rtl"] .product-banner { background: linear-gradient(270deg, #fff4df 0%, #fffaf1 55%, #fff 100%); }
+        /* Separate-product banner (Пуансон-менеджер, not AI): same as v1.html */
+        .product-banner { background: linear-gradient(90deg, #fff4df 0%, #fffaf1 55%, #fff 100%); border-bottom: 1px solid #f0dfbd; }
         .pb-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; padding: 16px 0; }
         .pb-shot { display: block; width: 168px; border-radius: 10px; overflow: hidden; border: 1px solid #ead7b0; box-shadow: 0 8px 22px rgba(11,31,58,.10); }
         .pb-shot img { width: 100%; height: auto; aspect-ratio: 1189/783; object-fit: cover; object-position: top left; }
-        .pb-tag {
-            display: inline-block; background: var(--amber); color: #fff; border-radius: 999px;
-            padding: 3px 10px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
-        }
+        .pb-tag { display: inline-block; background: var(--amber); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
         .pb-name { display: block; margin: 6px 0 2px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
         .pb-copy p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 720px; }
         .pb-cta { white-space: nowrap; }
 
         /* Hero */
-        .hero {
-            position: relative; color: #fff; overflow: hidden;
-            background: var(--navy) url("images/hero-bg.jpg") center/cover no-repeat;
-        }
-        .hero::before {
-            content: ""; position: absolute; inset: 0;
-            background: linear-gradient(90deg, rgba(8,20,38,.92) 0%, rgba(8,20,38,.78) 48%, rgba(8,20,38,.45) 100%);
-        }
-        .hero-grid {
-            position: relative; z-index: 1;
-            display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px;
-            align-items: center; padding: 72px 0 64px;
-        }
-        .eyebrow {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(13,155,138,.16); color: #9ee8dc;
-            border: 1px solid rgba(13,155,138,.35);
-            padding: 6px 12px; border-radius: 999px;
-            font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-        }
-        .hero h1 {
-            margin: 18px 0 16px; font-size: clamp(2.1rem, 4.4vw, 3.6rem);
-            line-height: 1.08; letter-spacing: -0.04em; font-weight: 800;
-        }
-        .hero-lead { font-size: 1.12rem; color: #d5deea; max-width: 540px; margin: 0 0 28px; }
+        .hero { position: relative; color: #fff; overflow: hidden; background: var(--navy) url("images/hero-bg.jpg") center/cover no-repeat; }
+        .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,20,38,.94) 0%, rgba(8,20,38,.82) 50%, rgba(8,20,38,.5) 100%); }
+        .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 72px 0 64px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(13,155,138,.16); color: #9ee8dc; border: 1px solid rgba(13,155,138,.35); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+        .hero h1 { margin: 18px 0 16px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 800; }
+        .hero-lead { font-size: 1.1rem; color: #d5deea; max-width: 560px; margin: 0 0 28px; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-        .hero-meta { display: flex; gap: 22px; margin-top: 28px; color: #b7c5d6; font-size: 13px; font-weight: 600; }
+        .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; color: #b7c5d6; font-size: 13px; font-weight: 600; }
         .hero-meta span { display: flex; align-items: center; gap: 8px; }
         .hero-meta span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
-        .shot-wrap {
-            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
-            border-radius: 20px; padding: 10px; box-shadow: var(--shadow);
-        }
-        .shot-wrap img { border-radius: 12px; }
+        .hero-dev { margin: 22px 0 0; font-size: 13px; color: #9fb2c8; }
+        .hero-dev a, .dev-link { color: #9ee8dc; font-weight: 700; }
+        .shot-wrap { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 10px; box-shadow: var(--shadow); }
+        .shot-wrap .shot { border: 0; border-radius: 12px; }
+        .shot-cap { margin: 10px 4px 0; font-size: 12.5px; color: #b7c5d6; }
 
         /* Sections */
         section { padding: 88px 0; }
+        section.white { background: #fff; }
         .kicker { color: var(--teal-2); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; }
         h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.03em; margin: 0 0 12px; line-height: 1.2; }
-        .sub { color: var(--muted); font-size: 1.05rem; max-width: 720px; margin: 0; }
+        h3 { letter-spacing: -0.01em; }
+        .sub { color: var(--muted); font-size: 1.05rem; max-width: 760px; margin: 0; }
+        .lead-big { font-size: 1.3rem; line-height: 1.45; font-weight: 600; color: var(--navy); max-width: 900px; margin: 0; }
 
-        /* Why */
-        .why { background: #fff; }
-        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
-        .why-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--bg); }
-        .why-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--teal-2); }
-        .why-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-        .why-quote {
-            display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: center;
-            margin: 36px 0 0; padding: 26px; border-radius: 20px; background: var(--navy); color: #fff;
-        }
-        .why-quote img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
-        .why-quote blockquote { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
-        .why-quote figcaption { color: #9ee8dc; font-size: 13px; font-weight: 700; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 34px; }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+        section.white .card { background: var(--bg); }
+        .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+        .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+        .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--teal-s); color: var(--teal-2); font-weight: 800; margin-bottom: 12px; }
+        .callout { margin: 26px 0 0; padding: 18px 22px; border-radius: 14px; background: var(--teal-s); border: 1px solid #bfe6df; color: var(--navy); font-weight: 600; }
+        .note { margin: 18px 0 0; color: var(--muted); font-size: 0.92rem; }
+        .note b { color: var(--navy); }
 
-        /* Appeal (Wikipedia-style founders' letter) */
-        .appeal .container { width: min(920px, calc(100% - 40px)); }
-        .appeal-card {
-            display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: start; background: #fffdf4; border: 1px solid #eadfb8;
-            border-radius: 20px; padding: 34px; box-shadow: var(--shadow);
-        }
-        .appeal-faces { position: relative; height: 230px; }
-        .appeal-faces img {
-            position: absolute; width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
-            border: 5px solid #fffdf4; filter: grayscale(1) contrast(1.05);
-        }
-        .appeal-faces img:first-child { top: 0; left: 0; }
-        .appeal-faces img:last-child { top: 86px; left: 40px; }
-        .appeal-text h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
-        .appeal-text p { margin: 0 0 14px; font-size: 1.05rem; }
-        .appeal-text mark { background: #fff0a0; padding: 0 3px; font-weight: 700; }
-        .appeal-sign { font-style: italic; color: var(--muted); }
-        .appeal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+        /* Problem example */
+        .mismatch { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin-top: 30px; max-width: 760px; }
+        .mm-doc { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+        .mm-doc small { display: block; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+        .mm-doc strong { font-size: 1.15rem; }
+        .mm-vs { color: var(--red); font-weight: 800; font-size: 1.4rem; }
 
-        /* Press */
-        .press { background: #fff; }
-        .press-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
-        .press-stat { background: var(--teal); color: #fff; border-radius: 16px; padding: 18px; }
-        .press-stat strong { display: block; font-size: 2rem; letter-spacing: -0.03em; line-height: 1.1; }
-        .press-stat span { display: block; margin-top: 6px; font-size: 0.88rem; color: #e0f6f2; }
-        .press-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
-        .press-quote { margin: 0; padding: 22px; background: var(--bg); border-radius: 16px; border-left: 4px solid var(--teal); }
-        .press-quote blockquote { margin: 0 0 10px; font-size: 0.98rem; font-weight: 600; }
-        .press-quote figcaption { color: var(--teal-2); font-size: 13px; font-weight: 700; }
+        /* Chat-bot comparison */
+        .vs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 34px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+        .vs > div { padding: 24px; }
+        .vs > div:first-child { background: #f7f9fc; border-right: 1px solid var(--line); }
+        .vs h3 { margin: 0 0 12px; font-size: 1.05rem; }
+        .vs ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.94rem; }
+        .vs li + li { margin-top: 6px; }
+        .vs > div:last-child h3 { color: var(--teal-2); }
+        .vs > div:last-child ul { color: var(--text); }
 
-        /* Principle */
-        .principle { background: #fff; }
-        .flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
-        .flow-card {
-            border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
-            background: var(--bg);
-        }
-        .flow-card h3 { margin: 0 0 10px; font-size: 1.05rem; }
-        .flow-card img {
-            width: 100%; border-radius: 12px; margin-bottom: 14px;
-            aspect-ratio: 16/9; object-fit: cover; object-position: top left;
-            border: 1px solid var(--line);
-        }
-        .flow-steps { list-style: none; padding: 0; margin: 0; }
-        .flow-steps li {
-            position: relative; padding: 10px 0 10px 18px;
-            border-left: 2px solid #cde8e3; color: var(--muted); font-size: 0.92rem;
-        }
-        .flow-steps li:last-child { border-left-color: transparent; }
-        .flow-steps li::before {
-            content: ""; position: absolute; left: -5px; top: 16px;
-            width: 8px; height: 8px; border-radius: 50%; background: var(--teal);
-        }
-        .flow-steps strong { color: var(--text); }
+        /* Agents */
+        .agent-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 34px; }
+        .agent-tab { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 14px 16px; cursor: pointer; font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+        .agent-tab small { display: block; color: var(--muted); font-weight: 600; font-size: 12px; margin-top: 2px; }
+        .agent-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+        .agent-tab.active small { color: #b7c5d6; }
+        .agent { display: none; margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+        .agent.active { display: block; }
+        .agent-head { display: grid; grid-template-columns: 1.05fr .95fr; gap: 32px; align-items: start; }
+        .agent-head h3 { margin: 0 0 10px; font-size: 1.5rem; letter-spacing: -0.02em; }
+        .agent-head p { margin: 0 0 10px; color: var(--muted); }
+        .agent-head p.agent-in { font-size: 0.9rem; background: var(--bg); border-radius: 12px; padding: 12px 14px; color: var(--navy-2); }
+        .shots { display: grid; gap: 8px; }
+        .shot { display: block; width: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: zoom-in; background: #f3f6fa; padding: 0; }
+        .shot img { width: 100%; height: auto; }
+        .shot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .shot-crop img { height: 260px; object-fit: cover; object-position: top left; }
+        .cap { font-size: 12.5px; color: var(--muted); margin: 4px 2px 0; }
+        h4 { margin: 28px 0 12px; font-size: 1rem; color: var(--navy); }
+        .tbl-wrap { overflow-x: auto; }
+        table.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff; }
+        .tbl th, .tbl td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        .tbl th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #f7f9fc; }
+        .tbl td:first-child { font-weight: 700; color: var(--navy); }
+        .tbl-num td:not(:first-child), .tbl-num th:not(:first-child) { text-align: right; white-space: nowrap; }
+        .tbl tr.hl td { background: var(--teal-s); }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+        .out-list, .check-list { list-style: none; padding: 0; margin: 0; }
+        .out-list li, .check-list li { position: relative; padding: 6px 0 6px 26px; font-size: 0.93rem; color: var(--text); }
+        .out-list li::before { content: "→"; position: absolute; left: 2px; color: var(--teal); font-weight: 800; }
+        .check-list li::before { content: "✓"; position: absolute; left: 3px; color: var(--teal); font-weight: 800; }
+        .why-list { display: grid; gap: 10px; }
+        .why-list div { padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 0.92rem; color: var(--muted); }
+        .why-list b { color: var(--navy); }
 
-        /* Buy */
-        .buy-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 28px; margin-top: 40px; }
-        .steps { display: grid; gap: 14px; }
-        .step {
-            display: grid; grid-template-columns: 48px 1fr; gap: 16px;
-            background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px;
-        }
-        .num {
-            width: 48px; height: 48px; border-radius: 14px;
-            background: var(--navy); color: #fff; display: grid; place-items: center;
-            font-weight: 800;
-        }
-        .step h3 { margin: 0 0 4px; font-size: 1.02rem; }
-        .step p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-        .buy-aside {
-            background: var(--navy); color: #fff; border-radius: 20px; padding: 28px;
-        }
-        .buy-aside h3 { margin: 0 0 10px; }
-        .buy-aside p { color: #c9d6e6; margin: 0 0 18px; }
-        .buy-aside ul { margin: 0; padding-left: 18px; color: #d7e2ee; }
-        .buy-aside li { margin: 8px 0; }
+        /* Platform */
+        .layers .tbl td:first-child { width: 190px; }
+        .shot-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 30px; }
+        .shot-strip .shot img { height: 210px; object-fit: cover; object-position: top left; }
+        .dev-note { margin-top: 18px; padding: 18px 22px; border-radius: 14px; background: var(--navy); color: #d5deea; font-size: 0.95rem; }
+        .dev-note strong { color: #fff; }
 
-        /* Catalog */
-        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 22px; }
-        .filter {
-            border: 1px solid var(--line); background: #fff; color: var(--muted);
-            border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
-        }
-        .filter.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-        .prio-note { color: var(--muted); font-size: 13px; margin: -8px 0 18px; }
-        .offer-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 28px 0 8px; }
-        .offer-tab {
-            text-align: left; border: 1px solid var(--line); background: #fff;
-            border-radius: 16px; padding: 16px 18px; cursor: pointer; color: var(--text);
-        }
-        .offer-tab strong { display: block; font-size: 1.02rem; }
-        .offer-tab span { display: block; margin-top: 4px; color: var(--muted); font-size: 0.86rem; }
-        .offer-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-        .offer-tab.active span { color: #c9d6e6; }
-        .catalog-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-        }
-        .product-card {
-            background: #fff; border: 1px solid var(--line); border-radius: 18px;
-            overflow: hidden; display: flex; flex-direction: column;
-            transition: transform .18s ease, box-shadow .18s ease;
-        }
-        .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-        .product-shot { background: #eaf0f6; aspect-ratio: 16/10; overflow: hidden; }
-        .product-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-        .course-shot {
-            height: 100%; display: flex; flex-direction: column; justify-content: flex-end;
-            padding: 18px 18px 16px; color: #fff;
-            background: linear-gradient(145deg, #0b1f3a, #1a4a6e);
-        }
-        .course-shot--basic { background: linear-gradient(145deg, #0b1f3a, #1a4a6e); }
-        .course-shot--intermediate { background: linear-gradient(145deg, #0a5c54, #0d9b8a); }
-        .course-shot--advanced { background: linear-gradient(145deg, #122a4a, #2a5a8a); }
-        .course-shot--expert { background: linear-gradient(145deg, #6a4a10, #c9841a); }
-        .course-shot[hidden], #modalImg[hidden], #modalPage[hidden] { display: none !important; }
-        .course-hours { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; }
-        .course-level { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .88; }
-        .modal-shot .course-shot { min-height: 160px; }
-        .product-body { padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-        .product-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-        .badge {
-            font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
-            background: var(--teal-s); color: var(--teal-2); padding: 4px 8px; border-radius: 999px;
-        }
-        .badge.muted { background: var(--bg); color: var(--muted); }
-        .product-body h3 { margin: 0; font-size: 1.12rem; letter-spacing: -0.02em; }
-        .product-body p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .tag { background: var(--bg); color: var(--navy-2); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
-        .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
-        .card-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+        /* ROI calculator */
+        .calc { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; }
+        .calc-in { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+        .calc-in fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+        .calc-in legend { font-weight: 800; color: var(--navy); margin-bottom: 8px; font-size: .95rem; }
+        .calc-row { display: grid; grid-template-columns: 1fr 170px; gap: 12px; align-items: center; margin-bottom: 8px; }
+        .calc-row label { font-weight: 600; font-size: 13px; color: var(--muted); margin: 0; }
+        .calc-row input, .calc-row select { padding: 8px 10px; font-size: 14px; text-align: right; }
+        .calc-row select { text-align: left; font-size: 13px; }
+        .calc-out { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 6px; align-self: start; position: sticky; top: 90px; }
+        .calc-out .line { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 0.93rem; color: #c9d6e6; }
+        .calc-out .line b { color: #fff; white-space: nowrap; }
+        .calc-out .total { font-size: 1.05rem; color: #fff; border-bottom: 0; align-items: baseline; }
+        .calc-out .total b { color: #9ee8dc; font-size: 1.5rem; }
+        .calc-out small { color: #8fa3ba; font-size: 12px; }
 
-        /* Layer */
-        .layer { background: #fff; }
-        .layer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
-        .layer-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg); }
-        .layer-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
-        .layer-copy { padding: 20px; }
-        .layer-copy h3 { margin: 0 0 8px; }
-        .layer-copy p { margin: 0; color: var(--muted); }
+        /* Pricing */
+        .price-tabs { display: inline-flex; gap: 6px; margin-top: 30px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px; }
+        .price-tab { border: 0; background: none; padding: 10px 18px; border-radius: 999px; font-weight: 700; color: var(--muted); cursor: pointer; font-size: .95rem; }
+        .price-tab.active { background: var(--navy); color: #fff; }
+        .price-pane { display: none; margin-top: 22px; }
+        .price-pane.active { display: block; }
+        .price-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .price-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+        .price-card.main { border: 2px solid var(--teal); }
+        .price-card h3 { margin: 0; font-size: 1.1rem; }
+        .price { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+        .price small { font-size: .95rem; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+        .price-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+        .price-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+        .price-card .tbl td { padding: 8px 4px; }
+        .tag { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-2); background: var(--teal-s); padding: 4px 10px; border-radius: 999px; }
 
-        /* Advantages */
-        .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
-        .adv {
-            background: var(--navy); color: #fff; border-radius: 18px; padding: 22px;
-        }
-        .adv h3 { margin: 0 0 8px; font-size: 1.05rem; }
-        .adv p { margin: 0; color: #c9d6e6; font-size: 0.92rem; }
+        /* Pilot */
+        .pilot { background: linear-gradient(135deg, #0b1f3a 0%, #0e3350 100%); color: #fff; }
+        .pilot .kicker { color: #9ee8dc; }
+        .pilot .sub { color: #c9d6e6; }
+        .pilot h4 { color: #fff; }
+        .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+        .tl { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 20px; }
+        .tl small { color: #9ee8dc; font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+        .tl h3 { margin: 6px 0 8px; font-size: 1.05rem; }
+        .tl p { color: #c9d6e6; font-size: .9rem; margin: 0; }
+        .pilot .tbl { background: transparent; color: #e8eef5; }
+        .pilot .tbl th { background: rgba(255,255,255,.06); color: #9fb2c8; }
+        .pilot .tbl td, .pilot .tbl th { border-color: rgba(255,255,255,.12); }
+        .pilot .tbl td:first-child { color: #fff; }
+        .exit { margin-top: 24px; padding: 20px 22px; border-radius: 14px; border: 1px dashed rgba(158,232,220,.5); }
+        .exit h3 { margin: 0 0 8px; font-size: 1.05rem; }
+        .exit ul { margin: 0; padding-left: 18px; color: #c9d6e6; font-size: .92rem; }
+
+        /* Accordions */
+        details.acc { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-top: 12px; }
+        details.acc summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; gap: 16px; }
+        details.acc summary::-webkit-details-marker { display: none; }
+        details.acc summary::after { content: "+"; color: var(--teal); font-size: 1.3rem; line-height: 1; }
+        details.acc[open] summary::after { content: "−"; }
+        details.acc .acc-body { padding: 0 22px 22px; font-size: .94rem; }
+        details.acc .acc-body p { margin: 0 0 10px; color: var(--muted); }
+        details.acc .acc-body p b { color: var(--navy); }
+        details.acc .acc-body ul { margin: 0 0 10px; padding-left: 18px; color: var(--muted); }
+        section.white details.acc { background: var(--bg); }
 
         /* Team */
-        .team { background: #fff; }
-        .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; max-width: 860px; }
-        .team-card {
-            display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: center;
-            border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--bg);
-        }
-        .team-card img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+        .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
+        .team-card { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: start; border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--bg); }
+        .team-card img, .mono { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+        .mono { display: grid; place-items: center; background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%); color: #fff; font-weight: 800; font-size: 1.6rem; letter-spacing: .02em; }
         .team-card h3 { margin: 0 0 4px; font-size: 1.1rem; }
         .team-card .role { color: var(--teal-2); font-weight: 700; font-size: 13px; margin: 0 0 6px; }
-        .team-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+        .team-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+        .dev-card { margin-top: 18px; display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; border-radius: 18px; padding: 22px 24px; background: var(--navy); color: #d5deea; }
+        .dev-card .mono { width: 64px; height: 64px; font-size: 1.05rem; }
+        .dev-card h3 { margin: 0 0 4px; color: #fff; font-size: 1.1rem; }
+        .dev-card p { margin: 0; font-size: .92rem; }
 
         /* Contact */
         #contact { background: var(--navy); color: #fff; }
         #contact .sub { color: #c9d6e6; }
         .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; }
-        .form {
-            background: #fff; color: var(--text); border-radius: 20px; padding: 28px;
-        }
+        .form { background: #fff; color: var(--text); border-radius: 20px; padding: 28px; }
         .form-row { margin-bottom: 14px; }
         label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; }
-        input, select, textarea {
-            width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
-            font-size: 15px; background: #fff;
-        }
+        input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; background: #fff; }
         textarea { min-height: 110px; resize: vertical; }
         .map-card { color: #d7e2ee; }
         .map-card h3 { margin: 0 0 8px; color: #fff; }
+        .map-card a { color: #fff; }
         iframe { width: 100%; height: 280px; border: 0; border-radius: 16px; margin-top: 12px; }
-
-        footer {
-            background: #081422; color: #9aabc0; padding: 28px 0; font-size: 14px;
-        }
-        footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-        footer a { color: #e8eef5; text-decoration: none; }
-
-        /* Modal */
-        .modal {
-            position: fixed; inset: 0; z-index: 80; display: none;
-            background: rgba(8,20,38,.55);
-        }
-        .modal.open { display: block; }
-        .modal-panel {
-            position: absolute; right: 0; top: 0; bottom: 0; width: min(640px, 100%);
-            background: #fff; overflow: auto; box-shadow: var(--shadow);
-        }
-        .modal-shot { background: #eaf0f6; }
-        .modal-shot img { width: 100%; }
-        .modal-body { padding: 24px; }
-        .modal-close {
-            position: absolute; top: 14px; right: 14px; z-index: 2;
-            width: 36px; height: 36px; border: 0; border-radius: 50%;
-            background: rgba(255,255,255,.92); cursor: pointer; font-size: 20px;
-        }
-        .ai-list { list-style: none; padding: 0; margin: 12px 0 0; }
-        .ai-list li {
-            padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem;
-        }
-        .ai-list strong { display: block; margin-bottom: 2px; }
-        .modal-about {
-            margin-top: 16px; padding: 14px 16px;
-            background: var(--bg); border-radius: 12px; border: 1px solid var(--line);
-        }
-        .modal-about p { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
-        .modal-about p:last-child { margin-bottom: 0; }
-
-        .toast {
-            display: none; margin-top: 12px; padding: 12px; border-radius: 12px; font-weight: 600; text-align: center;
-        }
+        .toast { display: none; margin-top: 12px; padding: 12px; border-radius: 12px; font-weight: 600; text-align: center; }
         .toast.ok { display: block; background: #d4edda; color: #155724; }
         .toast.err { display: block; background: #f8d7da; color: #721c24; }
 
-        /* New on the platform (hero links) */
-        .hero-new { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: -8px 0 26px; color: #9ee8dc; font-size: 13px; font-weight: 700; }
-        .hero-new-links { display: flex; flex-wrap: wrap; gap: 8px; }
-        .hero-new-links a {
-            color: #fff; text-decoration: none; font-weight: 700; font-size: 13px;
-            border: 1px solid rgba(158,232,220,.45); background: rgba(13,155,138,.18);
-            padding: 6px 12px; border-radius: 999px;
-        }
-        .hero-new-links a:hover { background: rgba(13,155,138,.35); }
+        footer { background: #081422; color: #9aabc0; padding: 28px 0; font-size: 14px; }
+        footer .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+        footer a { color: #e8eef5; text-decoration: none; }
+        footer a.dev-link { color: #9ee8dc; }
 
-        /* Platform systems (window.PLATFORM) */
-        .platform { background: #fff; }
-        .platform-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 36px 0 22px; }
-        .platform-card {
-            display: flex; flex-direction: column; text-decoration: none; color: inherit;
-            background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-        .platform-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-        .platform-shot { aspect-ratio: 16/10; overflow: hidden; background: #eaf0f6; border-bottom: 1px solid var(--line); }
-        .platform-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-        .platform-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-        .platform-body h3 { margin: 0; font-size: 1.3rem; letter-spacing: -0.02em; }
-        .platform-body p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-        .pf-tag { color: var(--teal-2); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-        .platform-foot {
-            margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
-            display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 700;
-        }
-        .platform-foot span:first-child { color: var(--navy-2); }
-        .pf-open { color: var(--teal-2); }
-
-        /* Plans: Individual (cloud) and Enterprise (same markup as on the system pages) */
-        .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
-        .plan { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; }
-        .plan.main { border: 2px solid var(--teal); box-shadow: var(--shadow); }
-        .plan-tag { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-2); background: var(--teal-s); padding: 4px 10px; border-radius: 999px; }
-        .plan h3 { margin: 12px 0 0; font-size: 1.5rem; letter-spacing: -0.02em; }
-        .plan .lead { margin: 8px 0 0; color: var(--muted); }
-        .plan .btn { margin-top: auto; align-self: flex-start; }
-        .plans-note { margin: 18px 0 0; color: var(--muted); font-size: 0.95rem; }
-        .check-list { list-style: none; padding: 0; margin: 14px 0 22px; }
-        .check-list li { position: relative; padding: 7px 0 7px 26px; }
-        .check-list li::before { content: "✓"; position: absolute; left: 0; top: 7px; color: var(--teal); font-weight: 800; }
-        [dir="rtl"] .check-list li { padding-left: 0; padding-right: 26px; }
-        [dir="rtl"] .check-list li::before { left: auto; right: 0; }
+        /* Lightbox */
+        .lb { position: fixed; inset: 0; z-index: 90; background: rgba(8,20,38,.86); display: none; align-items: center; justify-content: center; padding: 30px; flex-direction: column; gap: 12px; cursor: zoom-out; }
+        .lb.open { display: flex; }
+        .lb img { max-width: min(1400px, 100%); max-height: 84vh; border-radius: 10px; background: #fff; }
+        .lb p { color: #d5deea; margin: 0; font-size: .95rem; text-align: center; max-width: 900px; }
 
         @media (max-width: 1080px) {
-            .platform-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: .86rem; }
+            .grid-4, .timeline { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 980px) {
-            .plans { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 640px) {
-            .platform-grid { grid-template-columns: 1fr; }
-            .plan { padding: 22px; }
-        }
-
-        @media (max-width: 980px) {
-            .hero-grid, .buy-grid, .catalog-grid, .layer-grid, .adv-grid, .contact-grid, .flow-grid, .team-grid, .why-grid, .press-quotes, .appeal-card {
-                grid-template-columns: 1fr;
-            }
-            .catalog-grid { grid-template-columns: 1fr 1fr; }
-            .nav-links { display: none; }
-            .nav-links { margin-left: 0; }
-            .nav-links.open {
-                display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0;
-                background: #fff; padding: 16px; border-bottom: 1px solid var(--line); align-items: flex-start;
-            }
+            .hero-grid, .grid-3, .two-col, .agent-head, .contact-grid, .team-grid, .calc, .vs, .price-cards { grid-template-columns: 1fr; }
+            .vs > div:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+            .agent-tabs { grid-template-columns: 1fr 1fr; }
+            .shot-strip { grid-template-columns: 1fr; }
+            .calc-out { position: static; }
+            .nav-links { display: none; margin-left: 0; }
+            .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: #fff; padding: 16px; border-bottom: 1px solid var(--line); align-items: flex-start; }
             .menu-btn { display: block; }
             .hero-grid { padding: 48px 0; }
-            .offer-tabs { grid-template-columns: 1fr; }
-            .press-stats { grid-template-columns: 1fr 1fr; }
-            .appeal-faces { height: 150px; }
-            .appeal-faces img:last-child { top: 0; left: 110px; }
             .pb-inner { grid-template-columns: auto 1fr; }
             .pb-cta { grid-column: 1 / -1; justify-self: start; }
+            .dev-card { grid-template-columns: auto 1fr; }
+            .dev-card .btn { grid-column: 1 / -1; justify-self: start; }
         }
         @media (max-width: 640px) {
-            .catalog-grid { grid-template-columns: 1fr; }
             .container { width: min(1180px, calc(100% - 28px)); }
             section { padding: 64px 0; }
-            .why-quote { grid-template-columns: 1fr; }
-            .appeal-card { padding: 22px; }
+            .grid-4, .timeline, .agent-tabs, .shot-row { grid-template-columns: 1fr; }
+            .agent { padding: 20px; }
+            .mismatch { grid-template-columns: 1fr; }
+            .mm-vs { text-align: center; }
+            .calc-row { grid-template-columns: 1fr 120px; }
             .pb-inner { grid-template-columns: 1fr; gap: 12px; }
             .pb-shot { display: none; }
+            .team-card { grid-template-columns: 64px 1fr; }
+            .team-card img, .team-card .mono { width: 64px; height: 64px; font-size: 1.2rem; }
+            .price-tabs { display: flex; }
+            .price-tab { flex: 1; padding: 10px 6px; font-size: .85rem; }
         }
     </style>
 </head>
 <body>
     <header class="nav">
         <div class="container nav-inner">
-            <a class="logo" href="#top"><img src="images/logo.png" alt="ФарМозг"></a>
+            <a class="logo" href="#top"><img src="images/logo.png" alt="ФарМозг" data-i18n-alt="brand"></a>
             <nav class="nav-links" id="navLinks">
-                <a href="#platform" data-i18n="nav_platform">Платформа</a>
-                <a href="#plans" data-i18n="nav_plans">Тарифы</a>
-                <a href="#why" data-i18n="nav_about">О нас</a>
-                <a href="#appeal" data-i18n="nav_appeal">Поддержать</a>
-                <a href="#press" data-i18n="nav_press">Пресса</a>
-                <a href="#catalog" data-offer="agents" data-i18n="nav_done">Что сделано</a>
-                <a href="#team" data-i18n="nav_team">Команда</a>
-                <a class="nav-cta" href="#contact" data-i18n="nav_demo">Запросить демо</a>
+                <a href="#solution" data-o="nav_solution">Решение</a>
+                <a href="#agents" data-o="nav_agents">Агенты</a>
+                <a href="#platform" data-o="nav_platform">Платформа</a>
+                <a href="#roi" data-o="nav_roi">Окупаемость</a>
+                <a href="#pricing" data-o="nav_pricing">Стоимость</a>
+                <a href="#team" data-o="nav_team">Команда</a>
+                <a class="nav-cta" href="#pilot" data-o="nav_pilot">Пилот 3 месяца</a>
             </nav>
             <div class="nav-tools">
                 <select class="lang-select" id="langSelect" aria-label="Language" data-i18n-aria="lang">
                     <option value="ru">RU · Русский</option>
                     <option value="en">EN · English</option>
-                    <option value="zh">中文</option>
-                    <option value="ar">العربية</option>
-                    <option value="tr">TR · Türkçe</option>
-                    <option value="hi">हिन्दी</option>
                 </select>
                 <button class="menu-btn" id="menuBtn" data-i18n-aria="menu" aria-label="Меню">☰</button>
             </div>
@@ -537,402 +330,717 @@
         </div>
     </aside>
 
+    <!-- Offer: CORE-02 · Ключевое предложение -->
     <section class="hero" id="top">
         <div class="container hero-grid">
             <div>
-                <div class="eyebrow" data-i18n="hero_eyebrow">ФарМозг · ИИ-стартап для фармы</div>
-                <h1 data-i18n="hero_h1">ИИ, который разбирает фармдокументы и анализирует процессы</h1>
-                <p class="hero-lead" data-i18n="hero_lead">Сотни файлов, несколько языков, требования разных регуляторов и дедлайн подачи досье. ИИ берёт на себя механическую работу — сортировку, проверку, сравнение, перевод, — а решения остаются за специалистом.</p>
-                <div class="hero-new">
-                    <span data-i18n="hero_new">Новое на платформе:</span>
-                    <div class="hero-new-links" id="heroNew"></div>
-                </div>
+                <div class="eyebrow" data-o="hero_eyebrow">ИИ-платформа для регистрационного досье</div>
+                <h1 data-o="hero_h1">Механическую проверку досье — ИИ. Решения — эксперту.</h1>
+                <p class="hero-lead" data-o="hero_lead">ФарМозг читает досье целиком, сверяет документы между собой и с регуляторными требованиями, переводит с контролем терминологии и чисел, готовит проекты ОХЛП и собирает пакет eCTD. По каждому выводу — основание: документ, страница, цитата.</p>
                 <div class="hero-actions">
-                    <a class="btn btn-primary" href="#why" data-i18n="hero_cta_about">Кто мы и зачем</a>
-                    <a class="btn btn-ghost" href="#catalog" data-offer="agents" data-i18n="hero_cta_catalog">Что уже сделали</a>
-                    <a class="btn btn-ghost" href="#appeal" data-i18n="hero_cta_appeal">Поддержать проект</a>
+                    <a class="btn btn-teal" href="#pilot" data-o="hero_cta_pilot">Пилот: 3 месяца без оплаты ПО</a>
+                    <a class="btn btn-ghost" href="#agents" data-o="hero_cta_agents">Четыре агента</a>
+                    <a class="btn btn-ghost" href="#pricing" data-o="hero_cta_price">Стоимость</a>
                 </div>
                 <div class="hero-meta">
-                    <span data-i18n="hero_meta1">85% точность автоклассификации CTD</span>
-                    <span data-i18n="hero_meta2">21 готовый агент</span>
-                    <span data-i18n="hero_meta3">2 основателя + команда ИИ-агентов</span>
+                    <span data-o="hero_meta1">Платформа + 4 агента</span>
+                    <span data-o="hero_meta2">Пользователей — без ограничений</span>
+                    <span data-o="hero_meta3">Журнал аудита по 21 CFR Part 11</span>
+                    <span data-o="hero_meta4">В вашем контуре или в облаке</span>
                 </div>
+                <p class="hero-dev" data-o="hero_dev">Программное обеспечение разработано <a href="https://lpt.digital/" target="_blank" rel="noopener">Лабораторией перспективных технологий</a></p>
             </div>
-            <div class="hero-shot">
+            <div>
                 <div class="shot-wrap">
-                    <img src="images/agents/home.png" data-i18n-alt="hero_shot_alt" alt="Каталог готовых AI-агентов PharmAI">
+                    <button class="shot" type="button" data-cap="cap_dossier_summary"><img src="images/offer/dossier_summary.jpg" width="1360" height="808" alt="Оценка полноты досье" data-o-alt="cap_dossier_summary"></button>
                 </div>
+                <p class="shot-cap" data-o="cap_dossier_summary">Оценка полноты досье: итог по структуре, замечания по документам и очередь ручной проверки.</p>
             </div>
         </div>
     </section>
 
-    <section class="platform" id="platform">
+    <!-- Offer: CORE-01 · problem -->
+    <section id="problem">
         <div class="container">
-            <p class="kicker" data-i18n="pf_kicker">01 · Платформа PharmAI</p>
-            <h2 data-i18n="pf_h2">Системы, внутри которых работают ИИ-агенты</h2>
-            <p class="sub" data-i18n="pf_sub">QMS, регистрация, поручения и фармаконадзор — рабочие системы с электронной подписью и неизменяемой историей. ИИ-агенты встроены в их этапы: черновик готовит модель, решение подписывает специалист.</p>
-            <div class="platform-grid" id="platformGrid"></div>
-            <p class="prio-note" data-i18n="pf_note">Все четыре системы работают на одной платформе: продукты, документы, поручения и подписи у них общие.</p>
+            <p class="kicker" data-o="pr_kicker">01 · Задача</p>
+            <h2 data-o="pr_h2">Написать документ — одна задача. Убедиться, что документы досье не противоречат друг другу, — другая</h2>
+            <p class="sub" data-o="pr_sub">Регистрационное досье — это сотни документов. Они должны быть полными, соответствовать требованиям, не противоречить друг другу и быть корректно переведёнными, если создавались на другом языке.</p>
+            <div class="mismatch">
+                <div class="mm-doc"><small data-o="pr_mm1_s">Раздел 2.3 · Резюме по качеству</small><strong data-o="pr_mm1">Срок годности — 3 года</strong></div>
+                <div class="mm-vs">≠</div>
+                <div class="mm-doc"><small data-o="pr_mm2_s">Раздел 3.2.P.8.1 · Стабильность</small><strong data-o="pr_mm2">Срок годности — 2 года</strong></div>
+            </div>
+            <div class="grid-3">
+                <article class="card"><span class="num">1</span><h3 data-o="pr1_h">Механическая, но требует концентрации</h3><p data-o="pr1_p">Проверка досье во многом повторяющаяся работа. Внимание человека падает при чтении тысяч страниц: каждый документ по отдельности выглядит правильно, и разночтение между разделами легко пропустить.</p></article>
+                <article class="card"><span class="num">2</span><h3 data-o="pr2_h">Цена ошибки — месяцы</h3><p data-o="pr2_p">Если разночтение обнаружат эксперты регулятора, запрос сдвигает регистрацию на месяцы, а вместе с ней — выход препарата на рынок и выручку.</p></article>
+                <article class="card"><span class="num">3</span><h3 data-o="pr3_h">Объёмы и сроки</h3><p data-o="pr3_p">Досье переводится в сжатые сроки — тысячи страниц. Папку из сотен файлов от R&amp;D раскладывают по разделам CTD вручную днями, а под каждую страну структуру собирают заново.</p></article>
+            </div>
         </div>
     </section>
 
-    <section class="plans-section" id="plans">
+    <!-- Offer: CORE-01/02 · what we offer, principles, not a chat-bot -->
+    <section class="white" id="solution">
         <div class="container">
-            <p class="kicker" data-i18n="plans_kicker">02 · Форматы работы</p>
-            <h2 data-i18n="plans_h2">Облако для старта, Enterprise — для своего контура</h2>
-            <p class="sub" data-i18n="plans_sub">Все системы и ИИ-агенты доступны в обоих форматах. В облаке вы платите только за ИИ-обработку, стоимость Enterprise рассчитываем под ваш проект.</p>
-            <div class="plans">
-                <article class="plan main">
-                    <span class="plan-tag" data-i18n="plan1_tag">Быстрый старт</span>
-                    <h3 data-i18n="plan1_name">Individual</h3>
-                    <p class="lead" data-i18n="plan1_lead">Работа в облаке на общем инстансе ФарМозга. Ничего не нужно устанавливать, оплата по факту.</p>
-                    <ul class="check-list">
-                        <li data-i18n="plan1_l1">Облако, общий инстанс: подключение без установки</li>
-                        <li data-i18n="plan1_l2">Pay-as-you-go: платите только за ИИ-обработку по цене выбранной модели</li>
-                        <li data-i18n="plan1_l3">Баланс пополняется по счёту, расход по каждой задаче виден в личном кабинете</li>
-                        <li data-i18n="plan1_l4">Данные вашей организации изолированы от других организаций</li>
-                        <li data-i18n="plan1_l5">Валидацию общего инстанса провели мы — без доплаты</li>
-                    </ul>
-                    <a class="btn btn-teal" href="#contact" data-plan="individual" data-i18n="plan1_cta">Начать в облаке</a>
-                </article>
-                <article class="plan">
-                    <span class="plan-tag" data-i18n="plan2_tag">Для компании</span>
-                    <h3 data-i18n="plan2_name">Enterprise</h3>
-                    <p class="lead" data-i18n="plan2_lead">Установка на собственных серверах компании, в вашем ИТ-контуре.</p>
-                    <ul class="check-list">
-                        <li data-i18n="plan2_l1">Установка на серверах компании: данные не покидают контур</li>
-                        <li data-i18n="plan2_l2">Пакет валидационной документации для IQ/OQ/PQ на вашей площадке</li>
-                        <li data-i18n="plan2_l3">Обучение пользователей и администраторов</li>
-                        <li data-i18n="plan2_l4">Поддержка по SLA: онлайн или выделенный инженер на площадке</li>
-                        <li data-i18n="plan2_l5">Свои ИИ-модели или подключение внешних — по вашей политике данных</li>
-                    </ul>
-                    <a class="btn btn-navy" href="#contact" data-plan="enterprise" data-i18n="plan2_cta">Обсудить Enterprise</a>
-                </article>
-            </div>
-            <p class="plans-note" data-i18n="plans_note">Обычно начинают с Individual: пробуют системы на своих документах, а затем переносят работу на собственные серверы.</p>
-        </div>
-    </section>
+            <p class="kicker" data-o="so_kicker">02 · Что мы предлагаем</p>
+            <h2 data-o="so_h2">Не «ИИ, который пишет за вас», а система, которая берёт на себя механическую проверку</h2>
+            <p class="lead-big" data-o="so_lead">ФарМозг отдаёт эксперту только то, что требует его решения, — с основанием для каждого вывода. Эксперт перестаёт искать ошибки вручную и принимает решения по готовому перечню замечаний.</p>
+            <p class="sub" style="margin-top:14px" data-o="so_for">Для фармацевтических компаний, которые готовят и подают досье в ЕАЭС и сталкиваются с тем, что ручная проверка сотен документов не укладывается в срок, а пропущенное разночтение оборачивается запросом регулятора.</p>
 
-    <section class="why" id="why">
-        <div class="container">
-            <p class="kicker" data-i18n="why_kicker">01 · Кто мы и зачем</p>
-            <h2 data-i18n="why_h2">Мы — ФарМозг: два эксперта фармы и ИТ и команда ИИ-агентов</h2>
-            <p class="sub" data-i18n="why_sub">Компания зарегистрирована в ноябре 2025 года. Мы делаем ИИ, который понимает регуляторные и GxP-процессы, — а не ещё один чат с LLM.</p>
-            <div class="why-grid">
-                <article class="why-card">
-                    <h3 data-i18n="why1_h">Проблема</h3>
-                    <p data-i18n="why1_p">Регистрационное досье — это сотни документов в разных форматах и на разных языках. Специалисты тратят часы, чтобы просмотреть их, разложить по разделам CTD и сверить с требованиями.</p>
-                </article>
-                <article class="why-card">
-                    <h3 data-i18n="why2_h">Что мы делаем</h3>
-                    <p data-i18n="why2_p">ИИ загружает документы, извлекает метаданные, классифицирует по разделам CTD, проверяет комплектность и соответствие требованиям, сравнивает версии и переводит. Часы ручной работы превращаются в минуты.</p>
-                </article>
-                <article class="why-card">
-                    <h3 data-i18n="why3_h">Зачем это нужно</h3>
-                    <p data-i18n="why3_p">Не заменить специалиста, а освободить его от механики. Человек проверяет и подтверждает результат: в фарме цена ошибки слишком высока, чтобы отдавать решения модели.</p>
-                </article>
+            <h4 data-o="so_pr_h">Принципы работы</h4>
+            <div class="grid-3" style="margin-top:0">
+                <article class="card"><h3 data-o="so_p1_h">Каждый вывод прослеживается до источника</h3><p data-o="so_p1">Ответ без подтверждённой цитаты не выдаётся за результат. Если в документах нет исходной информации, система предупреждает эксперта.</p></article>
+                <article class="card"><h3 data-o="so_p2_h">Решает человек</h3><p data-o="so_p2">Явные ошибки исправляются автоматически, спорные случаи передаются эксперту со статусом «открыто». Клинический текст оригинатора в ОХЛП дженерика не переписывается.</p></article>
+                <article class="card"><h3 data-o="so_p3_h">Работа не теряется</h3><p data-o="so_p3">Найденное замечание прямо в интерфейсе становится задачей с исполнителем, сроком и контролёром, а не остаётся строчкой в отчёте.</p></article>
+                <article class="card"><h3 data-o="so_p4_h">Всё фиксируется</h3><p data-o="so_p4">Журнал контрольного следа только пополняется: записи нельзя изменить или удалить. Это требование 21 CFR Part 11 и Приложения 11 GMP ЕАЭС, а не дополнительная опция.</p></article>
+                <article class="card"><h3 data-o="so_p5_h">Данные остаются у вас</h3><p data-o="so_p5">Система разворачивается в контуре предприятия; в автономном режиме документы не покидают его и доступ в интернет не требуется.</p></article>
+                <article class="card"><h3 data-o="so_p6_h">У системы есть память</h3><p data-o="so_p6">Глоссарии компании, память переводов, история версий досье, правила для улучшения работы ИИ. Чем дольше работа, тем меньше повторных усилий.</p></article>
             </div>
-            <figure class="why-quote">
-                <img src="1743798159307.jpeg" data-i18n-alt="team2_name" alt="Константин Кошечкин">
+
+            <div class="vs">
                 <div>
-                    <blockquote data-i18n="why_quote">«Мы не заменяем специалиста по регуляторным вопросам — мы освобождаем его от перетаскивания файла из папки А в папку Б. Если процесс можно автоматизировать, рано или поздно кто-нибудь обязательно автоматизирует его в Excel. Мы же предлагаем сделать это чуть умнее».</blockquote>
-                    <figcaption data-i18n="why_quote_by">Константин Кошечкин, сооснователь ФарМозга — «Фармацевтический вестник», сентябрь 2026</figcaption>
+                    <h3 data-o="vs_a_h">Чат-бот</h3>
+                    <ul data-o="vs_a">
+                        <li>Отвечает на вопрос — и только</li>
+                        <li>Документы каждый раз загружаются заново</li>
+                        <li>Требования — «в целом», без привязки к процедуре</li>
+                        <li>Ответ остаётся в окне чата</li>
+                        <li>Нет журнала действий и основания для вывода</li>
+                    </ul>
                 </div>
-            </figure>
+                <div>
+                    <h3 data-o="vs_b_h">ФарМозг</h3>
+                    <ul data-o="vs_b">
+                        <li>Работа устроена как процесс, а не как диалог</li>
+                        <li>Документ загружается один раз и участвует во всех проверках</li>
+                        <li>Требования применяются адресно — под процедуру и тип препарата</li>
+                        <li>Результат выгружается в .docx, .pdf или корпоративные системы</li>
+                        <li>Каждое действие попадает в журнал, каждый вывод — с цитатой</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="note" data-o="so_next"><b>Направление развития.</b> Работа начинается с перевода, оценки досье, подготовки ОХЛП и сборки пакета eCTD. Дальше — процессы качества и фармаконадзор: документы, требования, поручения и аудит в одной среде, где агенты пользуются общим набором знаний.</p>
         </div>
     </section>
 
-    <section class="appeal" id="appeal">
+    <!-- Offer: MOD-01..04 -->
+    <section id="agents">
         <div class="container">
-            <p class="kicker" data-i18n="appeal_kicker">02 · Личное обращение</p>
-            <article class="appeal-card">
-                <div class="appeal-faces">
-                    <img src="1517584992362.jpeg" data-i18n-alt="team1_name" alt="Руслан Калашников">
-                    <img src="1743798159307.jpeg" data-i18n-alt="team2_name" alt="Константин Кошечкин">
-                </div>
-                <div class="appeal-text">
-                    <h2 data-i18n="appeal_h2">Пожалуйста, прочтите: личное обращение основателей ФарМозга</h2>
-                    <p data-i18n="appeal_p1">Мы — Руслан и Константин, и в штате ФарМозга нас всего двое. Основную разработку и тестирование ведут ИИ-агенты, а инфраструктура обходится примерно в 10 тысяч рублей в месяц. Мы развиваемся на собственные средства и уже сделали 21 рабочего агента — от CTD-генератора до фармаконадзора.</p>
-                    <p data-i18n-html="appeal_p2"><mark>Но чтобы ИИ стал обычным рабочим инструментом фармы, нужны те, кто готов попробовать первым.</mark></p>
-                    <p data-i18n="appeal_p3">Если вы отвечаете за регуляторику, качество или фармаконадзор, возьмите пилот на одном процессе. Если вы инвестор и считаете, что ИИ в фарме — это инфраструктура, а не хайп, давайте поговорим. Для начала хватит одной встречи.</p>
-                    <p class="appeal-sign" data-i18n="appeal_sign">Руслан Калашников и Константин Кошечкин, основатели ФарМозга</p>
-                    <div class="appeal-actions">
-                        <a class="btn btn-teal" href="#contact" data-i18n="appeal_cta_pilot">Стать пилотным заказчиком</a>
-                        <a class="btn btn-line" href="#contact" data-i18n="appeal_cta_invest">Обсудить инвестиции</a>
+            <p class="kicker" data-o="ag_kicker">03 · Четыре агента</p>
+            <h2 data-o="ag_h2">Платформа и четыре агента регистрационного контура</h2>
+            <p class="sub" data-o="ag_sub">Документ загружается один раз и работает во всех агентах. Каждый агент отвечает на три вопроса эксперта и отдаёт результат с основанием.</p>
+            <div class="agent-tabs" role="tablist">
+                <button class="agent-tab active" data-agent="tr" type="button"><span data-o="ag_tr_t">Перевод документов</span><small data-o="ag_tr_s">макет, термины, числа</small></button>
+                <button class="agent-tab" data-agent="dc" type="button"><span data-o="ag_dc_t">Оценка полноты досье</span><small data-o="ag_dc_s">состав, содержание, разночтения</small></button>
+                <button class="agent-tab" data-agent="sm" type="button"><span data-o="ag_sm_t">ОХЛП / листок-вкладыш</span><small data-o="ag_sm_s">проект дженерика от оригинатора</small></button>
+                <button class="agent-tab" data-agent="ct" type="button"><span data-o="ag_ct_t">Загрузка и сборка досье</span><small data-o="ag_ct_s">раскладка по CTD и пакет eCTD</small></button>
+            </div>
+
+            <!-- MOD-01 -->
+            <article class="agent active" id="agent-tr">
+                <div class="agent-head">
+                    <div>
+                        <h3 data-o="tr_h">Перевод документов</h3>
+                        <p data-o="tr_p1">Машинный переводчик теряет структуру таблиц, меняет терминологию с абзаца на абзац и может подменить дозировку. В регуляторном тексте такая ошибка стоит запроса регулятора.</p>
+                        <p data-o="tr_p2">Агент переводит документ с сохранением макета, проверяет каждый блок и отдаёт файл вместе с отчётом: что исправлено автоматически и что требует решения эксперта.</p>
+                        <p class="agent-in" data-o="tr_in"><b>Принимает:</b> DOCX, PDF включая сканы, eCTD XML, Excel, PowerPoint. 37 языков. Глоссарии компании — CSV, XLSX, TMX, TBX.</p>
+                    </div>
+                    <div class="shots">
+                        <button class="shot" type="button" data-cap="cap_tr_qa"><img src="images/offer/tr_qa.jpg" width="933" height="585" loading="lazy" alt="" data-o-alt="cap_tr_qa"></button>
+                        <p class="cap" data-o="cap_tr_qa">Отчёт по замечаниям: критичность, этап проверки, автоматическое исправление или решение эксперта.</p>
                     </div>
                 </div>
+                <h4 data-o="q3_h">Три вопроса, на которые вы получаете ответ</h4>
+                <div class="tbl-wrap"><table class="tbl" data-o="tr_q">
+                    <tr><th>Вопрос</th><th>Что проверяется</th><th>Что получаете</th></tr>
+                    <tr><td>Сохранился ли документ?</td><td>макет, таблицы, колонтитулы, сноски</td><td>DOCX в макете оригинала и постраничное сравнение с ним</td></tr>
+                    <tr><td>Не изменились ли данные?</td><td>числа, дозировки, единицы, коды, регистрационные номера</td><td>критические замечания при расхождении и автоматическое исправление</td></tr>
+                    <tr><td>Одинаково ли переведены термины?</td><td>терминология по всему документу и по глоссарию</td><td>принудительная замена запрещённых вариантов утверждёнными</td></tr>
+                </table></div>
+                <div class="two-col">
+                    <div>
+                        <h4 data-o="out_h">Что вы получаете на выходе</h4>
+                        <ul class="out-list" data-o="tr_out">
+                            <li>DOCX с переводом в макете оригинала — стили, таблицы, колонтитулы и сноски остаются как были</li>
+                            <li>Отчёт по замечаниям: критичность, описание, предложенная правка</li>
+                            <li>Комментарии прямо в файле — неисправленные замечания нельзя пропустить при вычитке</li>
+                            <li>Память документа: названия, МНН, коды и аббревиатуры с правилом «не переводить» или «всегда переводить как»</li>
+                            <li>Открытые замечания одним действием становятся поручениями</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 data-o="tr_why_h">Почему это не машинный перевод</h4>
+                        <div class="why-list" data-o="tr_why">
+                            <div><b>Два этапа и проверка.</b> Черновик, редактура с контекстом, затем отдельная проверка против оригинала на пропуски, добавления и терминологию.</div>
+                            <div><b>Числа сверяются по вхождениям.</b> Каждое число и дозировка с единицей должны встретиться в переводе столько же раз.</div>
+                            <div><b>Память переводов не подменит дозировку.</b> «5 мг/80 мг» не встанет вместо «5 мг/160 мг».</div>
+                            <div><b>Коды защищены.</b> Коды партий и регистрационные номера восстанавливаются, если модель их изменила.</div>
+                            <div><b>Схемы не теряются.</b> Схема или формула переносится рисунком, подписи — редактируемыми полями Word.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="shot-row" style="margin-top:22px">
+                    <div><button class="shot shot-crop" type="button" data-cap="cap_tr_memory"><img src="images/offer/tr_memory.jpg" width="921" height="335" loading="lazy" alt="" data-o-alt="cap_tr_memory"></button><p class="cap" data-o="cap_tr_memory">Память документа: коды, названия и аббревиатуры с правилом перевода.</p></div>
+                    <div><button class="shot shot-crop" type="button" data-cap="cap_tr_layout"><img src="images/offer/tr_layout.jpg" width="933" height="885" loading="lazy" alt="" data-o-alt="cap_tr_layout"></button><p class="cap" data-o="cap_tr_layout">Постраничное сравнение: перевод в макете оригинала.</p></div>
+                </div>
+                <p class="note" data-o="tr_gloss"><b>Терминология компании.</b> Словарь организации действует во всех переводах выбранной пары языков; его можно построить из уже принятого перевода. Глоссарий, приложенный к задаче, приоритетнее встроенного словаря EMA/ICH.</p>
+            </article>
+
+            <!-- MOD-02 -->
+            <article class="agent" id="agent-dc">
+                <div class="agent-head">
+                    <div>
+                        <h3 data-o="dc_h">Оценка полноты досье</h3>
+                        <p data-o="dc_p1">Проверить вручную, что всё на месте, что каждый документ отвечает требованиям своего раздела и что документы не противоречат друг другу, в срок физически очень сложно.</p>
+                        <p data-o="dc_p2">Агент проверяет досье целиком и выдаёт замечания с цитатами и рекомендациями, а также прогноз запросов регулятора — до подачи, а не после.</p>
+                        <p class="agent-in" data-o="dc_in"><b>Принимает:</b> досье целиком — ZIP, PDF, DOCX, XML, Excel, eCTD, сетевую папку или S3. Регионы — ЕАЭС, ICH и национальные структуры.</p>
+                    </div>
+                    <div class="shots">
+                        <button class="shot" type="button" data-cap="cap_dossier_conflicts"><img src="images/offer/dossier_conflicts.jpg" width="1360" height="435" loading="lazy" alt="" data-o-alt="cap_dossier_conflicts"></button>
+                        <p class="cap" data-o="cap_dossier_conflicts">Сверка с карточкой препарата: по каждому атрибуту — совпадает, конфликт или нет данных.</p>
+                    </div>
+                </div>
+                <h4 data-o="q3_h2">Три вопроса, на которые вы получаете ответ</h4>
+                <div class="tbl-wrap"><table class="tbl" data-o="dc_q">
+                    <tr><th>Вопрос</th><th>Что проверяется</th><th>Что получаете</th></tr>
+                    <tr><td>Всё ли на месте?</td><td>обязательный состав под вашу процедуру и тип препарата</td><td>пробелы с основанием требования</td></tr>
+                    <tr><td>Годится ли то, что на месте?</td><td>содержание каждого документа по требованиям его вида</td><td>замечания с цитатой, серьёзностью и рекомендацией</td></tr>
+                    <tr><td>Не противоречат ли документы друг другу?</td><td>производитель, площадка, МНН, дозировка, форма, срок годности, условия хранения</td><td>разночтения с документами, цитатами и рекомендацией</td></tr>
+                </table></div>
+                <div class="two-col">
+                    <div>
+                        <h4 data-o="out_h2">Что вы получаете на выходе</h4>
+                        <ul class="out-list" data-o="dc_out">
+                            <li>Отчёт Word: сводка, структура, замечания, разночтения, вероятные запросы регулятора</li>
+                            <li>Прогноз запросов регулятора — формулировки, которые может прислать орган, и что подготовить заранее</li>
+                            <li>Задачи в журнале качества — замечания становятся поручениями, а не теряются в переписке</li>
+                            <li>Граф знаний досье — от любого вывода к документу и цитате</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 data-o="dc_why_h">Почему это не чек-лист</h4>
+                        <div class="why-list" data-o="dc_why">
+                            <div><b>Требования применяются адресно.</b> Состав зависит от процедуры — регистрация, перерегистрация, изменение — и типа препарата.</div>
+                            <div><b>Неизвестное не выдаётся за пробел.</b> «Не применяется» и «нельзя проверить» не входят в процент комплектности.</div>
+                            <div><b>Каждое замечание проверяемо.</b> Цитата и переход к месту в документе.</div>
+                            <div><b>Раздел — по официальной последовательности.</b> Сначала index.xml или R.022, затем заголовок и путь файла; модель читает только то, что иначе не разложить.</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="note" data-o="dc_resp"><b>Ответы на запросы регулятора.</b> Новая последовательность загружается как новая версия досье. История сохраняется, анализ учитывает все версии — при подготовке ответа видно полное состояние досье.</p>
+            </article>
+
+            <!-- MOD-03 -->
+            <article class="agent" id="agent-sm">
+                <div class="agent-head">
+                    <div>
+                        <h3 data-o="sm_h">ИИ-редактирование ОХЛП / листка-вкладыша</h3>
+                        <p data-o="sm_p1">ОХЛП дженерика повторяет оригинатор с минимальными обоснованными отличиями. Вручную это вычитка десятков страниц: найти каждое упоминание оригинатора, пересчитать пороги по вспомогательным веществам и обосновать каждое отличие.</p>
+                        <p data-o="sm_p2">Агент готовит проект, в котором изменено только то, чего требуют данные вашего препарата или правила региона, и показывает каждую правку с причиной.</p>
+                        <p class="agent-in" data-o="sm_in"><b>Сценарии:</b> подготовка от оригинатора и ответ на запрос регулятора. <b>Правила:</b> ЕАЭС (Решение № 88), EU / EMA, US / FDA, UK / MHRA, ВОЗ и национальные.</p>
+                    </div>
+                    <div class="shots">
+                        <button class="shot" type="button" data-cap="cap_smpc"><img src="images/offer/smpc.jpg" width="1360" height="533" loading="lazy" alt="" data-o-alt="cap_smpc"></button>
+                        <p class="cap" data-o="cap_smpc">Открытые вопросы до подачи и правки по разделам: было / стало и причина.</p>
+                    </div>
+                </div>
+                <h4 data-o="q3_h3">Три вопроса, на которые вы получаете ответ</h4>
+                <div class="tbl-wrap"><table class="tbl" data-o="sm_q">
+                    <tr><th>Вопрос</th><th>Что проверяется</th><th>Что получаете</th></tr>
+                    <tr><td>Что изменилось и почему?</td><td>разделы против стандартного каталога, карточка препарата, правила региона</td><td>правки: раздел, было / стало, причина</td></tr>
+                    <tr><td>Не осталось ли данных оригинатора?</td><td>наименования и реквизиты оригинатора, выдуманные факты, обрезанный клинический текст</td><td>замечания контроля качества</td></tr>
+                    <tr><td>Что решить до подачи?</td><td>недостающие данные дженерика, требования, которые оценивает только человек</td><td>открытые вопросы, выделенные в тексте и в Word</td></tr>
+                </table></div>
+                <div class="two-col">
+                    <div>
+                        <h4 data-o="out_h3">Что вы получаете на выходе</h4>
+                        <ul class="out-list" data-o="sm_out">
+                            <li>Word и Word с пометками — чистовой документ и версия, где видно каждое отличие</li>
+                            <li>Правки с обоснованием — применяются выборочно</li>
+                            <li>Открытые вопросы — что решить до подачи</li>
+                            <li>Чек-лист Решения № 88: что проверено автоматически, а что оставлено эксперту</li>
+                            <li>Замечания к карточке препарата — ошибка в исходных данных повторилась бы в каждой генерации</li>
+                            <li>Недостающие данные дженерика и источники из нормативной базы</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 data-o="sm_why_h">Клинический текст не переписывается</h4>
+                        <div class="why-list" data-o="sm_why">
+                            <div><b>Это принцип, а не настройка.</b> Модель не пересказывает клинические разделы своими словами — она подставляет ваши реквизиты и применяет правила.</div>
+                            <div><b>Каждая правка — с типом обоснования.</b> Эксперт принимает или отклоняет её по отдельности.</div>
+                            <div><b>Раздел 4.4 считается, а не копируется.</b> Этанол, пропиленгликоль, натрий, калий, глюкоза, фруктоза, сорбит — по порогам Приложения 1, с протоколом расчёта.</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- MOD-04 -->
+            <article class="agent" id="agent-ct">
+                <div class="agent-head">
+                    <div>
+                        <h3 data-o="ct_h">Загрузка и конвертация досье (сборка пакета)</h3>
+                        <p data-o="ct_p1">Первоначальное досье часто приходит папкой из сотен файлов с разным форматом имён. Документ, попавший не в свой раздел, для регулятора просто отсутствует, а структура отличается от страны к стране.</p>
+                        <p data-o="ct_p2">Агент раскладывает документы по разделам, строит структуру под целевой регион, показывает пробелы и собирает XML-пакет eCTD.</p>
+                        <p class="agent-in" data-o="ct_in"><b>Принимает:</b> файлы или ZIP-архив и карточку препарата. Регионы — ЕАЭС, ICH и национальные каталоги.</p>
+                    </div>
+                    <div class="shots">
+                        <button class="shot" type="button" data-cap="cap_ctd"><img src="images/offer/ctd.jpg" width="1360" height="385" loading="lazy" alt="" data-o-alt="cap_ctd"></button>
+                        <p class="cap" data-o="cap_ctd">Шаги сборки: загрузка, классификация, структура, GAP-анализ, XML-пакет, валидация.</p>
+                    </div>
+                </div>
+                <h4 data-o="q3_h4">Три вопроса, на которые вы получаете ответ</h4>
+                <div class="tbl-wrap"><table class="tbl" data-o="ct_q">
+                    <tr><th>Вопрос</th><th>Что проверяется</th><th>Что получаете</th></tr>
+                    <tr><td>Каждый документ на своём месте?</td><td>код раздела из пути, имя и папка, смысл содержания</td><td>раздел и способ его определения, ручная правка</td></tr>
+                    <tr><td>Чего не хватает до подачи?</td><td>целевые разделы против загруженных, содержание по карточке препарата</td><td>GAP-анализ и чек-лист комплектности</td></tr>
+                    <tr><td>Собран ли пакет?</td><td>XML, пути файлов, контрольные суммы, правила PDF</td><td>ZIP пакета eCTD и отчёт проверки</td></tr>
+                </table></div>
+                <div class="two-col">
+                    <div>
+                        <h4 data-o="out_h4">Что вы получаете на выходе</h4>
+                        <ul class="out-list" data-o="ct_out">
+                            <li>Документы, разложенные по разделам CTD, с указанием способа определения</li>
+                            <li>Структуру модулей 1–5 под целевой регион; пустые разделы видны</li>
+                            <li>GAP-анализ и чек-лист комплектности</li>
+                            <li>XML-пакет eCTD: скелет и дерево файлов, ZIP для скачивания, отчёт проверки</li>
+                            <li>Структуру для выгрузки в 1С</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 data-o="ct_why_h">Сначала точные признаки, потом модель</h4>
+                        <div class="why-list" data-o="ct_why">
+                            <div><b>Порядок классификации.</b> Код раздела из пути или текста, затем имя файла и папка, и только для оставшихся — смысл содержания.</div>
+                            <div><b>Массовая раскладка без модели.</b> Это скорость, предсказуемость и меньший расход токенов.</div>
+                            <div><b>Ручная работа не теряется.</b> Раздел, исправленный вручную, сохраняется при повторной классификации.</div>
+                            <div><b>Одна папка — досье под разные страны.</b> Структура строится по каталогу региона проекта.</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="note" data-o="ct_proj"><b>Связь с регистрационным проектом.</b> Досье, созданное из регистрационного проекта, связано с карточкой препарата: в нём собирается пакет конкретной последовательности подачи.</p>
             </article>
         </div>
     </section>
 
-    <section class="press" id="press">
+    <!-- Offer: PLAT-01 -->
+    <section class="white" id="platform">
         <div class="container">
-            <p class="kicker" data-i18n="press_kicker">03 · О нас пишут</p>
-            <h2 data-i18n="press_h2">«Кодовое слово» — «Фармацевтический вестник» о ФарМозге</h2>
-            <p class="sub" data-i18n="press_sub">№ 10 (1199), сентябрь 2026, рубрика «Бизнес → Стартап». Текст: Екатерина Погонцева. Как работает стартап, где основной сотрудник — искусственный интеллект.</p>
-            <div class="press-stats">
-                <div class="press-stat"><strong>85%</strong><span data-i18n="press_stat1">точность автоматической классификации данных</span></div>
-                <div class="press-stat"><strong data-i18n="press_stat2_v">10 тыс. ₽</strong><span data-i18n="press_stat2">в месяц на инфраструктуру — виртуальные машины «Яндекса»</span></div>
-                <div class="press-stat"><strong>2</strong><span data-i18n="press_stat3">штатных сотрудника, остальное делают ИИ-агенты</span></div>
-                <div class="press-stat"><strong data-i18n="press_stat4_v">2025</strong><span data-i18n="press_stat4">компания зарегистрирована в ноябре</span></div>
+            <p class="kicker" data-o="pf_kicker">04 · Платформа</p>
+            <h2 data-o="pf_h2">Не оболочка для четырёх инструментов, а единая среда регуляторной работы</h2>
+            <p class="sub" data-o="pf_sub">Документ загружается один раз и участвует в переводе, анализе, проверке и поиске. Замечание, найденное одним агентом, становится поручением сотруднику. Каждое действие записывается в журнал и прослеживается до цитаты в источнике.</p>
+            <div class="tbl-wrap layers" style="margin-top:30px"><table class="tbl" data-o="pf_layers">
+                <tr><th>Слой</th><th>Что входит</th></tr>
+                <tr><td>Документы</td><td>Менеджер файлов, интеллектуальный поиск с ответами по базе знаний, индексация документов для поиска и проверок агентов</td></tr>
+                <tr><td>Работа</td><td>Фоновые задачи с возобновлением, поручения с исполнителями и сроками, журнал качества, уведомления</td></tr>
+                <tr><td>Знания</td><td>База регуляторных требований, правила модулей, граф знаний с цитатами и ссылкой на страницу источника, сверка правил с актами</td></tr>
+                <tr><td>Контроль</td><td>Журнал аудита по 21 CFR Part 11, электронные подписи, двухфакторный вход, валидационный пакет IQ/OQ/PQ</td></tr>
+                <tr><td>Прозрачность</td><td>Дашборд: документы, задачи, расход токенов и стоимость по модулям и пользователям; статистика расходов в личном кабинете</td></tr>
+                <tr><td>Администрирование</td><td>Пользователи, группы, роли, модели по провайдерам, справочники, обслуживание, интеграции</td></tr>
+            </table></div>
+            <div class="shot-strip">
+                <div><button class="shot" type="button" data-cap="cap_dash"><img src="images/platform/dashboard_work.jpg" loading="lazy" alt="" data-o-alt="cap_dash"></button><p class="cap" data-o="cap_dash">Дашборд: моя работа, поручения команды, активность в модулях.</p></div>
+                <div><button class="shot" type="button" data-cap="cap_assign"><img src="images/platform/assignments.jpg" loading="lazy" alt="" data-o-alt="cap_assign"></button><p class="cap" data-o="cap_assign">Поручения с исполнителем, сроком и проверяющим.</p></div>
+                <div><button class="shot" type="button" data-cap="cap_audit"><img src="images/offer/audit.jpg" loading="lazy" alt="" data-o-alt="cap_audit"></button><p class="cap" data-o="cap_audit">Журнал аудита: только дополняется, выгрузка для инспектора.</p></div>
             </div>
-            <div class="press-quotes">
-                <figure class="press-quote">
-                    <blockquote data-i18n="press_q1">«Мой подход: не нужен Ferrari, чтобы ездить за хлебом. Если задачу прекрасно решает локальная модель на 14 млрд параметров, зачем отправлять конфиденциальный документ в огромную внешнюю модель?»</blockquote>
-                    <figcaption data-i18n="press_q1_by">Константин Кошечкин</figcaption>
-                </figure>
-                <figure class="press-quote">
-                    <blockquote data-i18n="press_q2">«Нам недостаточно сказать: „Модель показала точность 95%“. Нужно понимать, где именно она ошиблась, почему она ошиблась и можно ли доказать, что результат был получен корректно».</blockquote>
-                    <figcaption data-i18n="press_q2_by">Константин Кошечкин</figcaption>
-                </figure>
-                <figure class="press-quote">
-                    <blockquote data-i18n="press_q3">«Идеальная ситуация — когда нас так и останется двое, потому что всю основную разработку и тестирование мы ведём с помощью ИИ. Фактически разработчик сегодня превращается в оператора, который руководит комплексом ИИ-агентов».</blockquote>
-                    <figcaption data-i18n="press_q3_by">Руслан Калашников</figcaption>
-                </figure>
-                <figure class="press-quote">
-                    <blockquote data-i18n="press_q4">«Я считаю ошибкой строить фармацевтическую ИИ-систему вокруг одной конкретной LLM. Модель должна быть сменным компонентом, а не фундаментом всей архитектуры».</blockquote>
-                    <figcaption data-i18n="press_q4_by">Константин Кошечкин</figcaption>
-                </figure>
+            <div class="grid-4">
+                <article class="card"><h3 data-o="pf_w1_h">Каждое действие прослеживаемо</h3><p data-o="pf_w1">Записи журнала нельзя изменить или удалить ни в интерфейсе, ни через API. Для инспектора выгружаются отобранные записи в CSV или PDF.</p></article>
+                <article class="card"><h3 data-o="pf_w2_h">Вывод проверяется по источнику</h3><p data-o="pf_w2">Поиск и проверки ссылаются на документ и страницу. Щелчок открывает документ на нужной цитате.</p></article>
+                <article class="card"><h3 data-o="pf_w3_h">Замечания не теряются</h3><p data-o="pf_w3">Найденное агентом становится тикетом в журнале качества, а из него — поручением. Закрытие поручения продвигает запись модуля.</p></article>
+                <article class="card"><h3 data-o="pf_w4_h">Расход под контролем</h3><p data-o="pf_w4">В личном кабинете — задачи, токены и стоимость по дням и модулям, таблица расходов по каждой задаче.</p></article>
+                <article class="card"><h3 data-o="pf_w5_h">Без потерь времени</h3><p data-o="pf_w5">Перевод, анализ и сборка идут фоновыми задачами: страницу можно закрыть, задача продолжится и возобновится при обрыве.</p></article>
+                <article class="card"><h3 data-o="pf_w6_h">Пользователей — сколько нужно</h3><p data-o="pf_w6">Лицензия покрывает любое число сотрудников. Каждый видит свою работу, руководитель — команду, администратор — организацию.</p></article>
+                <article class="card"><h3 data-o="pf_w7_h">Справка на каждой странице</h3><p data-o="pf_w7">Руководство на русском и английском встроено в систему: кнопка «?» открывает раздел именно об этой странице.</p></article>
+                <article class="card"><h3 data-o="pf_w8_h">Интеграции</h3><p data-o="pf_w8">Экзон:ОТД — выгрузка досье; Directum RX — обмен документами; 1С — структура досье и учёт. Результат агентов возвращается обратно.</p></article>
             </div>
+            <p class="callout" data-o="pf_incl">Платформа включена в подписку на агентов и отдельно не оплачивается. Обновления, исправления и валидационный пакет приходят вместе с обновлениями агентов.</p>
+            <p class="dev-note" data-o="pf_dev"><strong>Кто разработал.</strong> Платформу и агентов ФарМозга разработала <a class="dev-link" href="https://lpt.digital/" target="_blank" rel="noopener">Лаборатория перспективных технологий</a> — ИТ-компания, аккредитованная Минцифры России и специализирующаяся на цифровой трансформации медицины и фармацевтики.</p>
         </div>
     </section>
 
-    <section id="catalog" class="principle">
+    <!-- Offer: LEG-01 -->
+    <section id="regbase">
         <div class="container">
-            <p class="kicker" data-i18n="catalog_kicker">01 · Каталог</p>
-            <h2 data-i18n="catalog_h2">Агенты, системы и обучение</h2>
-            <p class="sub" data-i18n="catalog_sub">Сначала пилот на готовом агенте. Затем AI-first система на том же процессе. Параллельно — курсы, чтобы внедрение опиралось на общую картину ЦТ и ИИ в GxP.</p>
-            <div class="offer-tabs" id="offerTabs">
-                <button type="button" class="offer-tab active" data-offer="agents">
-                    <strong data-i18n="offer_agents">Готовые AI-агенты</strong>
-                    <span data-i18n="offer_agents_hint">Уже в эксплуатации · скриншоты рабочих модулей</span>
-                </button>
-                <button type="button" class="offer-tab" data-offer="systems">
-                    <strong data-i18n="offer_systems">AI-first системы</strong>
-                    <span data-i18n="offer_systems_hint">ИИ внутри рабочих форм Deviation, Sample, CRF</span>
-                </button>
-                <button type="button" class="offer-tab" data-offer="courses">
-                    <strong data-i18n="offer_courses">Учебные курсы</strong>
-                    <span data-i18n="offer_courses_hint">Траектория «ЦТ и ИИ в GxP» · 16 программ</span>
-                </button>
+            <p class="kicker" data-o="lg_kicker">05 · Нормативная база</p>
+            <h2 data-o="lg_h2">База законодательства и её актуализация</h2>
+            <p class="sub" data-o="lg_sub">Нормативные требования, действующие в ЕАЭС, и применимые международные документы. Агент указывает статус источника в каждом выводе — справочное международное руководство не выдаётся за обязательное требование ЕАЭС.</p>
+            <div class="tbl-wrap" style="margin-top:30px"><table class="tbl" data-o="lg_layers">
+                <tr><th>Слой</th><th>Состав</th></tr>
+                <tr><td>Право ЕАЭС</td><td>Соглашение о единых принципах и правилах обращения ЛС; правила регистрации и экспертизы; GMP, GCP, GLP, GDP, фармаконадзор; инспекции, биоэквивалентность, биологические препараты; решения Совета и Коллегии ЕЭК</td></tr>
+                <tr><td>Фармакопеи</td><td>Фармакопея Союза — общие и частные статьи; Государственная фармакопея РФ в части, не перекрытой Фармакопеей Союза</td></tr>
+                <tr><td>Национальные требования РФ</td><td>Федеральный закон № 61-ФЗ, подзаконные акты Минздрава и Росздравнадзора</td></tr>
+                <tr><td>Международные документы</td><td>ICH, PIC/S, ВОЗ, EDQM, ISO и ГОСТ — со статусом применимости в ЕАЭС</td></tr>
+            </table></div>
+            <div class="grid-3">
+                <article class="card"><h3 data-o="lg_st_h">Нормативный вес документа</h3><ul class="check-list" data-o="lg_st"><li><b>Обязательный</b> — право Союза и национальные требования</li><li><b>Имплементированный</b> — международный документ, положенный в основу правил Союза</li><li><b>Справочный</b> — научный ориентир, не обязательное требование</li></ul></article>
+                <article class="card"><h3 data-o="lg_up_h">Сервис актуализации</h3><ul class="check-list" data-o="lg_up"><li>мониторинг новых и изменённых документов</li><li>внесение актуальных редакций, маркировка утративших силу</li><li>история редакций: какая действовала на дату подачи</li><li>контроль полноты и непротиворечивости базы</li><li>дайджест значимых изменений</li></ul></article>
+                <article class="card"><h3 data-o="lg_why_h">Почему это постоянная работа</h3><p data-o="lg_why">Правила ЕАЭС обновляются несколько раз в год. За 2025–2026 годы приняты новые редакции GCP, GMP, правил биоэквивалентности и биологических препаратов, изменены правила инспекций — через решения Совета, Коллегии ЕЭК и рекомендации Экспертного комитета.</p></article>
             </div>
-            <div class="filters" id="filters"></div>
-            <p class="prio-note" id="prioNote">Модули, которые уже работают в PharmAI. Можно подключить по отдельности.</p>
-            <div class="catalog-grid" id="catalogGrid"></div>
+            <p class="note" data-o="lg_bounds"><b>Подключается отдельно:</b> законодательство государств ЕАЭС, кроме РФ; регулирование EMA и FDA; ветеринарные препараты и медицинские изделия. Без сервиса актуализации база поддерживается средствами платформы самостоятельно.</p>
         </div>
     </section>
 
-    <section class="principle" id="principle">
+    <!-- Offer: CORE-03 · ROI -->
+    <section class="white" id="roi">
         <div class="container">
-            <p class="kicker" data-i18n="principle_kicker">01 · Принцип</p>
-            <h2 data-i18n="principle_h2">ИИ работает внутри рабочей формы</h2>
-            <p class="sub" data-i18n="principle_sub">Общий паттерн линейки: ИИ работает с конкретной сущностью системы и меняет её workflow. Пользователь всегда подтверждает или изменяет результат.</p>
-            <div class="flow-grid">
-                <article class="flow-card">
-                    <img src="images/products/qms.png" data-i18n-alt="flow1_alt" alt="Форма Deviation в AI-QMS" loading="lazy">
-                    <h3>QMS · Deviation</h3>
-                    <ol class="flow-steps">
-                        <li data-i18n-html="flow1_1">Пользователь <strong>описывает отклонение</strong></li>
-                        <li data-i18n-html="flow1_2">AI определяет <strong>категорию и severity</strong></li>
-                        <li data-i18n-html="flow1_3">Ищет <strong>похожие случаи</strong></li>
-                        <li data-i18n-html="flow1_4">Формирует <strong>draft investigation</strong></li>
-                        <li data-i18n-html="flow1_5">Сотрудник <strong>подтверждает или меняет</strong></li>
-                    </ol>
-                </article>
-                <article class="flow-card">
-                    <img src="images/products/edc.png" data-i18n-alt="flow2_alt" alt="Форма CRF в AI-EDC" loading="lazy">
-                    <h3>EDC · CRF</h3>
-                    <ol class="flow-steps">
-                        <li data-i18n-html="flow2_1">Вводится <strong>значение в CRF</strong></li>
-                        <li data-i18n-html="flow2_2">AI сравнивает его с <strong>другими данными пациента</strong></li>
-                        <li data-i18n-html="flow2_3">Обнаруживает <strong>несоответствие</strong></li>
-                        <li data-i18n-html="flow2_4">Предлагает <strong>draft query</strong></li>
-                        <li data-i18n-html="flow2_5">Монитор <strong>подтверждает отправку</strong></li>
-                    </ol>
-                </article>
-                <article class="flow-card">
-                    <img src="images/products/etmf.png" data-i18n-alt="flow3_alt" alt="Классификация документа в AI-eTMF" loading="lazy">
-                    <h3>eTMF · Document</h3>
-                    <ol class="flow-steps">
-                        <li data-i18n-html="flow3_1">Загружается <strong>документ</strong></li>
-                        <li data-i18n-html="flow3_2">AI определяет <strong>тип, Study, Site, Artifact</strong></li>
-                        <li data-i18n-html="flow3_3">Проверяет <strong>обязательные поля</strong></li>
-                        <li data-i18n-html="flow3_4">Предлагает <strong>место хранения</strong></li>
-                        <li data-i18n-html="flow3_5">Документовед <strong>размещает файл</strong></li>
-                    </ol>
-                </article>
+            <p class="kicker" data-o="roi_kicker">06 · Окупаемость</p>
+            <h2 data-o="roi_h2">Возврат инвестиций — тремя статьями</h2>
+            <p class="sub" data-o="roi_sub">ФарМозг заменяет дорогую ручную работу и снижает риск запроса регулятора, который сдвигает регистрацию на месяцы. Перевод и время экспертов считаются прямо, риск — через стоимость задержки.</p>
+            <div class="grid-3">
+                <article class="card"><span class="num">1</span><h3 data-o="roi1_h">Перевод</h3><p data-o="roi1_p">Медицинский перевод EN→RU в бюро — от 450 ₽ за страницу. Модуль на 1000 страниц: от 450 000 ₽ в бюро против ≈8 млн токенов в ФарМозге — за часы, а не недели, и с контролем терминологии и чисел.</p></article>
+                <article class="card"><span class="num">2</span><h3 data-o="roi2_h">Время эксперта</h3><p data-o="roi2_p">Ручная проверка досье — недели работы. Освобождённое время — это больше досье тем же составом или меньше внешних консультантов.</p></article>
+                <article class="card"><span class="num">3</span><h3 data-o="roi3_h">Предотвращённый запрос</h3><p data-o="roi3_p">Разночтения находятся до подачи. Для препарата с месячной выручкой, сопоставимой с годовой подпиской, один предотвращённый запрос окупает систему за год.</p></article>
             </div>
-        </div>
-    </section>
 
-    <section id="buy">
-        <div class="container">
-            <p class="kicker" data-i18n="buy_kicker">03 · Очередь внедрения</p>
-            <h2 data-i18n="buy_h2">Как обычно выстраивают пилот</h2>
-            <p class="sub" data-i18n="buy_sub">Не обязательно брать всё сразу. Типичная очередь: один рабочий агент на выбранном процессе, затем система с ИИ в формах, параллельно — обучение команды.</p>
-            <div class="buy-grid">
-                <div class="steps">
-                    <div class="step">
-                        <div class="num">1</div>
-                        <div>
-                            <h3 data-i18n="buy_s1_h">Готовые AI-агенты</h3>
-                            <p data-i18n="buy_s1_p">Подключаются к одному процессу: поиск, CTD, сравнение документов, аудит или фармаконадзор. Быстрый пилот без замены всей ИТ-линейки.</p>
+            <h4 data-o="calc_h">Посчитайте на своих цифрах</h4>
+            <div class="calc" id="calc">
+                <div class="calc-in">
+                    <fieldset>
+                        <legend data-o="calc_g1">Перевод</legend>
+                        <div class="calc-row"><label for="c_pages" data-o="calc_pages">Страниц перевода в год</label><input id="c_pages" type="number" min="0" step="100" value="3000"></div>
+                        <div class="calc-row"><label for="c_rate" data-o="calc_rate">Ставка бюро, ₽ за страницу</label><input id="c_rate" type="number" min="0" step="10" value="450"></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend data-o="calc_g2">Досье и риск запроса</legend>
+                        <div class="calc-row"><label for="c_dos" data-o="calc_dos">Досье в год</label><input id="c_dos" type="number" min="0" value="4"></div>
+                        <div class="calc-row"><label for="c_docs" data-o="calc_docs">Документов в досье</label><input id="c_docs" type="number" min="0" step="10" value="300"></div>
+                        <div class="calc-row"><label for="c_share" data-o="calc_share">Доля досье, где запрос удаётся предотвратить, %</label><input id="c_share" type="number" min="0" max="100" value="20"></div>
+                        <div class="calc-row"><label for="c_delay" data-o="calc_delay">Задержка из-за запроса, месяцев</label><input id="c_delay" type="number" min="0" step="0.5" value="3"></div>
+                        <div class="calc-row"><label for="c_rev" data-o="calc_rev">Месячная выручка препарата, ₽</label><input id="c_rev" type="number" min="0" step="100000" value="3000000"></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend data-o="calc_g3">Время экспертов</legend>
+                        <div class="calc-row"><label for="c_hours" data-o="calc_hours">Часов на ручную проверку в год</label><input id="c_hours" type="number" min="0" step="10" value="600"></div>
+                        <div class="calc-row"><label for="c_hrate" data-o="calc_hrate">Стоимость часа эксперта, ₽</label><input id="c_hrate" type="number" min="0" step="100" value="2500"></div>
+                    </fieldset>
+                    <fieldset style="margin:0">
+                        <legend data-o="calc_g4">Вариант размещения</legend>
+                        <div class="calc-row"><label for="c_mode" data-o="calc_mode">Конфигурация</label>
+                            <select id="c_mode">
+                                <option value="cloud" data-o="calc_opt_cloud">Облако — по токенам</option>
+                                <option value="900000" data-o="calc_opt_l1">Контур: анализ + перевод</option>
+                                <option value="1200000" data-o="calc_opt_l2">Контур: все агенты</option>
+                                <option value="1500000" data-o="calc_opt_l3">Контур: всё + актуализация</option>
+                            </select>
                         </div>
-                    </div>
-                    <div class="step">
-                        <div class="num">2</div>
-                        <div>
-                            <h3 data-i18n="buy_s2_h">AI-first системы</h3>
-                            <p data-i18n="buy_s2_p">Когда сценарий подтверждён — QMS, LIMS, eTMF, EDC и другие системы, где ИИ ведёт Deviation, Sample, CRF, Document или Safety Case.</p>
-                        </div>
-                    </div>
-                    <div class="step">
-                        <div class="num">3</div>
-                        <div>
-                            <h3 data-i18n="buy_s3_h">Учебные курсы</h3>
-                            <p data-i18n="buy_s3_p">Траектория «Цифровая трансформация и искусственный интеллект в GxP»: от валидации компьютеризированных систем до итогового проекта цифровизации предприятия.</p>
-                        </div>
-                    </div>
+                    </fieldset>
                 </div>
-                <aside class="buy-aside">
-                    <h3 data-i18n="buy_aside_h">Типичная очередь пилотирования</h3>
-                    <p data-i18n="buy_aside_p">Начинают с агента на одном процессе. Систему ставят следующим контуром. Курсы идут параллельно, чтобы команда говорила на одном языке с внедрением.</p>
-                    <ul>
-                        <li data-i18n="buy_aside_1">Поиск и AI-анализ СОП</li>
-                        <li data-i18n="buy_aside_2">CTD-генератор и сборка досье</li>
-                        <li data-i18n="buy_aside_3">Сравнение документов и макетов</li>
-                        <li data-i18n="buy_aside_4">Чеклист и сравнение аудитов</li>
-                        <li data-i18n="buy_aside_5">Фармаконадзор и PSUR</li>
-                    </ul>
-                    <p data-i18n="buy_aside_next" style="margin-top:16px; margin-bottom:0; color:#9ee8dc; font-size:13px; font-weight:700;">Затем системы: QMS, LIMS, eTMF, EDC. Параллельно — курсы по ЦТ и ИИ.</p>
-                </aside>
+                <div class="calc-out" aria-live="polite">
+                    <div class="line"><span data-o="calc_o1">Экономия на переводе</span><b id="o_tr">—</b></div>
+                    <div class="line"><span data-o="calc_o2">Ценность снижения риска</span><b id="o_risk">—</b></div>
+                    <div class="line"><span data-o="calc_o3">Экономия времени экспертов</span><b id="o_time">—</b></div>
+                    <div class="line"><span data-o="calc_o4">Стоимость ФарМозга в год</span><b id="o_cost">—</b></div>
+                    <div class="line total"><span data-o="calc_o5">Чистый эффект за год</span><b id="o_net">—</b></div>
+                    <small id="o_tokens"></small>
+                    <small data-o="calc_note">Ориентир по формуле предложения: перевод — 8 000 токенов на страницу, анализ досье — 12 500 токенов на документ, облачный тариф — 1,6 ₽ за 1 000 токенов. При размещении в вашем контуре вычисления оплачиваются провайдеру отдельно и здесь не учтены.</small>
+                </div>
+            </div>
+            <p class="callout" data-o="roi_pilot">Пилот снимает риск оценки: три месяца на ваших досье, ПО бесплатно — вы считаете возврат на своих цифрах, а не на наших обещаниях.</p>
+        </div>
+    </section>
+
+    <!-- Offer: COMM-02 / COMM-03 / APP-03 -->
+    <section id="pricing">
+        <div class="container">
+            <p class="kicker" data-o="pc_kicker">07 · Стоимость</p>
+            <h2 data-o="pc_h2">Подписка в вашем контуре или оплата по факту в облаке</h2>
+            <p class="sub" data-o="pc_sub">Число пользователей не ограничено в обоих вариантах. В вашем контуре платёж ФарМозгу фиксированный и не зависит от объёма документов; в облаке вы платите только за обработку.</p>
+            <div class="price-tabs" role="tablist">
+                <button class="price-tab active" type="button" data-pane="local" data-o="pc_tab_local">В вашем контуре</button>
+                <button class="price-tab" type="button" data-pane="cloud" data-o="pc_tab_cloud">В облаке ФарМозг</button>
+                <button class="price-tab" type="button" data-pane="tokens" data-o="pc_tab_tokens">Расход токенов</button>
+            </div>
+
+            <div class="price-pane active" id="pane-local">
+                <div class="price-cards">
+                    <article class="price-card"><span class="tag" data-o="pl_t1">Основа</span><h3 data-o="pl_n1">Платформа</h3><div class="price" data-o="pl_p1">25 000 ₽ <small>/ мес</small></div>
+                        <ul data-o="pl_l1"><li>база регуляторных знаний и семантический поиск</li><li>чат-бот по документам и базе знаний</li><li>интеграция с языковыми моделями</li><li>OCR для сканов</li><li>управление правилами обработки</li><li>пользователи, роли, журнал действий</li><li>учёт расхода вычислительных ресурсов</li></ul></article>
+                    <article class="price-card main"><span class="tag" data-o="pl_t2">Агенты</span><h3 data-o="pl_n2">Подключаются по потребности</h3>
+                        <div class="tbl-wrap"><table class="tbl tbl-num" data-o="pl_agents">
+                            <tr><td>Анализ досье</td><td>25 000 ₽</td></tr>
+                            <tr><td>Перевод досье</td><td>25 000 ₽</td></tr>
+                            <tr><td>Загрузка и конвертация досье</td><td>15 000 ₽</td></tr>
+                            <tr><td>Генерация документов (ОХЛП)</td><td>10 000 ₽</td></tr>
+                        </table></div>
+                        <p data-o="pl_agents_n">в месяц за агент. Загрузка и конвертация формирует XML-пакеты для Экзон:ОТД и НЦЭСМП; документы Модуля 2 CTD — в разработке.</p></article>
+                    <article class="price-card"><span class="tag" data-o="pl_t3">Сервис</span><h3 data-o="pl_n3">Актуализация законодательства</h3><div class="price" data-o="pl_p3">25 000 ₽ <small>/ мес</small></div>
+                        <p data-o="pl_l3">Новые редакции, маркировка утративших силу документов, история редакций, дайджест значимых изменений. Без сервиса база поддерживается средствами платформы.</p></article>
+                </div>
+                <h4 data-o="pl_cfg_h">Примеры конфигураций</h4>
+                <div class="tbl-wrap"><table class="tbl tbl-num" data-o="pl_cfg">
+                    <tr><th>Конфигурация</th><th>₽ / мес</th><th>₽ / год</th></tr>
+                    <tr><td>Платформа</td><td>25 000</td><td>300 000</td></tr>
+                    <tr><td>Платформа + Анализ досье</td><td>50 000</td><td>600 000</td></tr>
+                    <tr><td>Платформа + Перевод досье</td><td>50 000</td><td>600 000</td></tr>
+                    <tr><td>Платформа + актуализация законодательства</td><td>50 000</td><td>600 000</td></tr>
+                    <tr><td>Платформа + Анализ + Перевод</td><td>75 000</td><td>900 000</td></tr>
+                    <tr><td>Платформа + Анализ + Перевод + Загрузка и конвертация</td><td>90 000</td><td>1 080 000</td></tr>
+                    <tr class="hl"><td>Платформа + все агенты</td><td>100 000</td><td>1 200 000</td></tr>
+                    <tr><td>Платформа + все агенты + актуализация законодательства</td><td>125 000</td><td>1 500 000</td></tr>
+                </table></div>
+                <div class="two-col">
+                    <div><h4 data-o="pl_inc_h">Входит в подписку</h4><ul class="check-list" data-o="pl_inc"><li>неисключительная лицензия на платформу, агентов и сервисы</li><li>обновления платформы и агентов</li><li>исправление ошибок</li><li>неограниченное число пользователей</li><li>платёж фиксированный и не зависит от объёма документов</li></ul></div>
+                    <div><h4 data-o="pl_sep_h">Оплачивается отдельно</h4><div class="tbl-wrap"><table class="tbl" data-o="pl_sep">
+                        <tr><td>Серверное оборудование</td><td>приобретается заказчиком в собственность</td></tr>
+                        <tr><td>Виртуальные машины и API языковой модели</td><td>напрямую провайдеру по его прайсу</td></tr>
+                        <tr><td>Комплект валидационной документации на все агенты</td><td>642 000 ₽ единовременно</td></tr>
+                        <tr><td>Адаптация и миграция архива досье</td><td>по смете, 6 000 ₽/чел-час</td></tr>
+                        <tr><td>Доработки функциональности</td><td>6 000 ₽/чел-час</td></tr>
+                    </table></div></div>
+                </div>
+            </div>
+
+            <div class="price-pane" id="pane-cloud">
+                <div class="price-cards">
+                    <article class="price-card main"><span class="tag" data-o="pcl_t1">Единый тариф</span><h3 data-o="pcl_n1">Оплата только за обработку</h3><div class="price" data-o="pcl_p1">16 000 ₽ <small>/ 10 млн токенов</small></div>
+                        <p data-o="pcl_d1">1,6 ₽ за 1 000 токенов запроса и ответа, независимо от типа токенов. Минимального платежа нет. Тариф фиксируется на 12 месяцев.</p></article>
+                    <article class="price-card"><span class="tag" data-o="pcl_t2">Включено</span><h3 data-o="pcl_n2">Всё в тарифе</h3>
+                        <ul data-o="pcl_l2"><li>доступ к платформе и всем агентам</li><li>обновления и исправление ошибок</li><li>виртуальные машины, хранилища, сеть</li><li>трафик языковой модели</li><li>неограниченное число пользователей</li><li>изолированное пространство: своё хранилище и учётные записи</li></ul></article>
+                    <article class="price-card"><span class="tag" data-o="pcl_t3">Фиксация</span><h3 data-o="pcl_n3">Колебания цен — наши</h3>
+                        <p data-o="pcl_d3">Обычные колебания цен на вычисления мы берём на себя. Если стоимость у провайдера вырастет более чем в 2 раза, стороны согласуют другую модель или тариф; заказчик вправе выйти из договора без штрафов.</p></article>
+                </div>
+                <div class="two-col">
+                    <div><h4 data-o="pcl_vol_h">Объём обработки за месяц</h4><div class="tbl-wrap"><table class="tbl tbl-num" data-o="pcl_vol">
+                        <tr><th>Токенов</th><th>Стоимость</th></tr>
+                        <tr><td>5 млн</td><td>8 000 ₽</td></tr>
+                        <tr><td>10 млн</td><td>16 000 ₽</td></tr>
+                        <tr><td>25 млн</td><td>40 000 ₽</td></tr>
+                        <tr><td>50 млн</td><td>80 000 ₽</td></tr>
+                        <tr><td>100 млн</td><td>160 000 ₽</td></tr>
+                    </table></div></div>
+                    <div><h4 data-o="pcl_sep_h">Оплачивается отдельно</h4><div class="tbl-wrap"><table class="tbl" data-o="pcl_sep">
+                        <tr><td>Комплект валидационной документации на все агенты</td><td>642 000 ₽ единовременно</td></tr>
+                        <tr><td>Адаптация и миграция архива досье</td><td>по смете, 6 000 ₽/чел-час</td></tr>
+                        <tr><td>Доработки функциональности</td><td>6 000 ₽/чел-час</td></tr>
+                    </table></div>
+                    <p class="note" data-o="pcl_rep">Расход фиксируется по каждой операции и виден в интерфейсе по документам, агентам, пользователям и периодам. Счёт за месяц сопровождается отчётом из самой платформы.</p></div>
+                </div>
+            </div>
+
+            <div class="price-pane" id="pane-tokens">
+                <div class="two-col">
+                    <div><h4 data-o="tk_op_h">Расход на типовую операцию</h4><div class="tbl-wrap"><table class="tbl tbl-num" data-o="tk_op">
+                        <tr><th>Операция</th><th>Единица</th><th>Токенов</th></tr>
+                        <tr><td>Перевод</td><td>страница 1 800 знаков</td><td>≈8 000</td></tr>
+                        <tr><td>Перевод</td><td>1 000 знаков</td><td>≈4 500</td></tr>
+                        <tr><td>Перевод PDF</td><td>страница, от 10 стр.</td><td>4 500–7 000</td></tr>
+                        <tr><td>Анализ досье</td><td>документ досье</td><td>≈12 500</td></tr>
+                        <tr><td>ОХЛП от оригинатора</td><td>документ</td><td>≈4 000</td></tr>
+                    </table></div></div>
+                    <div><h4 data-o="tk_ex_h">Примеры объёмов</h4><div class="tbl-wrap"><table class="tbl tbl-num" data-o="tk_ex">
+                        <tr><th>Задача</th><th>Токенов</th><th>В облаке</th></tr>
+                        <tr><td>Перевод документа на 147 страниц</td><td>≈1 млн</td><td>≈1 600 ₽</td></tr>
+                        <tr><td>Перевод модуля на 1000 страниц</td><td>≈8 млн</td><td>≈12 800 ₽</td></tr>
+                        <tr><td>Анализ досье из 430 документов</td><td>≈5,4 млн</td><td>≈8 640 ₽</td></tr>
+                        <tr><td>20 ОХЛП от оригинатора</td><td>≈80 тыс.</td><td>≈128 ₽</td></tr>
+                    </table></div></div>
+                </div>
+                <div class="grid-3">
+                    <article class="card"><h3 data-o="tk1_h">Правила не тратят токенов</h3><p data-o="tk1">Извлечение структуры, сегментация, проверки чисел, единиц и терминов, справочники, распознавание сканов и сборка результата выполняются локально.</p></article>
+                    <article class="card"><h3 data-o="tk2_h">Проходы модели</h3><p data-o="tk2">Черновик, проверка, исправление, финальная правка. При переводе на проверку и исправление уходит до половины расхода — это и есть контроль качества.</p></article>
+                    <article class="card"><h3 data-o="tk3_h">Расход снижается со временем</h3><p data-o="tk3">Память переводов и переиспользование обработанных данных уменьшают расход. Значения — ориентиры по замерам на реальных документах.</p></article>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="layer" id="layer">
+    <!-- Offer: PILOT-01 -->
+    <section class="pilot" id="pilot">
         <div class="container">
-            <p class="kicker" data-i18n="layer_kicker">04 · Общий слой</p>
-            <h2 data-i18n="layer_h2">Поверх систем — Knowledge Assistant и Agent Layer</h2>
-            <p class="sub" data-i18n="layer_sub">Слой подключается к уже купленным системам и работает только с разрешёнными источниками и действиями.</p>
-            <div class="layer-grid">
-                <article class="layer-card">
-                    <img src="images/products/knowledge.png" data-i18n-alt="layer_ka_alt" alt="AI Knowledge Assistant со ссылками на записи QMS и SOP">
-                    <div class="layer-copy">
-                        <h3>AI Knowledge Assistant</h3>
-                        <p data-i18n="layer_ka_p">Вопрос → поиск в QMS, eTMF, SOP/EDMS, RIM, LIMS, CTMS → ответ с конкретными документами, записями и ссылками. Исходные данные не изменяются.</p>
-                    </div>
-                </article>
-                <article class="layer-card">
-                    <img src="images/products/agent.png" data-i18n-alt="layer_ag_alt" alt="AI Agent Layer: шаги поиска отклонений и draft CAPA до подтверждения">
-                    <div class="layer-copy">
-                        <h3>AI Agent Layer</h3>
-                        <p data-i18n="layer_ag_p">Агент выполняет цепочку разрешённых действий: находит записи, группирует причины, показывает evidence и готовит draft. Запись в систему — только после подтверждения.</p>
-                    </div>
-                </article>
+            <p class="kicker" data-o="pi_kicker">08 · Как начать без риска</p>
+            <h2 data-o="pi_h2">Три месяца на ваших документах — без оплаты ПО</h2>
+            <p class="sub" data-o="pi_sub">Система разворачивается и работает на реальных документах, объём не ограничивается. Вы платите только за вычисления; подписка начинается с четвёртого месяца и только при положительном заключении ваших экспертов.</p>
+            <div class="timeline">
+                <div class="tl"><small data-o="pi1_s">Старт</small><h3 data-o="pi1_h">Развёртывание</h3><p data-o="pi1">В вашем контуре или в облаке. Импорт корпоративных глоссариев.</p></div>
+                <div class="tl"><small data-o="pi2_s">Месяцы 1–3</small><h3 data-o="pi2_h">Работа в рабочем режиме</h3><p data-o="pi2">Реальные документы, итеративная доводка: промт-паттерны, терминология, правила контроля качества.</p></div>
+                <div class="tl"><small data-o="pi3_s">Регулярно</small><h3 data-o="pi3_h">Встречи и консультации</h3><p data-o="pi3">Рабочие встречи по результатам, консультирование пользователей и рабочих групп.</p></div>
+                <div class="tl"><small data-o="pi4_s">Конец 3-го месяца</small><h3 data-o="pi4_h">Заключение экспертов</h3><p data-o="pi4">Ваши эксперты пишут заключение о качестве работы системы на реальных документах.</p></div>
             </div>
+            <h4 data-o="pi_res_h">Вычислительные ресурсы на период пилота</h4>
+            <div class="tbl-wrap"><table class="tbl" data-o="pi_res">
+                <tr><th>Размещение</th><th>Кто оплачивает</th><th>Стоимость</th></tr>
+                <tr><td>В вашем контуре</td><td>вы — напрямую провайдеру, или используете своё оборудование</td><td>по прайсу провайдера</td></tr>
+                <tr><td>В облаке ФарМозг</td><td>вы — ФарМозгу</td><td>8 000 ₽ за 10 млн токенов — 50% стандартного тарифа</td></tr>
+            </table></div>
+            <div class="exit">
+                <h3 data-o="pi_exit_h">Право на выход</h3>
+                <ul data-o="pi_exit"><li>если результат не устраивает ваших экспертов, договор расторгается без финансовых обязательств;</li><li>платежи за ПО не начисляются;</li><li>словари и память переводов, сформированные на ваших данных, остаются у вас;</li><li>при локальном размещении компоненты удаляются с вашей инфраструктуры за 10 рабочих дней.</li></ul>
+            </div>
+            <div class="hero-actions" style="margin-top:28px"><a class="btn btn-teal" href="#contact" data-plan="pilot" data-o="pi_cta">Обсудить пилот</a></div>
         </div>
     </section>
 
-    <section id="advantages">
+    <!-- Offer: TECH-03 / TECH-04 -->
+    <section class="white" id="deploy">
         <div class="container">
-            <p class="kicker" data-i18n="adv_kicker">05 · Почему это можно внедрять</p>
-            <h2 data-i18n="adv_h2">Контур, валидация и контроль человека</h2>
-            <div class="adv-grid">
-                <article class="adv">
-                    <h3 data-i18n="adv1_h">Закрытый контур данных</h3>
-                    <p data-i18n="adv1_p">Изолированный инстанс компании. ИИ работает только с вашими документами и записями.</p>
-                </article>
-                <article class="adv">
-                    <h3 data-i18n="adv2_h">GxP и audit trail</h3>
-                    <p data-i18n="adv2_p">История действий, версий и подтверждений AI-предложений сохраняется для аудита.</p>
-                </article>
-                <article class="adv">
-                    <h3 data-i18n="adv3_h">Human in the loop</h3>
-                    <p data-i18n="adv3_p">Draft не становится записью сам. Сотрудник подтверждает категорию, query, CAPA или размещение документа.</p>
-                </article>
-                <article class="adv">
-                    <h3 data-i18n="adv4_h">Гибкое размещение</h3>
-                    <p data-i18n="adv4_p">Облако, контур предприятия или гибрид. Модель подбирается под инфраструктуру и бюджет.</p>
-                </article>
-                <article class="adv">
-                    <h3 data-i18n="adv5_h">Интеграция с действующими системами</h3>
-                    <p data-i18n="adv5_p">Можно встроить модуль в существующие QMS, LIMS, MES, ERP или поставить систему целиком.</p>
-                </article>
-                <article class="adv">
-                    <h3 data-i18n="adv6_h">Одна сущность — один workflow</h3>
-                    <p data-i18n="adv6_p">ИИ ведёт конкретную сущность: Deviation, CAPA, Sample, Batch, Document, Subject, Site, Submission, Safety Case.</p>
-                </article>
+            <p class="kicker" data-o="dp_kicker">09 · Развёртывание</p>
+            <h2 data-o="dp_h2">На ваших мощностях или в облаке ФарМозг</h2>
+            <p class="sub" data-o="dp_sub">Функциональность, обновления, роли, журнал действий и порядок пилота одинаковы в обоих вариантах. Определяющий фактор — требования к размещению данных и готовность инфраструктуры.</p>
+            <div class="tbl-wrap" style="margin-top:30px"><table class="tbl" data-o="dp_cmp">
+                <tr><th></th><th>На мощностях заказчика</th><th>В облаке ФарМозг</th></tr>
+                <tr><td>Где обрабатываются документы</td><td>контур заказчика</td><td>изолированное пространство ФарМозга, российский ЦОД</td></tr>
+                <tr><td>Инфраструктура</td><td>заказчик</td><td>ФарМозг</td></tr>
+                <tr><td>Администрирование</td><td>заказчик при поддержке ФарМозга</td><td>ФарМозг</td></tr>
+                <tr><td>Языковая модель</td><td>напрямую провайдеру или локальный инференс</td><td>через платформу ФарМозга</td></tr>
+                <tr><td>Оплата ПО</td><td>фиксированная подписка</td><td>включена в тариф за обработку</td></tr>
+                <tr><td>Оплата вычислений</td><td>напрямую провайдеру</td><td>включена в тариф</td></tr>
+                <tr><td>Что нужно для старта</td><td>оборудование или облачный аккаунт</td><td>ничего</td></tr>
+                <tr><td>Пользователи</td><td>не ограничено</td><td>не ограничено</td></tr>
+            </table></div>
+            <div class="grid-3">
+                <article class="card"><h3 data-o="dp1_h">Автономный режим</h3><p data-o="dp1">Открытая модель разворачивается на GPU-сервере заказчика, внешние API не используются. Документы не покидают контур, интернет для работы не нужен. Сканы в обоих вариантах распознаются локально.</p></article>
+                <article class="card"><h3 data-o="dp2_h">Безопасность и GxP</h3><p data-o="dp2">Изоляция сети (VLAN) для контура модели, шифрование дисков (LUKS), локальное хранение весов и реестр образов, логирование всех запросов — совместимо с 21 CFR Part 11.</p></article>
+                <article class="card"><h3 data-o="dp3_h">Переезд возможен</h3><p data-o="dp3">Перенос из облака в собственный контур выполняется отдельным проектом с миграцией данных, глоссариев и памяти переводов.</p></article>
             </div>
+            <details class="acc">
+                <summary data-o="dp_req_h">Требования к инфраструктуре</summary>
+                <div class="acc-body" data-o="dp_req">
+                    <p>Платформу и инференс модели рекомендуется размещать на разных серверах: платформа работает как оркестратор. При работе через API провайдера GPU не нужен — достаточно виртуальной машины платформы.</p>
+                    <div class="tbl-wrap"><table class="tbl"><tr><th>ВМ платформы</th><th>Значение</th></tr><tr><td>Гипервизор</td><td>KVM</td></tr><tr><td>vCPU / ОЗУ</td><td>4 ядра / 12 ГБ</td></tr><tr><td>Диск</td><td>150 ГБ SSD, LVM</td></tr><tr><td>Сеть</td><td>1 Гбит/с, статический IP</td></tr><tr><td>ОС</td><td>Ubuntu 24.04 LTS, Astra Linux SE или РЕД ОС</td></tr><tr><td>Контейнеры</td><td>Docker Engine ≥ 28.2.2; опционально K3s / MicroK8s</td></tr></table></div>
+                    <p style="margin-top:16px">GPU для автономного инференса рассчитывается для полноразмерных весов bf16 без квантования (≈2 байта на параметр) — это предсказуемость поведения модели, нужная для валидации.</p>
+                    <div class="tbl-wrap"><table class="tbl"><tr><th>Класс модели</th><th>Веса</th><th>GPU</th><th>ОЗУ / диск / CPU</th></tr><tr><td>7–14 млрд</td><td>14–28 ГБ</td><td>1 × RTX 4090 / A10G 24 ГБ (до ~10 млрд) или 1 × A100 40 ГБ</td><td>32–64 ГБ / 40–80 ГБ SSD / 8+ ядер</td></tr><tr><td>27 млрд</td><td>≈54 ГБ</td><td>1 × A100 80 ГБ</td><td>64–128 ГБ / 80–150 ГБ NVMe / 16+ ядер</td></tr><tr><td>35 млрд</td><td>≈70 ГБ</td><td>1 × A100 80 ГБ; для контекста 32k+ — 2 × A100 80 ГБ</td><td>128–256 ГБ / 100–200 ГБ NVMe / 32+ ядра</td></tr></table></div>
+                    <p style="margin-top:16px"><b>Промышленная конфигурация для валидируемого контура:</b> 2 × A100 80 ГБ (память ECC), 2 × AMD EPYC 7313 или Xeon Gold 6330, 256–512 ГБ DDR4 ECC, 2 ТБ NVMe в RAID 1 + 4 ТБ HDD под резервные копии и журналы аудита, 2 × 10 Гбит/с с резервированием.</p>
+                    <p><b>Модели.</b> Основная модель платформы — крупная, работает через API провайдера; для проверки рисунков и схем — открытая модель класса 35 млрд. Конкретные версии фиксируются в договоре; для автономного инференса (vLLM, TGI, Ollama) качество подтверждается на пилоте. Точная конфигурация определяется после обследования.</p>
+                </div>
+            </details>
         </div>
     </section>
 
-    <section class="team" id="team">
+    <!-- Offer: COMM-04 / SUP-01 / DEV-01 / URS-01 -->
+    <section id="terms">
         <div class="container">
-            <p class="kicker" data-i18n="team_kicker">06 · Команда</p>
-            <h2 data-i18n="team_h2">Кто делает системы</h2>
+            <p class="kicker" data-o="tm_kicker">10 · Условия, поддержка, доработки</p>
+            <h2 data-o="tm_h2">Прозрачные условия — от договора до удаления данных</h2>
+            <details class="acc" open>
+                <summary data-o="tm1_h">Срок и порядок оплаты</summary>
+                <div class="acc-body" data-o="tm1">
+                    <p>Базовый срок — 12 месяцев с начала пилота: три месяца тестирования входят в срок, а не добавляются к нему. По согласованию срок меняется в любую сторону. Тариф фиксируется на срок договора; изменение состава — с начала следующего месяца.</p>
+                    <div class="tbl-wrap"><table class="tbl"><tr><th></th><th>В вашем контуре</th><th>Облако ФарМозг</th></tr><tr><td>Что оплачивается</td><td>подписка на ПО</td><td>фактический объём обработки</td></tr><tr><td>Порядок</td><td>вперёд за предстоящий месяц</td><td>по факту за прошедший месяц</td></tr><tr><td>Основание счёта</td><td>состав подписки</td><td>отчёт о расходе за месяц</td></tr><tr><td>Первый платёж</td><td>за четвёртый месяц</td><td>за первый месяц обработки</td></tr></table></div>
+                    <p style="margin-top:12px">Услуги за месяц закрываются актом. Цифры облачного счёта проверяются по данным самой системы, а не по письму поставщика.</p>
+                </div>
+            </details>
+            <details class="acc">
+                <summary data-o="tm2_h">Ваши данные: выгрузка, хранение, удаление</summary>
+                <div class="acc-body" data-o="tm2">
+                    <p>При прекращении договора вы выгружаете документы, глоссарии, память переводов, досье с результатами и журнал аудита — результаты не остаются закрытыми в системе поставщика.</p>
+                    <ul><li>данные хранятся один месяц после прекращения, затем удаляются безвозвратно;</li><li>из резервных копий — не позднее 60 дней по циклу ротации;</li><li>при локальном размещении данные находятся у вас, ФарМозг копий не хранит.</li></ul>
+                    <p>Договор фиксирует режим конфиденциальности, состав лиц с доступом к документам, обязательства по неразглашению и условия доступа специалистов поставщика.</p>
+                </div>
+            </details>
+            <details class="acc">
+                <summary data-o="tm3_h">Гарантийная поддержка — входит в подписку</summary>
+                <div class="acc-body" data-o="tm3">
+                    <p>Исправление ошибок платформы и агентов; обновления платформы, агентов и справочников; валидационный пакет — требования и протоколы обновляются с релизами; база знаний — при подключённом сервисе актуализации.</p>
+                    <div class="tbl-wrap"><table class="tbl"><tr><th>Критичность</th><th>Пример</th><th>Время реакции</th></tr><tr><td>Критическая</td><td>система или данные недоступны</td><td>4 часа</td></tr><tr><td>Существенная</td><td>функция не работает, есть обходной путь</td><td>8 часов</td></tr><tr><td>Прочие</td><td>неудобство, косметика</td><td>16 часов</td></tr></table></div>
+                    <p style="margin-top:12px">Рабочие часы, режим 5×8. Каналы: электронная почта поддержки (основной), выделенный телефон для критических обращений, журнал качества в системе. Версия, журнал задачи и параметры выгружаются из системы без нашего участия; что передавать — решаете вы. Каждое исправление в релизе ссылается на обращение.</p>
+                    <p>Не входят: доработки и новые агенты, обучение и регуляторные консультации, восстановление из ваших резервных копий, ошибки из-за изменения окружения силами заказчика.</p>
+                </div>
+            </details>
+            <details class="acc">
+                <summary data-o="tm4_h">Настройка правил — бесплатно и самостоятельно</summary>
+                <div class="acc-body" data-o="tm4">
+                    <p>В платформе есть слой правил, который уточняет логику работы модели. Большинство запросов «сделайте, чтобы у нас было по-другому» закрывается здесь, без обращения к нам и без оплаты.</p>
+                    <div class="tbl-wrap"><table class="tbl"><tr><th>Что настраивается</th><th>Как влияет</th></tr><tr><td>Правила размещения документов</td><td>вид документа и тема определяют раздел CTD</td></tr><tr><td>Эталонное досье</td><td>проверенная структура показывается модели как образец</td></tr><tr><td>Справочники</td><td>структура досье по странам, коды ЕАЭС, названия разделов, категории</td></tr><tr><td>Решения эксперта</td><td>исправляют граф знаний для всех модулей</td></tr><tr><td>Глоссарии</td><td>утверждённые переводы применяются принудительно</td></tr><tr><td>Модель и распознавание</td><td>модель по умолчанию, параметры, движок OCR</td></tr></table></div>
+                    <p style="margin-top:12px">Каждая правка — новая версия набора правил; каждая задача хранит версию, с которой выполнялась. Настройки переносятся между стендами пакетом: проверка на тестовом, затем перенос в рабочий.</p>
+                </div>
+            </details>
+            <details class="acc">
+                <summary data-o="tm5_h">Доработки под ваши требования</summary>
+                <div class="acc-body" data-o="tm5">
+                    <p>Новые проверки и логика, изменение встроенных правил модуля, интеграция без готового коннектора, форматы выгрузки под ваши шаблоны, новый агент или модуль.</p>
+                    <p>Оценка — фиксированной стоимостью по согласованному ТЗ (ставка 6 000 ₽/час); после согласования стоимость не меняется. НДС не облагается. Порядок: запрос → решение и оценка → ТЗ → реализация → проверка → передача.</p>
+                    <p>Доработка не ломает валидацию: модули версионируются отдельно от платформы, изменение модуля сопровождается прогоном регрессионного набора и проверкой на ваших эталонных кейсах.</p>
+                    <p>Документы, глоссарии, память переводов, справочники и настроенные правила принадлежат вам и выгружаются из системы.</p>
+                </div>
+            </details>
+            <details class="acc">
+                <summary data-o="tm6_h">Требования к системе (URS)</summary>
+                <div class="acc-body" data-o="tm6">
+                    <p>Спецификация требований пользователя (URS) в формате Word описывает функции платформы и модулей, применение моделей ИИ, роли и доступ, целостность данных, развёртывание и валидацию. У каждого требования — идентификатор, приоритет и источник.</p>
+                    <p>Это основа для URS вашей установки: вы отбираете применимые требования, дополняете критериями приёмки, оценкой риска и требованиями к окружению и утверждаете как свой документ.</p>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <section class="white" id="team">
+        <div class="container">
+            <p class="kicker" data-o="team_kicker">11 · Команда</p>
+            <h2 data-o="team_h2">Кто стоит за ФарМозгом</h2>
             <div class="team-grid">
                 <article class="team-card">
-                    <img src="1517584992362.jpeg" data-i18n-alt="team1_name" alt="Руслан Калашников">
+                    <img src="1517584992362.jpeg" alt="Руслан Калашников" data-o-alt="t1_name">
                     <div>
-                        <h3 data-i18n="team1_name">Руслан Калашников</h3>
-                        <p class="role" data-i18n="team1_role">Генеральный директор</p>
-                        <p data-i18n="team1_bio">Практикующий эксперт по внедрению компьютеризированных систем, создатель российских GMP-ориентированных eQMS и LIMS. Преподаёт в Евразийской академии надлежащих практик и в магистратуре Сеченовского университета.</p>
+                        <h3 data-o="t1_name">Руслан Калашников</h3>
+                        <p class="role" data-o="t1_role">Генеральный директор ФарМозга</p>
+                        <p data-o="t1_bio">Практикующий эксперт по внедрению компьютеризированных систем, создатель российских GMP-ориентированных eQMS и LIMS. Преподаёт в Евразийской академии надлежащих практик и в магистратуре Сеченовского университета.</p>
                     </div>
                 </article>
                 <article class="team-card">
-                    <img src="1743798159307.jpeg" data-i18n-alt="team2_name" alt="Константин Кошечкин">
+                    <img src="1743798159307.jpeg" alt="Константин Кошечкин" data-o-alt="t2_name">
                     <div>
-                        <h3 data-i18n="team2_name">Константин Кошечкин</h3>
-                        <p class="role" data-i18n="team2_role">Руководитель разработки, доктор фармацевтических наук</p>
-                        <p data-i18n="team2_bio">В прошлом — сотрудник Научного центра экспертизы средств медицинского применения Минздрава России, разрабатывал ИТ-системы для регистрации лекарств. Руководит ИТ-направлением в лабораторном центре Оксфордского университета, где с помощью ИИ разрабатывают онковакцины. Участник ISPE.</p>
+                        <h3 data-o="t2_name">Константин Кошечкин</h3>
+                        <p class="role" data-o="t2_role">Руководитель разработки, доктор фармацевтических наук</p>
+                        <p data-o="t2_bio">Профессор кафедры надлежащих фармацевтических практик АНО «ЕАНП», эксперт в области цифровой трансформации и внедрения ИИ в фармацевтике.</p>
                     </div>
                 </article>
+                <article class="team-card">
+                    <img src="images/team/gogrichiani.jpg" alt="Татьяна Гогричиани" data-o-alt="t3_name">
+                    <div>
+                        <h3 data-o="t3_name">Татьяна Гогричиани</h3>
+                        <p class="role" data-o="t3_role">Качество, клинические исследования и ИИ в медицине</p>
+                        <p data-o="t3_bio">Практический опыт в QA/QC международных GxP-клинических исследований, валидации диагностических тест-систем и подготовки лабораторий к аккредитации.</p>
+                    </div>
+                </article>
+                <article class="team-card">
+                    <img src="images/team/polyakova.jpg" alt="Виктория Полякова" data-o-alt="t4_name">
+                    <div>
+                        <h3 data-o="t4_name">Виктория Полякова</h3>
+                        <p class="role" data-o="t4_role">ИИ и анализ данных в фармацевтике</p>
+                        <p data-o="t4_bio">Участвует в научно-исследовательских проектах, выступает на профильных конференциях.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="dev-card">
+                <div class="mono" aria-hidden="true" data-o="dev_mono">ЛПТ</div>
+                <div>
+                    <h3 data-o="dev_h">Разработчик программного обеспечения — Лаборатория перспективных технологий</h3>
+                    <p data-o="dev_p">Платформа и агенты, которые предлагает ФарМозг, разработаны ЛПТ — аккредитованной ИТ-компанией, которая занимается цифровой трансформацией медицины и фармацевтики.</p>
+                </div>
+                <a class="btn btn-teal" href="https://lpt.digital/" target="_blank" rel="noopener">lpt.digital →</a>
             </div>
         </div>
     </section>
 
     <section id="contact">
         <div class="container">
-            <p class="kicker" data-i18n="contact_kicker">07 · Следующий шаг</p>
-            <h2 data-i18n="contact_h2">Запросите демонстрацию или программу курса</h2>
-            <p class="sub" data-i18n="contact_sub">Укажите агент, систему или курс — подготовим сценарий пилота или учебную программу под вашу команду.</p>
+            <p class="kicker" data-o="ct_kicker">12 · Следующий шаг</p>
+            <h2 data-o="ct_h2c">Запросите демонстрацию или пилот на своих документах</h2>
+            <p class="sub" data-o="ct_sub">Укажите агентов и вариант размещения — подготовим сценарий пилота и расчёт под ваш объём.</p>
             <div class="contact-grid">
                 <form class="form" id="contactForm">
+                    <div class="form-row"><label for="name" data-i18n="form_name">Имя</label><input id="name" name="name" required></div>
+                    <div class="form-row"><label for="email" data-i18n="form_email">Email</label><input id="email" name="email" type="email" required></div>
+                    <div class="form-row"><label for="phone" data-i18n="form_phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 (XXX) XXX-XX-XX" required></div>
+                    <div class="form-row"><label for="company" data-i18n="form_company">Компания</label><input id="company" name="company"></div>
                     <div class="form-row">
-                        <label for="name" data-i18n="form_name">Имя</label>
-                        <input id="name" name="name" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="email" data-i18n="form_email">Email</label>
-                        <input id="email" name="email" type="email" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="phone" data-i18n="form_phone">Телефон</label>
-                        <input id="phone" name="phone" type="tel" placeholder="+7 (XXX) XXX-XX-XX" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="company" data-i18n="form_company">Компания</label>
-                        <input id="company" name="company">
-                    </div>
-                    <div class="form-row">
-                        <label for="product" data-i18n="form_product">Что интересует</label>
+                        <label for="product" data-o="f_agents">Что интересует</label>
                         <select id="product" name="product">
-                            <option value="" data-i18n="form_product_ph">Выберите агент, систему или курс</option>
+                            <option value="" data-o="f_ag0">Платформа и все агенты</option>
+                            <option value="Перевод документов" data-o="ag_tr_t">Перевод документов</option>
+                            <option value="Оценка полноты досье" data-o="ag_dc_t">Оценка полноты досье</option>
+                            <option value="ОХЛП / листок-вкладыш" data-o="ag_sm_t">ОХЛП / листок-вкладыш</option>
+                            <option value="Загрузка и сборка досье" data-o="ag_ct_t">Загрузка и сборка досье</option>
+                            <option value="Актуализация законодательства" data-o="f_ag5">Актуализация законодательства</option>
                         </select>
                     </div>
                     <div class="form-row">
-                        <label for="plan" data-i18n="form_plan">Формат работы</label>
+                        <label for="plan" data-o="f_plan">Формат</label>
                         <select id="plan" name="plan">
-                            <option value="" data-i18n="form_plan_none">Пока не знаю</option>
-                            <option value="individual" data-i18n="plan1_name">Individual</option>
-                            <option value="enterprise" data-i18n="plan2_name">Enterprise</option>
+                            <option value="" data-o="f_plan0">Пока не знаю</option>
+                            <option value="Пилот 3 месяца" data-o="nav_pilot">Пилот 3 месяца</option>
+                            <option value="В контуре заказчика" data-o="pc_tab_local">В вашем контуре</option>
+                            <option value="Облако ФарМозг" data-o="pc_tab_cloud">В облаке ФарМозг</option>
                         </select>
                     </div>
-                    <div class="form-row">
-                        <label for="message" data-i18n="form_message">Задача или процесс</label>
-                        <textarea id="message" name="interest" data-i18n-placeholder="form_placeholder" placeholder="Например: отклонения на линии, completeness eTMF, проверка анкет пациентов…" required></textarea>
-                    </div>
+                    <div class="form-row"><label for="message" data-i18n="form_message">Задача или процесс</label><textarea id="message" name="interest" placeholder="Например: перевод модуля 3, проверка досье перед подачей в ЕАЭС…" data-o-ph="f_ph" required></textarea></div>
                     <button class="btn btn-teal" type="submit" style="width:100%; border-radius:12px;" data-i18n="form_submit">Отправить запрос</button>
                     <div class="toast" id="formToast"></div>
                 </form>
@@ -952,416 +1060,136 @@
         <div class="container">
             <div style="display:flex; align-items:center; gap:12px;">
                 <img src="images/logo.png" data-i18n-alt="brand" alt="ФарМозг" style="height:36px; width:auto;">
-                <span>© <a href="https://lpt.digital/" target="_blank" rel="noopener" data-i18n="footer_company">ООО «ФарМозг»</a></span>
+                <span>© <span data-i18n="footer_company">ООО «ФарМозг»</span></span>
             </div>
-            <div data-i18n="footer_tag">Агенты, системы и обучение для фармацевтической отрасли</div>
+            <div data-o="footer_dev">ПО разработано <a class="dev-link" href="https://lpt.digital/" target="_blank" rel="noopener">Лабораторией перспективных технологий</a></div>
         </div>
     </footer>
 
-    <div class="modal" id="modal" role="dialog" aria-modal="true">
-        <div class="modal-panel">
-            <button class="modal-close" id="modalClose" data-i18n-aria="modal_close" aria-label="Закрыть">×</button>
-            <div class="modal-shot" id="modalShot">
-                <img id="modalImg" alt="">
-                <div class="course-shot" id="modalCourseShot" hidden></div>
-            </div>
-            <div class="modal-body">
-                <p class="kicker" id="modalCat"></p>
-                <h2 id="modalTitle"></h2>
-                <p class="sub" id="modalPitch"></p>
-                <div class="modal-about" id="modalAbout" hidden></div>
-                <h3 style="margin:22px 0 8px; font-size:1rem;" id="modalFormsTitle" data-i18n="modal_forms">Основные формы</h3>
-                <div class="tags" id="modalForms"></div>
-                <h3 style="margin:22px 0 8px; font-size:1rem;" id="modalAiTitle" data-i18n="modal_ai">AI-функции в workflow</h3>
-                <ul class="ai-list" id="modalAi"></ul>
-                <div class="card-actions" style="margin-top:22px;">
-                    <a class="btn btn-navy" id="modalCta" href="#contact" data-i18n="modal_cta">Запросить демо этой системы</a>
-                    <a class="btn btn-line" id="modalPage" href="#" hidden data-i18n="modal_page">Страница продукта →</a>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><p></p></div>
 
     <script src="i18n.js?v=5"></script>
-    <script src="i18n.zh.js?v=5"></script>
-    <script src="i18n.ar.js?v=5"></script>
-    <script src="i18n.tr.js?v=5"></script>
-    <script src="i18n.hi.js?v=5"></script>
+    <script src="offer.i18n.js?v=1"></script>
     <script>
-        const CAT_IDS = ["all","discovery","clinical","regulatory","pv","quality","mfg","supply","commercial","layer"];
-        const AGENT_CAT_IDS = ["all","knowledge","labeling","ctd","quality","pv"];
-        const COURSE_CAT_IDS = ["all","basic","intermediate","advanced","expert"];
-        const OFFERS = ["agents","systems","courses"];
-        const LANGS = ["ru","en","zh","ar","tr","hi"];
-        const RTL_LANGS = ["ar"];
-        const grid = document.getElementById("catalogGrid");
-        const filters = document.getElementById("filters");
-        const prioNote = document.getElementById("prioNote");
-        const productSelect = document.getElementById("product");
-        const modal = document.getElementById("modal");
+        // Russian lives in the markup; English in offer.i18n.js (OFFER_I18N.en, keys = data-o).
+        // Shared strings (banner, form labels, footer) come from i18n.js through data-i18n.
+        const LANGS = ["ru", "en"];
         let lang = "ru";
-        let offer = "agents";
-        let activeCat = "all";
-        let openItem = null;
-
-        const t = (key, vars) => {
-            let s = (I18N[lang] && I18N[lang][key]) || (lang !== "ru" && I18N.en[key]) || I18N.ru[key] || key;
-            if (vars) Object.entries(vars).forEach(([k, v]) => { s = s.replace("{" + k + "}", v); });
-            return s;
+        const ORIG = new Map();
+        const keep = (el, kind, val) => {
+            if (!ORIG.has(el)) ORIG.set(el, {});
+            const o = ORIG.get(el);
+            if (!(kind in o)) o[kind] = val;
+            return o[kind];
         };
-        const itemName = (p) => loc(p.name, lang);
-        const findItem = (kind, id) => {
-            const list = kind === "agent" ? AGENTS : kind === "course" ? COURSES : PRODUCTS;
-            return list.find(x => x.id === id);
-        };
+        const O = (key) => lang === "ru" ? undefined : OFFER_I18N[lang][key];
+        const t = (key) => (I18N[lang] && I18N[lang][key]) || (lang !== "ru" && I18N.en[key]) || I18N.ru[key] || key;
 
-        function applyStatic() {
+        function applyLang() {
             document.documentElement.lang = lang;
-            document.documentElement.dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
-            document.title = t("title");
+            const title = keep(document, "title", document.title);
+            document.title = O("title") || title;
             const meta = document.querySelector('meta[name="description"]');
-            if (meta) meta.setAttribute("content", t("description"));
+            const desc = keep(meta, "content", meta.content);
+            meta.content = O("description") || desc;
+            document.querySelectorAll("[data-o]").forEach(el => {
+                const ru = keep(el, "html", el.innerHTML);
+                el.innerHTML = O(el.dataset.o) ?? ru;
+            });
+            document.querySelectorAll("[data-o-alt]").forEach(el => {
+                const ru = keep(el, "alt", el.alt);
+                const v = O(el.dataset.oAlt);
+                el.alt = v ? v.replace(/<[^>]+>/g, "") : ru;
+            });
+            document.querySelectorAll("[data-o-ph]").forEach(el => {
+                const ru = keep(el, "ph", el.placeholder);
+                el.placeholder = O(el.dataset.oPh) || ru;
+            });
             document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-            document.querySelectorAll(".tb-link").forEach(a => { a.href = "tooling.html" + (lang === "ru" ? "" : "?lang=" + lang); });
-            document.getElementById("tbShot").src = "images/tms/dashboard." + (lang === "ru" ? "ru" : "en") + ".jpg";
-            document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
-            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
             document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t(el.dataset.i18nAlt); });
             document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
             document.querySelectorAll("[data-i18n-title]").forEach(el => { el.setAttribute("title", t(el.dataset.i18nTitle)); });
+            document.querySelectorAll(".tb-link").forEach(a => { a.href = "tooling.html" + (lang === "ru" ? "" : "?lang=" + lang); });
+            document.getElementById("tbShot").src = "images/tms/dashboard." + (lang === "ru" ? "ru" : "en") + ".jpg";
             document.getElementById("langSelect").value = lang;
-            document.querySelectorAll(".offer-tab").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.offer === offer);
-            });
+            calc();
+        }
+        function setLang(next, save = true) {
+            lang = LANGS.includes(next) ? next : "en";
+            if (save) { try { localStorage.setItem("farmozg-lang", lang); } catch (e) {} }
+            applyLang();
         }
 
-        function rebuildFilters() {
-            const ids = offer === "agents" ? AGENT_CAT_IDS : offer === "courses" ? COURSE_CAT_IDS : CAT_IDS;
-            const prefix = offer === "agents" ? "agent_cat_" : offer === "courses" ? "course_cat_" : "cat_";
-            filters.innerHTML = "";
-            ids.forEach(id => {
-                const b = document.createElement("button");
-                b.className = "filter" + (id === activeCat ? " active" : "");
-                b.textContent = t(prefix + id);
-                b.onclick = () => {
-                    activeCat = id;
-                    [...filters.children].forEach(el => el.classList.toggle("active", el === b));
-                    renderCatalog();
-                };
-                filters.appendChild(b);
-            });
-        }
-
-        function addGroup(label, items) {
-            const g = document.createElement("optgroup");
-            g.label = label;
-            items.forEach(p => {
-                const o = document.createElement("option");
-                o.value = itemName(p);
-                o.textContent = p.priority ? t("select_prio", { name: itemName(p), n: p.priority }) : itemName(p);
-                g.appendChild(o);
-            });
-            productSelect.appendChild(g);
-        }
-
-        const pageHref = (page) => page + (lang === "ru" ? "" : "?lang=" + lang);
-
-        // The platform systems (window.PLATFORM): cards in #platform and links in the hero.
-        function renderPlatform() {
-            document.getElementById("platformGrid").innerHTML = PLATFORM.map(p => `
-                <a class="platform-card" href="${pageHref(p.page)}">
-                    <div class="platform-shot"><img src="images/platform/${p.img}" width="1360" height="820" alt="${t("img_ui", { name: t("pf_" + p.id + "_name") })}" loading="lazy"></div>
-                    <div class="platform-body">
-                        <div class="product-top">
-                            <span class="pf-tag">${t("pf_" + p.id + "_tag")}</span>
-                            <span class="badge">${t("pf_new")}</span>
-                        </div>
-                        <h3>${t("pf_" + p.id + "_name")}</h3>
-                        <p>${t("pf_" + p.id + "_p")}</p>
-                        <div class="platform-foot">
-                            <span>${t("pf_agents", { n: p.agents.length })}</span>
-                            <span class="pf-open">${t("pf_open")}</span>
-                        </div>
-                    </div>
-                </a>`).join("");
-            document.getElementById("heroNew").innerHTML = PLATFORM.map(p =>
-                `<a href="${pageHref(p.page)}">${t("pf_" + p.id + "_name")}</a>`
-            ).join("");
-        }
-
-        function rebuildProductSelect() {
-            const prev = productSelect.value;
-            productSelect.innerHTML = "";
-            const placeholder = document.createElement("option");
-            placeholder.value = "";
-            placeholder.textContent = t("form_product_ph");
-            productSelect.appendChild(placeholder);
-            const platformGroup = document.createElement("optgroup");
-            platformGroup.label = t("nav_platform");
-            PLATFORM.forEach(p => {
-                const o = document.createElement("option");
-                o.value = o.textContent = t("pf_" + p.id + "_name");
-                platformGroup.appendChild(o);
-            });
-            productSelect.appendChild(platformGroup);
-            AGENT_CAT_IDS.filter(id => id !== "all").forEach(id => {
-                addGroup(t("agent_cat_" + id), AGENTS.filter(p => p.cat === id));
-            });
-            CAT_IDS.filter(id => id !== "all").forEach(id => {
-                addGroup(t("cat_" + id), PRODUCTS.filter(p => p.cat === id));
-            });
-            COURSE_CAT_IDS.filter(id => id !== "all").forEach(id => {
-                addGroup(t("course_cat_" + id), COURSES.filter(p => p.cat === id));
-            });
-            const other = document.createElement("option");
-            other.value = t("select_other");
-            other.textContent = t("select_other");
-            productSelect.appendChild(other);
-            const names = [...productSelect.options].map(o => o.value);
-            productSelect.value = names.includes(prev) ? prev : "";
-        }
-
-        function renderCatalog() {
-            const locale = lang;
-            if (offer === "agents") {
-                const items = AGENTS.filter(p => activeCat === "all" || p.cat === activeCat)
-                    .sort((a, b) => itemName(a).localeCompare(itemName(b), locale));
-                prioNote.textContent = t("catalog_agents_note");
-                grid.innerHTML = items.map(p => {
-                    const name = itemName(p);
-                    return `
-                    <article class="product-card">
-                        <div class="product-shot">
-                            <img src="images/agents/${p.img}" alt="${t("img_ui", { name })}" loading="lazy">
-                        </div>
-                        <div class="product-body">
-                            <div class="product-top">
-                                <h3>${name}</h3>
-                                <span class="badge">${t("ready")}</span>
-                            </div>
-                            <p>${loc(p.pitch, lang)}</p>
-                            <div class="tags"><span class="tag">${t("agent_cat_" + p.cat)}</span></div>
-                            <div class="card-actions">
-                                <button class="btn btn-navy" data-open-kind="agent" data-open="${p.id}">${t("more")}</button>
-                                <a class="btn btn-line" href="#contact" data-pick="${name}">${t("demo")}</a>
-                            </div>
-                        </div>
-                    </article>`;
-                }).join("");
-                return;
+        // Agent tabs
+        document.querySelectorAll(".agent-tab").forEach(btn => btn.addEventListener("click", () => {
+            document.querySelectorAll(".agent-tab").forEach(b => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".agent").forEach(a => a.classList.toggle("active", a.id === "agent-" + btn.dataset.agent));
+        }));
+        // Pricing tabs
+        document.querySelectorAll(".price-tab").forEach(btn => btn.addEventListener("click", () => {
+            document.querySelectorAll(".price-tab").forEach(b => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".price-pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + btn.dataset.pane));
+        }));
+        // Lightbox
+        const lb = document.getElementById("lb");
+        document.addEventListener("click", e => {
+            const b = e.target.closest(".shot");
+            if (b) {
+                lb.querySelector("img").src = b.querySelector("img").src;
+                const cap = document.querySelector('p[data-o="' + b.dataset.cap + '"]');
+                lb.querySelector("p").textContent = cap ? cap.textContent : "";
+                lb.classList.add("open");
+            } else if (e.target.closest("#lb")) {
+                lb.classList.remove("open");
             }
-            if (offer === "courses") {
-                const items = COURSES.filter(p => activeCat === "all" || p.cat === activeCat);
-                prioNote.textContent = t("catalog_courses_note");
-                grid.innerHTML = items.map(p => {
-                    const name = itemName(p);
-                    return `
-                    <article class="product-card">
-                        <div class="product-shot">
-                            <div class="course-shot course-shot--${p.cat}">
-                                <span class="course-hours">${t("hours", { n: p.hours })}</span>
-                                <span class="course-level">${t("course_cat_" + p.cat)}</span>
-                            </div>
-                        </div>
-                        <div class="product-body">
-                            <div class="product-top">
-                                <h3>${name}</h3>
-                                <span class="badge">${t("course_cat_" + p.cat)}</span>
-                            </div>
-                            <p>${loc(p.pitch, lang)}</p>
-                            <div class="tags">${(p.topics || []).slice(0,4).map(f => `<span class="tag">${f}</span>`).join("")}</div>
-                            <div class="card-actions">
-                                <button class="btn btn-navy" data-open-kind="course" data-open="${p.id}">${t("more")}</button>
-                                <a class="btn btn-line" href="#contact" data-pick="${name}">${t("course_request")}</a>
-                            </div>
-                        </div>
-                    </article>`;
-                }).join("");
-                return;
-            }
-            const items = PRODUCTS.filter(p => activeCat === "all" || p.cat === activeCat)
-                .sort((a, b) => {
-                    const ap = a.priority || 99, bp = b.priority || 99;
-                    if (ap !== bp) return ap - bp;
-                    return itemName(a).localeCompare(itemName(b), locale);
-                });
-            const prioCount = items.filter(p => p.priority).length;
-            prioNote.textContent = activeCat === "all"
-                ? t("catalog_systems_note")
-                : prioCount
-                    ? t("prio_section_some", { n: items.length, p: prioCount })
-                    : t("prio_section", { n: items.length });
-            grid.innerHTML = items.map(p => {
-                const name = itemName(p);
-                const badge = p.live
-                    ? `<span class="badge">${t("live")}</span>`
-                    : p.priority
-                    ? `<span class="badge">${t("priority", { n: p.priority })}</span>`
-                    : `<span class="badge muted">${t("cat_" + p.cat)}</span>`;
-                return `
-                <article class="product-card">
-                    <div class="product-shot">
-                        <img src="images/products/${p.img}" alt="${t("img_ui", { name })}" loading="lazy">
-                    </div>
-                    <div class="product-body">
-                        <div class="product-top">
-                            <h3>${name}</h3>
-                            ${badge}
-                        </div>
-                        <p>${loc(p.pitch, lang)}</p>
-                        <div class="tags">${p.forms.slice(0,4).map(f => `<span class="tag">${f}</span>`).join("")}</div>
-                        <div class="card-actions">
-                            <button class="btn btn-navy" data-open-kind="system" data-open="${p.id}">${t("more")}</button>
-                            <a class="btn btn-line" href="#contact" data-pick="${name}">${t("demo")}</a>
-                        </div>
-                    </div>
-                </article>`;
-            }).join("");
-        }
-
-        function setOffer(next) {
-            offer = OFFERS.includes(next) ? next : "agents";
-            activeCat = "all";
-            document.querySelectorAll(".offer-tab").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.offer === offer);
-            });
-            rebuildFilters();
-            renderCatalog();
-        }
-
-        function setModalShot(kind, p, name) {
-            const img = document.getElementById("modalImg");
-            const courseShot = document.getElementById("modalCourseShot");
-            if (kind === "course") {
-                img.hidden = true;
-                img.removeAttribute("src");
-                courseShot.hidden = false;
-                courseShot.className = "course-shot course-shot--" + p.cat;
-                courseShot.innerHTML = `<span class="course-hours">${t("hours", { n: p.hours })}</span><span class="course-level">${t("course_cat_" + p.cat)}</span>`;
-                return;
-            }
-            courseShot.hidden = true;
-            courseShot.innerHTML = "";
-            img.hidden = false;
-            const folder = kind === "agent" ? "agents" : "products";
-            img.src = "images/" + folder + "/" + p.img;
-            img.alt = t("img_illustration", { name });
-        }
-
-        function openProduct(kind, id) {
-            const p = findItem(kind, id);
-            if (!p) return;
-            openItem = { kind, id };
-            const name = itemName(p);
-            setModalShot(kind, p, name);
-            const catKey = kind === "agent" ? "agent_cat_" + p.cat : kind === "course" ? "course_cat_" + p.cat : "cat_" + p.cat;
-            document.getElementById("modalCat").textContent = p.priority
-                ? t("prio_cat", { cat: t(catKey), n: p.priority })
-                : kind === "course"
-                    ? t(catKey) + " · " + t("hours", { n: p.hours })
-                    : t(catKey);
-            document.getElementById("modalTitle").textContent = name + " — " + loc(p.full, lang);
-            document.getElementById("modalPitch").textContent = loc(p.pitch, lang);
-            const about = document.getElementById("modalAbout");
-            if (p.about) {
-                about.innerHTML = loc(p.about, lang);
-                about.hidden = false;
-            } else {
-                about.innerHTML = "";
-                about.hidden = true;
-            }
-            const tags = kind === "course" ? (p.topics || []) : (Array.isArray(p.forms) ? p.forms : []);
-            const hasForms = tags.length > 0;
-            const hasAi = Array.isArray(p.ai) && p.ai.length;
-            document.getElementById("modalFormsTitle").textContent = kind === "course" ? t("course_topics") : t("modal_forms");
-            document.getElementById("modalFormsTitle").hidden = !hasForms;
-            document.getElementById("modalForms").hidden = !hasForms;
-            document.getElementById("modalForms").innerHTML = hasForms ? tags.map(f => `<span class="tag">${f}</span>`).join("") : "";
-            document.getElementById("modalAiTitle").textContent = p.featuresTitle ? loc(p.featuresTitle, lang) : t("modal_ai");
-            document.getElementById("modalAiTitle").hidden = !hasAi;
-            document.getElementById("modalAi").hidden = !hasAi;
-            document.getElementById("modalAi").innerHTML = hasAi ? p.ai.map(a => `<li><strong>${a.t}</strong>${loc(a.d, lang)}</li>`).join("") : "";
-            const cta = document.getElementById("modalCta");
-            cta.textContent = kind === "course" ? t("modal_cta_course") : t("modal_cta");
-            cta.onclick = () => pickProduct(name);
-            const page = document.getElementById("modalPage");
-            page.hidden = !p.page;
-            if (p.page) page.href = p.page + (lang === "ru" ? "" : "?lang=" + lang);
-            modal.classList.add("open");
-            document.body.style.overflow = "hidden";
-        }
-        function closeModal() {
-            modal.classList.remove("open");
-            document.body.style.overflow = "";
-            openItem = null;
-        }
-        function pickProduct(name) {
-            productSelect.value = name;
-            closeModal();
-        }
-
-        function setLang(next) {
-            lang = LANGS.includes(next) ? next : "ru";
-            try { localStorage.setItem("farmozg-lang", lang); } catch (e) {}
-            const url = new URL(location.href);
-            if (lang === "ru") url.searchParams.delete("lang");
-            else url.searchParams.set("lang", lang);
-            history.replaceState(null, "", url.pathname + url.search + url.hash);
-            applyStatic();
-            renderPlatform();
-            rebuildFilters();
-            rebuildProductSelect();
-            renderCatalog();
-            if (openItem && modal.classList.contains("open")) openProduct(openItem.kind, openItem.id);
-        }
-
-        document.getElementById("langSelect").addEventListener("change", e => setLang(e.target.value));
-        document.querySelectorAll("[data-offer]").forEach(el => {
-            el.addEventListener("click", () => {
-                const next = el.dataset.offer;
-                if (!next) return;
-                setOffer(next);
-                document.getElementById("navLinks").classList.remove("open");
-            });
         });
-        grid.addEventListener("click", e => {
-            const open = e.target.closest("[data-open]");
-            if (open) openProduct(open.dataset.openKind || "system", open.dataset.open);
-            const pick = e.target.closest("[data-pick]");
-            if (pick) pickProduct(pick.dataset.pick);
-        });
-        document.querySelectorAll("[data-plan]").forEach(a => {
-            a.addEventListener("click", () => { document.getElementById("plan").value = a.dataset.plan; });
-        });
-        document.getElementById("modalClose").onclick = closeModal;
-        modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-        document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-        document.getElementById("menuBtn").onclick = () => {
-            document.getElementById("navLinks").classList.toggle("open");
+        document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+        // ROI calculator: the offer's formula (CORE-03) with its token rates (APP-03) and cloud tariff (COMM-03).
+        const TR_TOKENS = 8000, DOC_TOKENS = 12500, RUB_PER_1K = 1.6;
+        const fmt = (n) => {
+            const r = Math.round(n), s = Math.abs(r).toLocaleString(lang === "ru" ? "ru-RU" : "en-US");
+            return (r < 0 ? "−" : "") + (lang === "ru" ? s + " ₽" : "₽" + s);
         };
-        document.getElementById("navLinks").querySelectorAll("a").forEach(a => {
-            a.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open"));
-        });
+        const val = (id) => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+        function calc() {
+            const pages = val("c_pages"), rate = val("c_rate"), dos = val("c_dos"), docs = val("c_docs");
+            const share = Math.min(100, val("c_share")) / 100, delay = val("c_delay"), rev = val("c_rev");
+            const mode = document.getElementById("c_mode").value;
+            const tokens = pages * TR_TOKENS + dos * docs * DOC_TOKENS;
+            const trSave = pages * rate, risk = dos * share * delay * rev, time = val("c_hours") * val("c_hrate");
+            const cost = mode === "cloud" ? tokens / 1000 * RUB_PER_1K : parseFloat(mode);
+            document.getElementById("o_tr").textContent = fmt(trSave);
+            document.getElementById("o_risk").textContent = fmt(risk);
+            document.getElementById("o_time").textContent = fmt(time);
+            document.getElementById("o_cost").textContent = "− " + fmt(cost);
+            document.getElementById("o_net").textContent = fmt(trSave + risk + time - cost);
+            const mln = (tokens / 1e6).toLocaleString(lang === "ru" ? "ru-RU" : "en-US", { maximumFractionDigits: 1 });
+            document.getElementById("o_tokens").textContent = (lang === "ru" ? "Объём обработки: ≈{n} млн токенов в год." : OFFER_I18N.en.calc_tokens).replace("{n}", mln);
+        }
+        document.querySelectorAll("#calc input, #calc select").forEach(el => el.addEventListener("input", calc));
 
+        // Nav
+        document.getElementById("langSelect").addEventListener("change", e => setLang(e.target.value));
+        document.getElementById("menuBtn").onclick = () => document.getElementById("navLinks").classList.toggle("open");
+        document.getElementById("navLinks").querySelectorAll("a").forEach(a => a.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open")));
+        document.querySelectorAll('[data-plan="pilot"]').forEach(a => a.addEventListener("click", () => { document.getElementById("plan").value = "Пилот 3 месяца"; }));
+
+        // Contact form: the endpoint of the other pages; agent and format are sent in Russian (option values).
         document.getElementById("contactForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const form = e.target;
             const toast = document.getElementById("formToast");
-            const product = form.product.value;
-            // The plan is named in Russian, as on the product pages, so the team reads it the same way in every language.
-            const plan = form.plan.value === "individual" ? I18N.ru.plan1_name : form.plan.value === "enterprise" ? I18N.ru.plan2_name : "";
-            const interest = [product && (t("product_prefix") + product), plan && (I18N.ru.plan_prefix + plan), form.interest.value].filter(Boolean).join("\n");
+            const interest = [
+                "Платформа для регистрационного досье — " + (form.product.value || "все агенты"),
+                form.plan.value && ("Формат: " + form.plan.value),
+                form.interest.value
+            ].filter(Boolean).join("\n");
             try {
                 const response = await fetch("https://pharmabrain.ru/PharmAI/api/contact", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        name: form.name.value,
-                        email: form.email.value,
-                        phone: form.phone.value,
-                        company: form.company.value || null,
-                        interest
-                    })
+                    body: JSON.stringify({ name: form.name.value, email: form.email.value, phone: form.phone.value, company: form.company.value || null, interest })
                 });
                 const result = await response.json();
                 toast.className = "toast " + (result.success ? "ok" : "err");
@@ -1373,12 +1201,13 @@
             }
         });
 
+        // Language: ?lang=, then the one saved by any page of the site, then the browser. Only RU and EN here.
         const params = new URLSearchParams(location.search);
-        const browserLang = (navigator.language || "").toLowerCase().slice(0, 2);
-        let savedLang = null;
-        try { savedLang = localStorage.getItem("farmozg-lang"); } catch (e) {}
-        const initial = params.get("lang") || savedLang || (LANGS.includes(browserLang) ? browserLang : "ru");
-        setLang(initial);
+        let saved = null;
+        try { saved = localStorage.getItem("farmozg-lang"); } catch (e) {}
+        const browser = (navigator.language || "ru").toLowerCase().slice(0, 2);
+        const wanted = params.get("lang") || saved || browser;
+        setLang(wanted === "ru" ? "ru" : "en", false);
     </script>
 </body>
 </html>

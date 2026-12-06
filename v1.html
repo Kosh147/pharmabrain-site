@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="robots" content="noindex, nofollow"/>
+    <link rel="canonical" href="https://pharmabrain.ru/"/>
+    <title>ФарМозг — AI-агенты, AI-first системы и обучение для фармацевтики</title>
+    <meta name="description" content="Готовые AI-агенты, AI-first системы и учебная траектория «Цифровая трансформация и ИИ в GxP»."/>
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0b1f3a;
+            --navy-2: #122a4a;
+            --teal: #0d9b8a;
+            --teal-2: #0a7a6e;
+            --teal-s: #e6f7f4;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --text: #162436;
+            --muted: #5c6f84;
+            --line: #e2e8f0;
+            --amber: #c9841a;
+            --red: #c44b4b;
+            --shadow: 0 18px 50px rgba(11, 31, 58, 0.12);
+            --radius: 18px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.55;
+        }
+        a { color: inherit; }
+        img { max-width: 100%; display: block; }
+        button, input, select, textarea { font-family: inherit; }
+        .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+        /* Nav */
+        .nav {
+            position: sticky; top: 0; z-index: 50;
+            backdrop-filter: blur(16px);
+            background: rgba(255,255,255,0.86);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 68px; gap: 24px;
+        }
+        .logo {
+            display: flex; align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 52px; width: auto; display: block;
+        }
+        .nav-links { display: flex; gap: 16px; align-items: center; margin-left: auto; }
+        .nav-links a {
+            text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 600;
+        }
+        .nav-links a:hover { color: var(--navy); }
+        .nav-cta {
+            background: var(--navy); color: #fff !important;
+            padding: 10px 16px; border-radius: 999px;
+        }
+        .nav-tools { display: flex; align-items: center; gap: 10px; }
+        .lang-select {
+            width: auto; padding: 7px 28px 7px 12px; border: 1px solid var(--line); border-radius: 999px;
+            font-weight: 800; font-size: 12px; color: var(--navy); background-color: #fff; cursor: pointer;
+        }
+        .menu-btn {
+            display: none; background: none; border: 1px solid var(--line);
+            border-radius: 10px; padding: 8px 10px; cursor: pointer;
+        }
+
+        /* Scripts without Plus Jakarta Sans glyphs */
+        :lang(zh) body { font-family: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+        :lang(ar) body { font-family: "Plus Jakarta Sans", "Geeza Pro", Tahoma, "Noto Sans Arabic", sans-serif; }
+        :lang(hi) body { font-family: "Plus Jakarta Sans", "Kohinoor Devanagari", Mangal, "Noto Sans Devanagari", sans-serif; }
+        html:lang(zh) h1, html:lang(zh) h2, html:lang(ar) h1, html:lang(ar) h2, html:lang(hi) h1, html:lang(hi) h2 { letter-spacing: 0; line-height: 1.3; }
+        html:lang(zh) .kicker, html:lang(ar) .kicker, html:lang(hi) .kicker { letter-spacing: .02em; }
+        html:lang(hi) h1, html:lang(hi) h2, html:lang(hi) h3 { line-height: 1.45; }
+
+        /* Right-to-left (Arabic) */
+        [dir="rtl"] .hero::before { background: linear-gradient(270deg, rgba(8,20,38,.92) 0%, rgba(8,20,38,.78) 48%, rgba(8,20,38,.45) 100%); }
+        [dir="rtl"] .nav-links { margin-left: 0; margin-right: auto; }
+        [dir="rtl"] .flow-steps li { padding: 10px 18px 10px 0; border-left: 0; border-right: 2px solid #cde8e3; }
+        [dir="rtl"] .flow-steps li:last-child { border-right-color: transparent; }
+        [dir="rtl"] .flow-steps li::before { left: auto; right: -5px; }
+        [dir="rtl"] .press-quote { border-left: 0; border-right: 4px solid var(--teal); }
+        [dir="rtl"] .appeal-faces img:first-child { left: auto; right: 0; }
+        [dir="rtl"] .appeal-faces img:last-child { left: auto; right: 40px; }
+        [dir="rtl"] .offer-tab { text-align: right; }
+        [dir="rtl"] .buy-aside ul { padding-left: 0; padding-right: 18px; }
+        [dir="rtl"] .modal-panel { right: auto; left: 0; }
+        [dir="rtl"] .modal-close { right: auto; left: 14px; }
+        [dir="rtl"] .lang-select { padding: 7px 12px 7px 28px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 13px 20px; border-radius: 999px; text-decoration: none;
+            font-weight: 700; font-size: 0.95rem; border: 0; cursor: pointer;
+            transition: transform .15s ease, background .15s ease;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { background: #fff; color: var(--navy); }
+        .btn-navy { background: var(--navy); color: #fff; }
+        .btn-teal { background: var(--teal); color: #fff; }
+        .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.28); }
+        .btn-line { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+
+        /* Separate-product banner (Пуансон-менеджер, not AI) */
+        .product-banner {
+            background: linear-gradient(90deg, #fff4df 0%, #fffaf1 55%, #fff 100%);
+            border-bottom: 1px solid #f0dfbd;
+        }
+        [dir="rtl"] .product-banner { background: linear-gradient(270deg, #fff4df 0%, #fffaf1 55%, #fff 100%); }
+        .pb-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; padding: 16px 0; }
+        .pb-shot { display: block; width: 168px; border-radius: 10px; overflow: hidden; border: 1px solid #ead7b0; box-shadow: 0 8px 22px rgba(11,31,58,.10); }
+        .pb-shot img { width: 100%; height: auto; aspect-ratio: 1189/783; object-fit: cover; object-position: top left; }
+        .pb-tag {
+            display: inline-block; background: var(--amber); color: #fff; border-radius: 999px;
+            padding: 3px 10px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+        }
+        .pb-name { display: block; margin: 6px 0 2px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+        .pb-copy p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 720px; }
+        .pb-cta { white-space: nowrap; }
+
+        /* Hero */
+        .hero {
+            position: relative; color: #fff; overflow: hidden;
+            background: var(--navy) url("images/hero-bg.jpg") center/cover no-repeat;
+        }
+        .hero::before {
+            content: ""; position: absolute; inset: 0;
+            background: linear-gradient(90deg, rgba(8,20,38,.92) 0%, rgba(8,20,38,.78) 48%, rgba(8,20,38,.45) 100%);
+        }
+        .hero-grid {
+            position: relative; z-index: 1;
+            display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px;
+            align-items: center; padding: 72px 0 64px;
+        }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(13,155,138,.16); color: #9ee8dc;
+            border: 1px solid rgba(13,155,138,.35);
+            padding: 6px 12px; border-radius: 999px;
+            font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+        }
+        .hero h1 {
+            margin: 18px 0 16px; font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+            line-height: 1.08; letter-spacing: -0.04em; font-weight: 800;
+        }
+        .hero-lead { font-size: 1.12rem; color: #d5deea; max-width: 540px; margin: 0 0 28px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .hero-meta { display: flex; gap: 22px; margin-top: 28px; color: #b7c5d6; font-size: 13px; font-weight: 600; }
+        .hero-meta span { display: flex; align-items: center; gap: 8px; }
+        .hero-meta span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+        .shot-wrap {
+            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+            border-radius: 20px; padding: 10px; box-shadow: var(--shadow);
+        }
+        .shot-wrap img { border-radius: 12px; }
+
+        /* Sections */
+        section { padding: 88px 0; }
+        .kicker { color: var(--teal-2); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; }
+        h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.03em; margin: 0 0 12px; line-height: 1.2; }
+        .sub { color: var(--muted); font-size: 1.05rem; max-width: 720px; margin: 0; }
+
+        /* Why */
+        .why { background: #fff; }
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+        .why-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--bg); }
+        .why-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--teal-2); }
+        .why-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+        .why-quote {
+            display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: center;
+            margin: 36px 0 0; padding: 26px; border-radius: 20px; background: var(--navy); color: #fff;
+        }
+        .why-quote img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+        .why-quote blockquote { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
+        .why-quote figcaption { color: #9ee8dc; font-size: 13px; font-weight: 700; }
+
+        /* Appeal (Wikipedia-style founders' letter) */
+        .appeal .container { width: min(920px, calc(100% - 40px)); }
+        .appeal-card {
+            display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: start; background: #fffdf4; border: 1px solid #eadfb8;
+            border-radius: 20px; padding: 34px; box-shadow: var(--shadow);
+        }
+        .appeal-faces { position: relative; height: 230px; }
+        .appeal-faces img {
+            position: absolute; width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+            border: 5px solid #fffdf4; filter: grayscale(1) contrast(1.05);
+        }
+        .appeal-faces img:first-child { top: 0; left: 0; }
+        .appeal-faces img:last-child { top: 86px; left: 40px; }
+        .appeal-text h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+        .appeal-text p { margin: 0 0 14px; font-size: 1.05rem; }
+        .appeal-text mark { background: #fff0a0; padding: 0 3px; font-weight: 700; }
+        .appeal-sign { font-style: italic; color: var(--muted); }
+        .appeal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+        /* Press */
+        .press { background: #fff; }
+        .press-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+        .press-stat { background: var(--teal); color: #fff; border-radius: 16px; padding: 18px; }
+        .press-stat strong { display: block; font-size: 2rem; letter-spacing: -0.03em; line-height: 1.1; }
+        .press-stat span { display: block; margin-top: 6px; font-size: 0.88rem; color: #e0f6f2; }
+        .press-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+        .press-quote { margin: 0; padding: 22px; background: var(--bg); border-radius: 16px; border-left: 4px solid var(--teal); }
+        .press-quote blockquote { margin: 0 0 10px; font-size: 0.98rem; font-weight: 600; }
+        .press-quote figcaption { color: var(--teal-2); font-size: 13px; font-weight: 700; }
+
+        /* Principle */
+        .principle { background: #fff; }
+        .flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+        .flow-card {
+            border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+            background: var(--bg);
+        }
+        .flow-card h3 { margin: 0 0 10px; font-size: 1.05rem; }
+        .flow-card img {
+            width: 100%; border-radius: 12px; margin-bottom: 14px;
+            aspect-ratio: 16/9; object-fit: cover; object-position: top left;
+            border: 1px solid var(--line);
+        }
+        .flow-steps { list-style: none; padding: 0; margin: 0; }
+        .flow-steps li {
+            position: relative; padding: 10px 0 10px 18px;
+            border-left: 2px solid #cde8e3; color: var(--muted); font-size: 0.92rem;
+        }
+        .flow-steps li:last-child { border-left-color: transparent; }
+        .flow-steps li::before {
+            content: ""; position: absolute; left: -5px; top: 16px;
+            width: 8px; height: 8px; border-radius: 50%; background: var(--teal);
+        }
+        .flow-steps strong { color: var(--text); }
+
+        /* Buy */
+        .buy-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 28px; margin-top: 40px; }
+        .steps { display: grid; gap: 14px; }
+        .step {
+            display: grid; grid-template-columns: 48px 1fr; gap: 16px;
+            background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+        }
+        .num {
+            width: 48px; height: 48px; border-radius: 14px;
+            background: var(--navy); color: #fff; display: grid; place-items: center;
+            font-weight: 800;
+        }
+        .step h3 { margin: 0 0 4px; font-size: 1.02rem; }
+        .step p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+        .buy-aside {
+            background: var(--navy); color: #fff; border-radius: 20px; padding: 28px;
+        }
+        .buy-aside h3 { margin: 0 0 10px; }
+        .buy-aside p { color: #c9d6e6; margin: 0 0 18px; }
+        .buy-aside ul { margin: 0; padding-left: 18px; color: #d7e2ee; }
+        .buy-aside li { margin: 8px 0; }
+
+        /* Catalog */
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 22px; }
+        .filter {
+            border: 1px solid var(--line); background: #fff; color: var(--muted);
+            border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+        }
+        .filter.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+        .prio-note { color: var(--muted); font-size: 13px; margin: -8px 0 18px; }
+        .offer-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 28px 0 8px; }
+        .offer-tab {
+            text-align: left; border: 1px solid var(--line); background: #fff;
+            border-radius: 16px; padding: 16px 18px; cursor: pointer; color: var(--text);
+        }
+        .offer-tab strong { display: block; font-size: 1.02rem; }
+        .offer-tab span { display: block; margin-top: 4px; color: var(--muted); font-size: 0.86rem; }
+        .offer-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+        .offer-tab.active span { color: #c9d6e6; }
+        .catalog-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+        }
+        .product-card {
+            background: #fff; border: 1px solid var(--line); border-radius: 18px;
+            overflow: hidden; display: flex; flex-direction: column;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+        .product-shot { background: #eaf0f6; aspect-ratio: 16/10; overflow: hidden; }
+        .product-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+        .course-shot {
+            height: 100%; display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 18px 18px 16px; color: #fff;
+            background: linear-gradient(145deg, #0b1f3a, #1a4a6e);
+        }
+        .course-shot--basic { background: linear-gradient(145deg, #0b1f3a, #1a4a6e); }
+        .course-shot--intermediate { background: linear-gradient(145deg, #0a5c54, #0d9b8a); }
+        .course-shot--advanced { background: linear-gradient(145deg, #122a4a, #2a5a8a); }
+        .course-shot--expert { background: linear-gradient(145deg, #6a4a10, #c9841a); }
+        .course-shot[hidden], #modalImg[hidden], #modalPage[hidden] { display: none !important; }
+        .course-hours { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; }
+        .course-level { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .88; }
+        .modal-shot .course-shot { min-height: 160px; }
+        .product-body { padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .product-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+        .badge {
+            font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+            background: var(--teal-s); color: var(--teal-2); padding: 4px 8px; border-radius: 999px;
+        }
+        .badge.muted { background: var(--bg); color: var(--muted); }
+        .product-body h3 { margin: 0; font-size: 1.12rem; letter-spacing: -0.02em; }
+        .product-body p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag { background: var(--bg); color: var(--navy-2); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
+        .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+        .card-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+
+        /* Layer */
+        .layer { background: #fff; }
+        .layer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
+        .layer-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg); }
+        .layer-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
+        .layer-copy { padding: 20px; }
+        .layer-copy h3 { margin: 0 0 8px; }
+        .layer-copy p { margin: 0; color: var(--muted); }
+
+        /* Advantages */
+        .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+        .adv {
+            background: var(--navy); color: #fff; border-radius: 18px; padding: 22px;
+        }
+        .adv h3 { margin: 0 0 8px; font-size: 1.05rem; }
+        .adv p { margin: 0; color: #c9d6e6; font-size: 0.92rem; }
+
+        /* Team */
+        .team { background: #fff; }
+        .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; max-width: 860px; }
+        .team-card {
+            display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: center;
+            border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--bg);
+        }
+        .team-card img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+        .team-card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+        .team-card .role { color: var(--teal-2); font-weight: 700; font-size: 13px; margin: 0 0 6px; }
+        .team-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+        /* Contact */
+        #contact { background: var(--navy); color: #fff; }
+        #contact .sub { color: #c9d6e6; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; }
+        .form {
+            background: #fff; color: var(--text); border-radius: 20px; padding: 28px;
+        }
+        .form-row { margin-bottom: 14px; }
+        label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+        input, select, textarea {
+            width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+            font-size: 15px; background: #fff;
+        }
+        textarea { min-height: 110px; resize: vertical; }
+        .map-card { color: #d7e2ee; }
+        .map-card h3 { margin: 0 0 8px; color: #fff; }
+        iframe { width: 100%; height: 280px; border: 0; border-radius: 16px; margin-top: 12px; }
+
+        footer {
+            background: #081422; color: #9aabc0; padding: 28px 0; font-size: 14px;
+        }
+        footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        footer a { color: #e8eef5; text-decoration: none; }
+
+        /* Modal */
+        .modal {
+            position: fixed; inset: 0; z-index: 80; display: none;
+            background: rgba(8,20,38,.55);
+        }
+        .modal.open { display: block; }
+        .modal-panel {
+            position: absolute; right: 0; top: 0; bottom: 0; width: min(640px, 100%);
+            background: #fff; overflow: auto; box-shadow: var(--shadow);
+        }
+        .modal-shot { background: #eaf0f6; }
+        .modal-shot img { width: 100%; }
+        .modal-body { padding: 24px; }
+        .modal-close {
+            position: absolute; top: 14px; right: 14px; z-index: 2;
+            width: 36px; height: 36px; border: 0; border-radius: 50%;
+            background: rgba(255,255,255,.92); cursor: pointer; font-size: 20px;
+        }
+        .ai-list { list-style: none; padding: 0; margin: 12px 0 0; }
+        .ai-list li {
+            padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem;
+        }
+        .ai-list strong { display: block; margin-bottom: 2px; }
+        .modal-about {
+            margin-top: 16px; padding: 14px 16px;
+            background: var(--bg); border-radius: 12px; border: 1px solid var(--line);
+        }
+        .modal-about p { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
+        .modal-about p:last-child { margin-bottom: 0; }
+
+        .toast {
+            display: none; margin-top: 12px; padding: 12px; border-radius: 12px; font-weight: 600; text-align: center;
+        }
+        .toast.ok { display: block; background: #d4edda; color: #155724; }
+        .toast.err { display: block; background: #f8d7da; color: #721c24; }
+
+        /* New on the platform (hero links) */
+        .hero-new { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: -8px 0 26px; color: #9ee8dc; font-size: 13px; font-weight: 700; }
+        .hero-new-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .hero-new-links a {
+            color: #fff; text-decoration: none; font-weight: 700; font-size: 13px;
+            border: 1px solid rgba(158,232,220,.45); background: rgba(13,155,138,.18);
+            padding: 6px 12px; border-radius: 999px;
+        }
+        .hero-new-links a:hover { background: rgba(13,155,138,.35); }
+
+        /* Platform systems (window.PLATFORM) */
+        .platform { background: #fff; }
+        .platform-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 36px 0 22px; }
+        .platform-card {
+            display: flex; flex-direction: column; text-decoration: none; color: inherit;
+            background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .platform-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+        .platform-shot { aspect-ratio: 16/10; overflow: hidden; background: #eaf0f6; border-bottom: 1px solid var(--line); }
+        .platform-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+        .platform-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .platform-body h3 { margin: 0; font-size: 1.3rem; letter-spacing: -0.02em; }
+        .platform-body p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+        .pf-tag { color: var(--teal-2); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+        .platform-foot {
+            margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+            display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 700;
+        }
+        .platform-foot span:first-child { color: var(--navy-2); }
+        .pf-open { color: var(--teal-2); }
+
+        /* Plans: Individual (cloud) and Enterprise (same markup as on the system pages) */
+        .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
+        .plan { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; }
+        .plan.main { border: 2px solid var(--teal); box-shadow: var(--shadow); }
+        .plan-tag { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-2); background: var(--teal-s); padding: 4px 10px; border-radius: 999px; }
+        .plan h3 { margin: 12px 0 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+        .plan .lead { margin: 8px 0 0; color: var(--muted); }
+        .plan .btn { margin-top: auto; align-self: flex-start; }
+        .plans-note { margin: 18px 0 0; color: var(--muted); font-size: 0.95rem; }
+        .check-list { list-style: none; padding: 0; margin: 14px 0 22px; }
+        .check-list li { position: relative; padding: 7px 0 7px 26px; }
+        .check-list li::before { content: "✓"; position: absolute; left: 0; top: 7px; color: var(--teal); font-weight: 800; }
+        [dir="rtl"] .check-list li { padding-left: 0; padding-right: 26px; }
+        [dir="rtl"] .check-list li::before { left: auto; right: 0; }
+
+        @media (max-width: 1080px) {
+            .platform-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 980px) {
+            .plans { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .platform-grid { grid-template-columns: 1fr; }
+            .plan { padding: 22px; }
+        }
+
+        @media (max-width: 980px) {
+            .hero-grid, .buy-grid, .catalog-grid, .layer-grid, .adv-grid, .contact-grid, .flow-grid, .team-grid, .why-grid, .press-quotes, .appeal-card {
+                grid-template-columns: 1fr;
+            }
+            .catalog-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+            .nav-links { margin-left: 0; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0;
+                background: #fff; padding: 16px; border-bottom: 1px solid var(--line); align-items: flex-start;
+            }
+            .menu-btn { display: block; }
+            .hero-grid { padding: 48px 0; }
+            .offer-tabs { grid-template-columns: 1fr; }
+            .press-stats { grid-template-columns: 1fr 1fr; }
+            .appeal-faces { height: 150px; }
+            .appeal-faces img:last-child { top: 0; left: 110px; }
+            .pb-inner { grid-template-columns: auto 1fr; }
+            .pb-cta { grid-column: 1 / -1; justify-self: start; }
+        }
+        @media (max-width: 640px) {
+            .catalog-grid { grid-template-columns: 1fr; }
+            .container { width: min(1180px, calc(100% - 28px)); }
+            section { padding: 64px 0; }
+            .why-quote { grid-template-columns: 1fr; }
+            .appeal-card { padding: 22px; }
+            .pb-inner { grid-template-columns: 1fr; gap: 12px; }
+            .pb-shot { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="container nav-inner">
+            <a class="logo" href="#top"><img src="images/logo.png" alt="ФарМозг"></a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#platform" data-i18n="nav_platform">Платформа</a>
+                <a href="#plans" data-i18n="nav_plans">Тарифы</a>
+                <a href="#why" data-i18n="nav_about">О нас</a>
+                <a href="#appeal" data-i18n="nav_appeal">Поддержать</a>
+                <a href="#press" data-i18n="nav_press">Пресса</a>
+                <a href="#catalog" data-offer="agents" data-i18n="nav_done">Что сделано</a>
+                <a href="#team" data-i18n="nav_team">Команда</a>
+                <a class="nav-cta" href="#contact" data-i18n="nav_demo">Запросить демо</a>
+            </nav>
+            <div class="nav-tools">
+                <select class="lang-select" id="langSelect" aria-label="Language" data-i18n-aria="lang">
+                    <option value="ru">RU · Русский</option>
+                    <option value="en">EN · English</option>
+                    <option value="zh">中文</option>
+                    <option value="ar">العربية</option>
+                    <option value="tr">TR · Türkçe</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                <button class="menu-btn" id="menuBtn" data-i18n-aria="menu" aria-label="Меню">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <aside class="product-banner" aria-labelledby="tbName">
+        <div class="container pb-inner">
+            <a class="pb-shot tb-link" href="tooling.html" tabindex="-1"><img id="tbShot" src="images/tms/dashboard.ru.jpg" width="1189" height="783" data-i18n-alt="tb_alt" alt="Главный экран Пуансон-менеджера"></a>
+            <div class="pb-copy">
+                <span class="pb-tag" data-i18n="tb_tag">Отдельный продукт · без ИИ</span>
+                <strong class="pb-name" id="tbName" data-i18n="tb_name">Пуансон-менеджер</strong>
+                <p data-i18n="tb_text">Учёт и обслуживание инструмента таблеточных прессов: пуансоны, матрицы, сегменты. ПО, рабочее место инструментальщика и валидация под ключ.</p>
+            </div>
+            <a class="btn btn-navy pb-cta tb-link" href="tooling.html" data-i18n="tb_cta">Страница продукта →</a>
+        </div>
+    </aside>
+
+    <section class="hero" id="top">
+        <div class="container hero-grid">
+            <div>
+                <div class="eyebrow" data-i18n="hero_eyebrow">ФарМозг · ИИ-стартап для фармы</div>
+                <h1 data-i18n="hero_h1">ИИ, который разбирает фармдокументы и анализирует процессы</h1>
+                <p class="hero-lead" data-i18n="hero_lead">Сотни файлов, несколько языков, требования разных регуляторов и дедлайн подачи досье. ИИ берёт на себя механическую работу — сортировку, проверку, сравнение, перевод, — а решения остаются за специалистом.</p>
+                <div class="hero-new">
+                    <span data-i18n="hero_new">Новое на платформе:</span>
+                    <div class="hero-new-links" id="heroNew"></div>
+                </div>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#why" data-i18n="hero_cta_about">Кто мы и зачем</a>
+                    <a class="btn btn-ghost" href="#catalog" data-offer="agents" data-i18n="hero_cta_catalog">Что уже сделали</a>
+                    <a class="btn btn-ghost" href="#appeal" data-i18n="hero_cta_appeal">Поддержать проект</a>
+                </div>
+                <div class="hero-meta">
+                    <span data-i18n="hero_meta1">85% точность автоклассификации CTD</span>
+                    <span data-i18n="hero_meta2">21 готовый агент</span>
+                    <span data-i18n="hero_meta3">2 основателя + команда ИИ-агентов</span>
+                </div>
+            </div>
+            <div class="hero-shot">
+                <div class="shot-wrap">
+                    <img src="images/agents/home.png" data-i18n-alt="hero_shot_alt" alt="Каталог готовых AI-агентов PharmAI">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="platform" id="platform">
+        <div class="container">
+            <p class="kicker" data-i18n="pf_kicker">01 · Платформа PharmAI</p>
+            <h2 data-i18n="pf_h2">Системы, внутри которых работают ИИ-агенты</h2>
+            <p class="sub" data-i18n="pf_sub">QMS, регистрация, поручения и фармаконадзор — рабочие системы с электронной подписью и неизменяемой историей. ИИ-агенты встроены в их этапы: черновик готовит модель, решение подписывает специалист.</p>
+            <div class="platform-grid" id="platformGrid"></div>
+            <p class="prio-note" data-i18n="pf_note">Все четыре системы работают на одной платформе: продукты, документы, поручения и подписи у них общие.</p>
+        </div>
+    </section>
+
+    <section class="plans-section" id="plans">
+        <div class="container">
+            <p class="kicker" data-i18n="plans_kicker">02 · Форматы работы</p>
+            <h2 data-i18n="plans_h2">Облако для старта, Enterprise — для своего контура</h2>
+            <p class="sub" data-i18n="plans_sub">Все системы и ИИ-агенты доступны в обоих форматах. В облаке вы платите только за ИИ-обработку, стоимость Enterprise рассчитываем под ваш проект.</p>
+            <div class="plans">
+                <article class="plan main">
+                    <span class="plan-tag" data-i18n="plan1_tag">Быстрый старт</span>
+                    <h3 data-i18n="plan1_name">Individual</h3>
+                    <p class="lead" data-i18n="plan1_lead">Работа в облаке на общем инстансе ФарМозга. Ничего не нужно устанавливать, оплата по факту.</p>
+                    <ul class="check-list">
+                        <li data-i18n="plan1_l1">Облако, общий инстанс: подключение без установки</li>
+                        <li data-i18n="plan1_l2">Pay-as-you-go: платите только за ИИ-обработку по цене выбранной модели</li>
+                        <li data-i18n="plan1_l3">Баланс пополняется по счёту, расход по каждой задаче виден в личном кабинете</li>
+                        <li data-i18n="plan1_l4">Данные вашей организации изолированы от других организаций</li>
+                        <li data-i18n="plan1_l5">Валидацию общего инстанса провели мы — без доплаты</li>
+                    </ul>
+                    <a class="btn btn-teal" href="#contact" data-plan="individual" data-i18n="plan1_cta">Начать в облаке</a>
+                </article>
+                <article class="plan">
+                    <span class="plan-tag" data-i18n="plan2_tag">Для компании</span>
+                    <h3 data-i18n="plan2_name">Enterprise</h3>
+                    <p class="lead" data-i18n="plan2_lead">Установка на собственных серверах компании, в вашем ИТ-контуре.</p>
+                    <ul class="check-list">
+                        <li data-i18n="plan2_l1">Установка на серверах компании: данные не покидают контур</li>
+                        <li data-i18n="plan2_l2">Пакет валидационной документации для IQ/OQ/PQ на вашей площадке</li>
+                        <li data-i18n="plan2_l3">Обучение пользователей и администраторов</li>
+                        <li data-i18n="plan2_l4">Поддержка по SLA: онлайн или выделенный инженер на площадке</li>
+                        <li data-i18n="plan2_l5">Свои ИИ-модели или подключение внешних — по вашей политике данных</li>
+                    </ul>
+                    <a class="btn btn-navy" href="#contact" data-plan="enterprise" data-i18n="plan2_cta">Обсудить Enterprise</a>
+                </article>
+            </div>
+            <p class="plans-note" data-i18n="plans_note">Обычно начинают с Individual: пробуют системы на своих документах, а затем переносят работу на собственные серверы.</p>
+        </div>
+    </section>
+
+    <section class="why" id="why">
+        <div class="container">
+            <p class="kicker" data-i18n="why_kicker">01 · Кто мы и зачем</p>
+            <h2 data-i18n="why_h2">Мы — ФарМозг: два эксперта фармы и ИТ и команда ИИ-агентов</h2>
+            <p class="sub" data-i18n="why_sub">Компания зарегистрирована в ноябре 2025 года. Мы делаем ИИ, который понимает регуляторные и GxP-процессы, — а не ещё один чат с LLM.</p>
+            <div class="why-grid">
+                <article class="why-card">
+                    <h3 data-i18n="why1_h">Проблема</h3>
+                    <p data-i18n="why1_p">Регистрационное досье — это сотни документов в разных форматах и на разных языках. Специалисты тратят часы, чтобы просмотреть их, разложить по разделам CTD и сверить с требованиями.</p>
+                </article>
+                <article class="why-card">
+                    <h3 data-i18n="why2_h">Что мы делаем</h3>
+                    <p data-i18n="why2_p">ИИ загружает документы, извлекает метаданные, классифицирует по разделам CTD, проверяет комплектность и соответствие требованиям, сравнивает версии и переводит. Часы ручной работы превращаются в минуты.</p>
+                </article>
+                <article class="why-card">
+                    <h3 data-i18n="why3_h">Зачем это нужно</h3>
+                    <p data-i18n="why3_p">Не заменить специалиста, а освободить его от механики. Человек проверяет и подтверждает результат: в фарме цена ошибки слишком высока, чтобы отдавать решения модели.</p>
+                </article>
+            </div>
+            <figure class="why-quote">
+                <img src="1743798159307.jpeg" data-i18n-alt="team2_name" alt="Константин Кошечкин">
+                <div>
+                    <blockquote data-i18n="why_quote">«Мы не заменяем специалиста по регуляторным вопросам — мы освобождаем его от перетаскивания файла из папки А в папку Б. Если процесс можно автоматизировать, рано или поздно кто-нибудь обязательно автоматизирует его в Excel. Мы же предлагаем сделать это чуть умнее».</blockquote>
+                    <figcaption data-i18n="why_quote_by">Константин Кошечкин, сооснователь ФарМозга — «Фармацевтический вестник», сентябрь 2026</figcaption>
+                </div>
+            </figure>
+        </div>
+    </section>
+
+    <section class="appeal" id="appeal">
+        <div class="container">
+            <p class="kicker" data-i18n="appeal_kicker">02 · Личное обращение</p>
+            <article class="appeal-card">
+                <div class="appeal-faces">
+                    <img src="1517584992362.jpeg" data-i18n-alt="team1_name" alt="Руслан Калашников">
+                    <img src="1743798159307.jpeg" data-i18n-alt="team2_name" alt="Константин Кошечкин">
+                </div>
+                <div class="appeal-text">
+                    <h2 data-i18n="appeal_h2">Пожалуйста, прочтите: личное обращение основателей ФарМозга</h2>
+                    <p data-i18n="appeal_p1">Мы — Руслан и Константин, и в штате ФарМозга нас всего двое. Основную разработку и тестирование ведут ИИ-агенты, а инфраструктура обходится примерно в 10 тысяч рублей в месяц. Мы развиваемся на собственные средства и уже сделали 21 рабочего агента — от CTD-генератора до фармаконадзора.</p>
+                    <p data-i18n-html="appeal_p2"><mark>Но чтобы ИИ стал обычным рабочим инструментом фармы, нужны те, кто готов попробовать первым.</mark></p>
+                    <p data-i18n="appeal_p3">Если вы отвечаете за регуляторику, качество или фармаконадзор, возьмите пилот на одном процессе. Если вы инвестор и считаете, что ИИ в фарме — это инфраструктура, а не хайп, давайте поговорим. Для начала хватит одной встречи.</p>
+                    <p class="appeal-sign" data-i18n="appeal_sign">Руслан Калашников и Константин Кошечкин, основатели ФарМозга</p>
+                    <div class="appeal-actions">
+                        <a class="btn btn-teal" href="#contact" data-i18n="appeal_cta_pilot">Стать пилотным заказчиком</a>
+                        <a class="btn btn-line" href="#contact" data-i18n="appeal_cta_invest">Обсудить инвестиции</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="press" id="press">
+        <div class="container">
+            <p class="kicker" data-i18n="press_kicker">03 · О нас пишут</p>
+            <h2 data-i18n="press_h2">«Кодовое слово» — «Фармацевтический вестник» о ФарМозге</h2>
+            <p class="sub" data-i18n="press_sub">№ 10 (1199), сентябрь 2026, рубрика «Бизнес → Стартап». Текст: Екатерина Погонцева. Как работает стартап, где основной сотрудник — искусственный интеллект.</p>
+            <div class="press-stats">
+                <div class="press-stat"><strong>85%</strong><span data-i18n="press_stat1">точность автоматической классификации данных</span></div>
+                <div class="press-stat"><strong data-i18n="press_stat2_v">10 тыс. ₽</strong><span data-i18n="press_stat2">в месяц на инфраструктуру — виртуальные машины «Яндекса»</span></div>
+                <div class="press-stat"><strong>2</strong><span data-i18n="press_stat3">штатных сотрудника, остальное делают ИИ-агенты</span></div>
+                <div class="press-stat"><strong data-i18n="press_stat4_v">2025</strong><span data-i18n="press_stat4">компания зарегистрирована в ноябре</span></div>
+            </div>
+            <div class="press-quotes">
+                <figure class="press-quote">
+                    <blockquote data-i18n="press_q1">«Мой подход: не нужен Ferrari, чтобы ездить за хлебом. Если задачу прекрасно решает локальная модель на 14 млрд параметров, зачем отправлять конфиденциальный документ в огромную внешнюю модель?»</blockquote>
+                    <figcaption data-i18n="press_q1_by">Константин Кошечкин</figcaption>
+                </figure>
+                <figure class="press-quote">
+                    <blockquote data-i18n="press_q2">«Нам недостаточно сказать: „Модель показала точность 95%“. Нужно понимать, где именно она ошиблась, почему она ошиблась и можно ли доказать, что результат был получен корректно».</blockquote>
+                    <figcaption data-i18n="press_q2_by">Константин Кошечкин</figcaption>
+                </figure>
+                <figure class="press-quote">
+                    <blockquote data-i18n="press_q3">«Идеальная ситуация — когда нас так и останется двое, потому что всю основную разработку и тестирование мы ведём с помощью ИИ. Фактически разработчик сегодня превращается в оператора, который руководит комплексом ИИ-агентов».</blockquote>
+                    <figcaption data-i18n="press_q3_by">Руслан Калашников</figcaption>
+                </figure>
+                <figure class="press-quote">
+                    <blockquote data-i18n="press_q4">«Я считаю ошибкой строить фармацевтическую ИИ-систему вокруг одной конкретной LLM. Модель должна быть сменным компонентом, а не фундаментом всей архитектуры».</blockquote>
+                    <figcaption data-i18n="press_q4_by">Константин Кошечкин</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog" class="principle">
+        <div class="container">
+            <p class="kicker" data-i18n="catalog_kicker">01 · Каталог</p>
+            <h2 data-i18n="catalog_h2">Агенты, системы и обучение</h2>
+            <p class="sub" data-i18n="catalog_sub">Сначала пилот на готовом агенте. Затем AI-first система на том же процессе. Параллельно — курсы, чтобы внедрение опиралось на общую картину ЦТ и ИИ в GxP.</p>
+            <div class="offer-tabs" id="offerTabs">
+                <button type="button" class="offer-tab active" data-offer="agents">
+                    <strong data-i18n="offer_agents">Готовые AI-агенты</strong>
+                    <span data-i18n="offer_agents_hint">Уже в эксплуатации · скриншоты рабочих модулей</span>
+                </button>
+                <button type="button" class="offer-tab" data-offer="systems">
+                    <strong data-i18n="offer_systems">AI-first системы</strong>
+                    <span data-i18n="offer_systems_hint">ИИ внутри рабочих форм Deviation, Sample, CRF</span>
+                </button>
+                <button type="button" class="offer-tab" data-offer="courses">
+                    <strong data-i18n="offer_courses">Учебные курсы</strong>
+                    <span data-i18n="offer_courses_hint">Траектория «ЦТ и ИИ в GxP» · 16 программ</span>
+                </button>
+            </div>
+            <div class="filters" id="filters"></div>
+            <p class="prio-note" id="prioNote">Модули, которые уже работают в PharmAI. Можно подключить по отдельности.</p>
+            <div class="catalog-grid" id="catalogGrid"></div>
+        </div>
+    </section>
+
+    <section class="principle" id="principle">
+        <div class="container">
+            <p class="kicker" data-i18n="principle_kicker">01 · Принцип</p>
+            <h2 data-i18n="principle_h2">ИИ работает внутри рабочей формы</h2>
+            <p class="sub" data-i18n="principle_sub">Общий паттерн линейки: ИИ работает с конкретной сущностью системы и меняет её workflow. Пользователь всегда подтверждает или изменяет результат.</p>
+            <div class="flow-grid">
+                <article class="flow-card">
+                    <img src="images/products/qms.png" data-i18n-alt="flow1_alt" alt="Форма Deviation в AI-QMS" loading="lazy">
+                    <h3>QMS · Deviation</h3>
+                    <ol class="flow-steps">
+                        <li data-i18n-html="flow1_1">Пользователь <strong>описывает отклонение</strong></li>
+                        <li data-i18n-html="flow1_2">AI определяет <strong>категорию и severity</strong></li>
+                        <li data-i18n-html="flow1_3">Ищет <strong>похожие случаи</strong></li>
+                        <li data-i18n-html="flow1_4">Формирует <strong>draft investigation</strong></li>
+                        <li data-i18n-html="flow1_5">Сотрудник <strong>подтверждает или меняет</strong></li>
+                    </ol>
+                </article>
+                <article class="flow-card">
+                    <img src="images/products/edc.png" data-i18n-alt="flow2_alt" alt="Форма CRF в AI-EDC" loading="lazy">
+                    <h3>EDC · CRF</h3>
+                    <ol class="flow-steps">
+                        <li data-i18n-html="flow2_1">Вводится <strong>значение в CRF</strong></li>
+                        <li data-i18n-html="flow2_2">AI сравнивает его с <strong>другими данными пациента</strong></li>
+                        <li data-i18n-html="flow2_3">Обнаруживает <strong>несоответствие</strong></li>
+                        <li data-i18n-html="flow2_4">Предлагает <strong>draft query</strong></li>
+                        <li data-i18n-html="flow2_5">Монитор <strong>подтверждает отправку</strong></li>
+                    </ol>
+                </article>
+                <article class="flow-card">
+                    <img src="images/products/etmf.png" data-i18n-alt="flow3_alt" alt="Классификация документа в AI-eTMF" loading="lazy">
+                    <h3>eTMF · Document</h3>
+                    <ol class="flow-steps">
+                        <li data-i18n-html="flow3_1">Загружается <strong>документ</strong></li>
+                        <li data-i18n-html="flow3_2">AI определяет <strong>тип, Study, Site, Artifact</strong></li>
+                        <li data-i18n-html="flow3_3">Проверяет <strong>обязательные поля</strong></li>
+                        <li data-i18n-html="flow3_4">Предлагает <strong>место хранения</strong></li>
+                        <li data-i18n-html="flow3_5">Документовед <strong>размещает файл</strong></li>
+                    </ol>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="buy">
+        <div class="container">
+            <p class="kicker" data-i18n="buy_kicker">03 · Очередь внедрения</p>
+            <h2 data-i18n="buy_h2">Как обычно выстраивают пилот</h2>
+            <p class="sub" data-i18n="buy_sub">Не обязательно брать всё сразу. Типичная очередь: один рабочий агент на выбранном процессе, затем система с ИИ в формах, параллельно — обучение команды.</p>
+            <div class="buy-grid">
+                <div class="steps">
+                    <div class="step">
+                        <div class="num">1</div>
+                        <div>
+                            <h3 data-i18n="buy_s1_h">Готовые AI-агенты</h3>
+                            <p data-i18n="buy_s1_p">Подключаются к одному процессу: поиск, CTD, сравнение документов, аудит или фармаконадзор. Быстрый пилот без замены всей ИТ-линейки.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="num">2</div>
+                        <div>
+                            <h3 data-i18n="buy_s2_h">AI-first системы</h3>
+                            <p data-i18n="buy_s2_p">Когда сценарий подтверждён — QMS, LIMS, eTMF, EDC и другие системы, где ИИ ведёт Deviation, Sample, CRF, Document или Safety Case.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="num">3</div>
+                        <div>
+                            <h3 data-i18n="buy_s3_h">Учебные курсы</h3>
+                            <p data-i18n="buy_s3_p">Траектория «Цифровая трансформация и искусственный интеллект в GxP»: от валидации компьютеризированных систем до итогового проекта цифровизации предприятия.</p>
+                        </div>
+                    </div>
+                </div>
+                <aside class="buy-aside">
+                    <h3 data-i18n="buy_aside_h">Типичная очередь пилотирования</h3>
+                    <p data-i18n="buy_aside_p">Начинают с агента на одном процессе. Систему ставят следующим контуром. Курсы идут параллельно, чтобы команда говорила на одном языке с внедрением.</p>
+                    <ul>
+                        <li data-i18n="buy_aside_1">Поиск и AI-анализ СОП</li>
+                        <li data-i18n="buy_aside_2">CTD-генератор и сборка досье</li>
+                        <li data-i18n="buy_aside_3">Сравнение документов и макетов</li>
+                        <li data-i18n="buy_aside_4">Чеклист и сравнение аудитов</li>
+                        <li data-i18n="buy_aside_5">Фармаконадзор и PSUR</li>
+                    </ul>
+                    <p data-i18n="buy_aside_next" style="margin-top:16px; margin-bottom:0; color:#9ee8dc; font-size:13px; font-weight:700;">Затем системы: QMS, LIMS, eTMF, EDC. Параллельно — курсы по ЦТ и ИИ.</p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="layer" id="layer">
+        <div class="container">
+            <p class="kicker" data-i18n="layer_kicker">04 · Общий слой</p>
+            <h2 data-i18n="layer_h2">Поверх систем — Knowledge Assistant и Agent Layer</h2>
+            <p class="sub" data-i18n="layer_sub">Слой подключается к уже купленным системам и работает только с разрешёнными источниками и действиями.</p>
+            <div class="layer-grid">
+                <article class="layer-card">
+                    <img src="images/products/knowledge.png" data-i18n-alt="layer_ka_alt" alt="AI Knowledge Assistant со ссылками на записи QMS и SOP">
+                    <div class="layer-copy">
+                        <h3>AI Knowledge Assistant</h3>
+                        <p data-i18n="layer_ka_p">Вопрос → поиск в QMS, eTMF, SOP/EDMS, RIM, LIMS, CTMS → ответ с конкретными документами, записями и ссылками. Исходные данные не изменяются.</p>
+                    </div>
+                </article>
+                <article class="layer-card">
+                    <img src="images/products/agent.png" data-i18n-alt="layer_ag_alt" alt="AI Agent Layer: шаги поиска отклонений и draft CAPA до подтверждения">
+                    <div class="layer-copy">
+                        <h3>AI Agent Layer</h3>
+                        <p data-i18n="layer_ag_p">Агент выполняет цепочку разрешённых действий: находит записи, группирует причины, показывает evidence и готовит draft. Запись в систему — только после подтверждения.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages">
+        <div class="container">
+            <p class="kicker" data-i18n="adv_kicker">05 · Почему это можно внедрять</p>
+            <h2 data-i18n="adv_h2">Контур, валидация и контроль человека</h2>
+            <div class="adv-grid">
+                <article class="adv">
+                    <h3 data-i18n="adv1_h">Закрытый контур данных</h3>
+                    <p data-i18n="adv1_p">Изолированный инстанс компании. ИИ работает только с вашими документами и записями.</p>
+                </article>
+                <article class="adv">
+                    <h3 data-i18n="adv2_h">GxP и audit trail</h3>
+                    <p data-i18n="adv2_p">История действий, версий и подтверждений AI-предложений сохраняется для аудита.</p>
+                </article>
+                <article class="adv">
+                    <h3 data-i18n="adv3_h">Human in the loop</h3>
+                    <p data-i18n="adv3_p">Draft не становится записью сам. Сотрудник подтверждает категорию, query, CAPA или размещение документа.</p>
+                </article>
+                <article class="adv">
+                    <h3 data-i18n="adv4_h">Гибкое размещение</h3>
+                    <p data-i18n="adv4_p">Облако, контур предприятия или гибрид. Модель подбирается под инфраструктуру и бюджет.</p>
+                </article>
+                <article class="adv">
+                    <h3 data-i18n="adv5_h">Интеграция с действующими системами</h3>
+                    <p data-i18n="adv5_p">Можно встроить модуль в существующие QMS, LIMS, MES, ERP или поставить систему целиком.</p>
+                </article>
+                <article class="adv">
+                    <h3 data-i18n="adv6_h">Одна сущность — один workflow</h3>
+                    <p data-i18n="adv6_p">ИИ ведёт конкретную сущность: Deviation, CAPA, Sample, Batch, Document, Subject, Site, Submission, Safety Case.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <div class="container">
+            <p class="kicker" data-i18n="team_kicker">06 · Команда</p>
+            <h2 data-i18n="team_h2">Кто делает системы</h2>
+            <div class="team-grid">
+                <article class="team-card">
+                    <img src="1517584992362.jpeg" data-i18n-alt="team1_name" alt="Руслан Калашников">
+                    <div>
+                        <h3 data-i18n="team1_name">Руслан Калашников</h3>
+                        <p class="role" data-i18n="team1_role">Генеральный директор</p>
+                        <p data-i18n="team1_bio">Практикующий эксперт по внедрению компьютеризированных систем, создатель российских GMP-ориентированных eQMS и LIMS. Преподаёт в Евразийской академии надлежащих практик и в магистратуре Сеченовского университета.</p>
+                    </div>
+                </article>
+                <article class="team-card">
+                    <img src="1743798159307.jpeg" data-i18n-alt="team2_name" alt="Константин Кошечкин">
+                    <div>
+                        <h3 data-i18n="team2_name">Константин Кошечкин</h3>
+                        <p class="role" data-i18n="team2_role">Руководитель разработки, доктор фармацевтических наук</p>
+                        <p data-i18n="team2_bio">В прошлом — сотрудник Научного центра экспертизы средств медицинского применения Минздрава России, разрабатывал ИТ-системы для регистрации лекарств. Руководит ИТ-направлением в лабораторном центре Оксфордского университета, где с помощью ИИ разрабатывают онковакцины. Участник ISPE.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <p class="kicker" data-i18n="contact_kicker">07 · Следующий шаг</p>
+            <h2 data-i18n="contact_h2">Запросите демонстрацию или программу курса</h2>
+            <p class="sub" data-i18n="contact_sub">Укажите агент, систему или курс — подготовим сценарий пилота или учебную программу под вашу команду.</p>
+            <div class="contact-grid">
+                <form class="form" id="contactForm">
+                    <div class="form-row">
+                        <label for="name" data-i18n="form_name">Имя</label>
+                        <input id="name" name="name" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="email" data-i18n="form_email">Email</label>
+                        <input id="email" name="email" type="email" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="phone" data-i18n="form_phone">Телефон</label>
+                        <input id="phone" name="phone" type="tel" placeholder="+7 (XXX) XXX-XX-XX" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="company" data-i18n="form_company">Компания</label>
+                        <input id="company" name="company">
+                    </div>
+                    <div class="form-row">
+                        <label for="product" data-i18n="form_product">Что интересует</label>
+                        <select id="product" name="product">
+                            <option value="" data-i18n="form_product_ph">Выберите агент, систему или курс</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="plan" data-i18n="form_plan">Формат работы</label>
+                        <select id="plan" name="plan">
+                            <option value="" data-i18n="form_plan_none">Пока не знаю</option>
+                            <option value="individual" data-i18n="plan1_name">Individual</option>
+                            <option value="enterprise" data-i18n="plan2_name">Enterprise</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="message" data-i18n="form_message">Задача или процесс</label>
+                        <textarea id="message" name="interest" data-i18n-placeholder="form_placeholder" placeholder="Например: отклонения на линии, completeness eTMF, проверка анкет пациентов…" required></textarea>
+                    </div>
+                    <button class="btn btn-teal" type="submit" style="width:100%; border-radius:12px;" data-i18n="form_submit">Отправить запрос</button>
+                    <div class="toast" id="formToast"></div>
+                </form>
+                <div class="map-card">
+                    <h3 data-i18n="office">Офис</h3>
+                    <p data-i18n="office_address">115280, Москва, ул. Ленинская Слобода, 19, БЦ «Омега Плаза», оф. 3024/3</p>
+                    <p>Email: <a href="mailto:rk@pharmabrain.ru">rk@pharmabrain.ru</a><br>
+                    <span data-i18n="phone_label">Телефон</span>: <a href="tel:+79261291266">+7 926 129-12-66</a><br>
+                    Telegram: <a href="https://t.me/Ruslan_V_Kalashnikov" target="_blank" rel="noopener">@Ruslan_V_Kalashnikov</a></p>
+                    <iframe data-i18n-title="map_title" title="Карта офиса ФарМозг" src="https://yandex.com/map-widget/v1/?indoorLevel=1&ll=37.652823%2C55.708303&mode=whatshere&whatshere%5Bpoint%5D=37.653653%2C55.708803&whatshere%5Bzoom%5D=17&z=17.21"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <img src="images/logo.png" data-i18n-alt="brand" alt="ФарМозг" style="height:36px; width:auto;">
+                <span>© <a href="https://lpt.digital/" target="_blank" rel="noopener" data-i18n="footer_company">ООО «ФарМозг»</a></span>
+            </div>
+            <div data-i18n="footer_tag">Агенты, системы и обучение для фармацевтической отрасли</div>
+        </div>
+    </footer>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+        <div class="modal-panel">
+            <button class="modal-close" id="modalClose" data-i18n-aria="modal_close" aria-label="Закрыть">×</button>
+            <div class="modal-shot" id="modalShot">
+                <img id="modalImg" alt="">
+                <div class="course-shot" id="modalCourseShot" hidden></div>
+            </div>
+            <div class="modal-body">
+                <p class="kicker" id="modalCat"></p>
+                <h2 id="modalTitle"></h2>
+                <p class="sub" id="modalPitch"></p>
+                <div class="modal-about" id="modalAbout" hidden></div>
+                <h3 style="margin:22px 0 8px; font-size:1rem;" id="modalFormsTitle" data-i18n="modal_forms">Основные формы</h3>
+                <div class="tags" id="modalForms"></div>
+                <h3 style="margin:22px 0 8px; font-size:1rem;" id="modalAiTitle" data-i18n="modal_ai">AI-функции в workflow</h3>
+                <ul class="ai-list" id="modalAi"></ul>
+                <div class="card-actions" style="margin-top:22px;">
+                    <a class="btn btn-navy" id="modalCta" href="#contact" data-i18n="modal_cta">Запросить демо этой системы</a>
+                    <a class="btn btn-line" id="modalPage" href="#" hidden data-i18n="modal_page">Страница продукта →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="i18n.js?v=5"></script>
+    <script src="i18n.zh.js?v=5"></script>
+    <script src="i18n.ar.js?v=5"></script>
+    <script src="i18n.tr.js?v=5"></script>
+    <script src="i18n.hi.js?v=5"></script>
+    <script>
+        const CAT_IDS = ["all","discovery","clinical","regulatory","pv","quality","mfg","supply","commercial","layer"];
+        const AGENT_CAT_IDS = ["all","knowledge","labeling","ctd","quality","pv"];
+        const COURSE_CAT_IDS = ["all","basic","intermediate","advanced","expert"];
+        const OFFERS = ["agents","systems","courses"];
+        const LANGS = ["ru","en","zh","ar","tr","hi"];
+        const RTL_LANGS = ["ar"];
+        const grid = document.getElementById("catalogGrid");
+        const filters = document.getElementById("filters");
+        const prioNote = document.getElementById("prioNote");
+        const productSelect = document.getElementById("product");
+        const modal = document.getElementById("modal");
+        let lang = "ru";
+        let offer = "agents";
+        let activeCat = "all";
+        let openItem = null;
+
+        const t = (key, vars) => {
+            let s = (I18N[lang] && I18N[lang][key]) || (lang !== "ru" && I18N.en[key]) || I18N.ru[key] || key;
+            if (vars) Object.entries(vars).forEach(([k, v]) => { s = s.replace("{" + k + "}", v); });
+            return s;
+        };
+        const itemName = (p) => loc(p.name, lang);
+        const findItem = (kind, id) => {
+            const list = kind === "agent" ? AGENTS : kind === "course" ? COURSES : PRODUCTS;
+            return list.find(x => x.id === id);
+        };
+
+        function applyStatic() {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
+            document.title = t("title");
+            const meta = document.querySelector('meta[name="description"]');
+            if (meta) meta.setAttribute("content", t("description"));
+            document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+            document.querySelectorAll(".tb-link").forEach(a => { a.href = "tooling.html" + (lang === "ru" ? "" : "?lang=" + lang); });
+            document.getElementById("tbShot").src = "images/tms/dashboard." + (lang === "ru" ? "ru" : "en") + ".jpg";
+            document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+            document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+            document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+            document.querySelectorAll("[data-i18n-title]").forEach(el => { el.setAttribute("title", t(el.dataset.i18nTitle)); });
+            document.getElementById("langSelect").value = lang;
+            document.querySelectorAll(".offer-tab").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.offer === offer);
+            });
+        }
+
+        function rebuildFilters() {
+            const ids = offer === "agents" ? AGENT_CAT_IDS : offer === "courses" ? COURSE_CAT_IDS : CAT_IDS;
+            const prefix = offer === "agents" ? "agent_cat_" : offer === "courses" ? "course_cat_" : "cat_";
+            filters.innerHTML = "";
+            ids.forEach(id => {
+                const b = document.createElement("button");
+                b.className = "filter" + (id === activeCat ? " active" : "");
+                b.textContent = t(prefix + id);
+                b.onclick = () => {
+                    activeCat = id;
+                    [...filters.children].forEach(el => el.classList.toggle("active", el === b));
+                    renderCatalog();
+                };
+                filters.appendChild(b);
+            });
+        }
+
+        function addGroup(label, items) {
+            const g = document.createElement("optgroup");
+            g.label = label;
+            items.forEach(p => {
+                const o = document.createElement("option");
+                o.value = itemName(p);
+                o.textContent = p.priority ? t("select_prio", { name: itemName(p), n: p.priority }) : itemName(p);
+                g.appendChild(o);
+            });
+            productSelect.appendChild(g);
+        }
+
+        const pageHref = (page) => page + (lang === "ru" ? "" : "?lang=" + lang);
+
+        // The platform systems (window.PLATFORM): cards in #platform and links in the hero.
+        function renderPlatform() {
+            document.getElementById("platformGrid").innerHTML = PLATFORM.map(p => `
+                <a class="platform-card" href="${pageHref(p.page)}">
+                    <div class="platform-shot"><img src="images/platform/${p.img}" width="1360" height="820" alt="${t("img_ui", { name: t("pf_" + p.id + "_name") })}" loading="lazy"></div>
+                    <div class="platform-body">
+                        <div class="product-top">
+                            <span class="pf-tag">${t("pf_" + p.id + "_tag")}</span>
+                            <span class="badge">${t("pf_new")}</span>
+                        </div>
+                        <h3>${t("pf_" + p.id + "_name")}</h3>
+                        <p>${t("pf_" + p.id + "_p")}</p>
+                        <div class="platform-foot">
+                            <span>${t("pf_agents", { n: p.agents.length })}</span>
+                            <span class="pf-open">${t("pf_open")}</span>
+                        </div>
+                    </div>
+                </a>`).join("");
+            document.getElementById("heroNew").innerHTML = PLATFORM.map(p =>
+                `<a href="${pageHref(p.page)}">${t("pf_" + p.id + "_name")}</a>`
+            ).join("");
+        }
+
+        function rebuildProductSelect() {
+            const prev = productSelect.value;
+            productSelect.innerHTML = "";
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = t("form_product_ph");
+            productSelect.appendChild(placeholder);
+            const platformGroup = document.createElement("optgroup");
+            platformGroup.label = t("nav_platform");
+            PLATFORM.forEach(p => {
+                const o = document.createElement("option");
+                o.value = o.textContent = t("pf_" + p.id + "_name");
+                platformGroup.appendChild(o);
+            });
+            productSelect.appendChild(platformGroup);
+            AGENT_CAT_IDS.filter(id => id !== "all").forEach(id => {
+                addGroup(t("agent_cat_" + id), AGENTS.filter(p => p.cat === id));
+            });
+            CAT_IDS.filter(id => id !== "all").forEach(id => {
+                addGroup(t("cat_" + id), PRODUCTS.filter(p => p.cat === id));
+            });
+            COURSE_CAT_IDS.filter(id => id !== "all").forEach(id => {
+                addGroup(t("course_cat_" + id), COURSES.filter(p => p.cat === id));
+            });
+            const other = document.createElement("option");
+            other.value = t("select_other");
+            other.textContent = t("select_other");
+            productSelect.appendChild(other);
+            const names = [...productSelect.options].map(o => o.value);
+            productSelect.value = names.includes(prev) ? prev : "";
+        }
+
+        function renderCatalog() {
+            const locale = lang;
+            if (offer === "agents") {
+                const items = AGENTS.filter(p => activeCat === "all" || p.cat === activeCat)
+                    .sort((a, b) => itemName(a).localeCompare(itemName(b), locale));
+                prioNote.textContent = t("catalog_agents_note");
+                grid.innerHTML = items.map(p => {
+                    const name = itemName(p);
+                    return `
+                    <article class="product-card">
+                        <div class="product-shot">
+                            <img src="images/agents/${p.img}" alt="${t("img_ui", { name })}" loading="lazy">
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>${name}</h3>
+                                <span class="badge">${t("ready")}</span>
+                            </div>
+                            <p>${loc(p.pitch, lang)}</p>
+                            <div class="tags"><span class="tag">${t("agent_cat_" + p.cat)}</span></div>
+                            <div class="card-actions">
+                                <button class="btn btn-navy" data-open-kind="agent" data-open="${p.id}">${t("more")}</button>
+                                <a class="btn btn-line" href="#contact" data-pick="${name}">${t("demo")}</a>
+                            </div>
+                        </div>
+                    </article>`;
+                }).join("");
+                return;
+            }
+            if (offer === "courses") {
+                const items = COURSES.filter(p => activeCat === "all" || p.cat === activeCat);
+                prioNote.textContent = t("catalog_courses_note");
+                grid.innerHTML = items.map(p => {
+                    const name = itemName(p);
+                    return `
+                    <article class="product-card">
+                        <div class="product-shot">
+                            <div class="course-shot course-shot--${p.cat}">
+                                <span class="course-hours">${t("hours", { n: p.hours })}</span>
+                                <span class="course-level">${t("course_cat_" + p.cat)}</span>
+                            </div>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-top">
+                                <h3>${name}</h3>
+                                <span class="badge">${t("course_cat_" + p.cat)}</span>
+                            </div>
+                            <p>${loc(p.pitch, lang)}</p>
+                            <div class="tags">${(p.topics || []).slice(0,4).map(f => `<span class="tag">${f}</span>`).join("")}</div>
+                            <div class="card-actions">
+                                <button class="btn btn-navy" data-open-kind="course" data-open="${p.id}">${t("more")}</button>
+                                <a class="btn btn-line" href="#contact" data-pick="${name}">${t("course_request")}</a>
+                            </div>
+                        </div>
+                    </article>`;
+                }).join("");
+                return;
+            }
+            const items = PRODUCTS.filter(p => activeCat === "all" || p.cat === activeCat)
+                .sort((a, b) => {
+                    const ap = a.priority || 99, bp = b.priority || 99;
+                    if (ap !== bp) return ap - bp;
+                    return itemName(a).localeCompare(itemName(b), locale);
+                });
+            const prioCount = items.filter(p => p.priority).length;
+            prioNote.textContent = activeCat === "all"
+                ? t("catalog_systems_note")
+                : prioCount
+                    ? t("prio_section_some", { n: items.length, p: prioCount })
+                    : t("prio_section", { n: items.length });
+            grid.innerHTML = items.map(p => {
+                const name = itemName(p);
+                const badge = p.live
+                    ? `<span class="badge">${t("live")}</span>`
+                    : p.priority
+                    ? `<span class="badge">${t("priority", { n: p.priority })}</span>`
+                    : `<span class="badge muted">${t("cat_" + p.cat)}</span>`;
+                return `
+                <article class="product-card">
+                    <div class="product-shot">
+                        <img src="images/products/${p.img}" alt="${t("img_ui", { name })}" loading="lazy">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-top">
+                            <h3>${name}</h3>
+                            ${badge}
+                        </div>
+                        <p>${loc(p.pitch, lang)}</p>
+                        <div class="tags">${p.forms.slice(0,4).map(f => `<span class="tag">${f}</span>`).join("")}</div>
+                        <div class="card-actions">
+                            <button class="btn btn-navy" data-open-kind="system" data-open="${p.id}">${t("more")}</button>
+                            <a class="btn btn-line" href="#contact" data-pick="${name}">${t("demo")}</a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        function setOffer(next) {
+            offer = OFFERS.includes(next) ? next : "agents";
+            activeCat = "all";
+            document.querySelectorAll(".offer-tab").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.offer === offer);
+            });
+            rebuildFilters();
+            renderCatalog();
+        }
+
+        function setModalShot(kind, p, name) {
+            const img = document.getElementById("modalImg");
+            const courseShot = document.getElementById("modalCourseShot");
+            if (kind === "course") {
+                img.hidden = true;
+                img.removeAttribute("src");
+                courseShot.hidden = false;
+                courseShot.className = "course-shot course-shot--" + p.cat;
+                courseShot.innerHTML = `<span class="course-hours">${t("hours", { n: p.hours })}</span><span class="course-level">${t("course_cat_" + p.cat)}</span>`;
+                return;
+            }
+            courseShot.hidden = true;
+            courseShot.innerHTML = "";
+            img.hidden = false;
+            const folder = kind === "agent" ? "agents" : "products";
+            img.src = "images/" + folder + "/" + p.img;
+            img.alt = t("img_illustration", { name });
+        }
+
+        function openProduct(kind, id) {
+            const p = findItem(kind, id);
+            if (!p) return;
+            openItem = { kind, id };
+            const name = itemName(p);
+            setModalShot(kind, p, name);
+            const catKey = kind === "agent" ? "agent_cat_" + p.cat : kind === "course" ? "course_cat_" + p.cat : "cat_" + p.cat;
+            document.getElementById("modalCat").textContent = p.priority
+                ? t("prio_cat", { cat: t(catKey), n: p.priority })
+                : kind === "course"
+                    ? t(catKey) + " · " + t("hours", { n: p.hours })
+                    : t(catKey);
+            document.getElementById("modalTitle").textContent = name + " — " + loc(p.full, lang);
+            document.getElementById("modalPitch").textContent = loc(p.pitch, lang);
+            const about = document.getElementById("modalAbout");
+            if (p.about) {
+                about.innerHTML = loc(p.about, lang);
+                about.hidden = false;
+            } else {
+                about.innerHTML = "";
+                about.hidden = true;
+            }
+            const tags = kind === "course" ? (p.topics || []) : (Array.isArray(p.forms) ? p.forms : []);
+            const hasForms = tags.length > 0;
+            const hasAi = Array.isArray(p.ai) && p.ai.length;
+            document.getElementById("modalFormsTitle").textContent = kind === "course" ? t("course_topics") : t("modal_forms");
+            document.getElementById("modalFormsTitle").hidden = !hasForms;
+            document.getElementById("modalForms").hidden = !hasForms;
+            document.getElementById("modalForms").innerHTML = hasForms ? tags.map(f => `<span class="tag">${f}</span>`).join("") : "";
+            document.getElementById("modalAiTitle").textContent = p.featuresTitle ? loc(p.featuresTitle, lang) : t("modal_ai");
+            document.getElementById("modalAiTitle").hidden = !hasAi;
+            document.getElementById("modalAi").hidden = !hasAi;
+            document.getElementById("modalAi").innerHTML = hasAi ? p.ai.map(a => `<li><strong>${a.t}</strong>${loc(a.d, lang)}</li>`).join("") : "";
+            const cta = document.getElementById("modalCta");
+            cta.textContent = kind === "course" ? t("modal_cta_course") : t("modal_cta");
+            cta.onclick = () => pickProduct(name);
+            const page = document.getElementById("modalPage");
+            page.hidden = !p.page;
+            if (p.page) page.href = p.page + (lang === "ru" ? "" : "?lang=" + lang);
+            modal.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+        function closeModal() {
+            modal.classList.remove("open");
+            document.body.style.overflow = "";
+            openItem = null;
+        }
+        function pickProduct(name) {
+            productSelect.value = name;
+            closeModal();
+        }
+
+        function setLang(next) {
+            lang = LANGS.includes(next) ? next : "ru";
+            try { localStorage.setItem("farmozg-lang", lang); } catch (e) {}
+            const url = new URL(location.href);
+            if (lang === "ru") url.searchParams.delete("lang");
+            else url.searchParams.set("lang", lang);
+            history.replaceState(null, "", url.pathname + url.search + url.hash);
+            applyStatic();
+            renderPlatform();
+            rebuildFilters();
+            rebuildProductSelect();
+            renderCatalog();
+            if (openItem && modal.classList.contains("open")) openProduct(openItem.kind, openItem.id);
+        }
+
+        document.getElementById("langSelect").addEventListener("change", e => setLang(e.target.value));
+        document.querySelectorAll("[data-offer]").forEach(el => {
+            el.addEventListener("click", () => {
+                const next = el.dataset.offer;
+                if (!next) return;
+                setOffer(next);
+                document.getElementById("navLinks").classList.remove("open");
+            });
+        });
+        grid.addEventListener("click", e => {
+            const open = e.target.closest("[data-open]");
+            if (open) openProduct(open.dataset.openKind || "system", open.dataset.open);
+            const pick = e.target.closest("[data-pick]");
+            if (pick) pickProduct(pick.dataset.pick);
+        });
+        document.querySelectorAll("[data-plan]").forEach(a => {
+            a.addEventListener("click", () => { document.getElementById("plan").value = a.dataset.plan; });
+        });
+        document.getElementById("modalClose").onclick = closeModal;
+        modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+        document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+        document.getElementById("menuBtn").onclick = () => {
+            document.getElementById("navLinks").classList.toggle("open");
+        };
+        document.getElementById("navLinks").querySelectorAll("a").forEach(a => {
+            a.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open"));
+        });
+
+        document.getElementById("contactForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const toast = document.getElementById("formToast");
+            const product = form.product.value;
+            // The plan is named in Russian, as on the product pages, so the team reads it the same way in every language.
+            const plan = form.plan.value === "individual" ? I18N.ru.plan1_name : form.plan.value === "enterprise" ? I18N.ru.plan2_name : "";
+            const interest = [product && (t("product_prefix") + product), plan && (I18N.ru.plan_prefix + plan), form.interest.value].filter(Boolean).join("\n");
+            try {
+                const response = await fetch("https://pharmabrain.ru/PharmAI/api/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: form.name.value,
+                        email: form.email.value,
+                        phone: form.phone.value,
+                        company: form.company.value || null,
+                        interest
+                    })
+                });
+                const result = await response.json();
+                toast.className = "toast " + (result.success ? "ok" : "err");
+                toast.textContent = result.success ? result.message : (result.error || t("form_fail"));
+                if (result.success) form.reset();
+            } catch (err) {
+                toast.className = "toast err";
+                toast.textContent = t("form_fail_mail");
+            }
+        });
+
+        const params = new URLSearchParams(location.search);
+        const browserLang = (navigator.language || "").toLowerCase().slice(0, 2);
+        let savedLang = null;
+        try { savedLang = localStorage.getItem("farmozg-lang"); } catch (e) {}
+        const initial = params.get("lang") || savedLang || (LANGS.includes(browserLang) ? browserLang : "ru");
+        setLang(initial);
+    </script>
+</body>
+</html>
